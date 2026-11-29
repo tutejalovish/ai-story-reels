@@ -115,13 +115,21 @@ def main():
     if not torch.cuda.is_available():
         raise SystemExit("No GPU in this session. Enable GPU / verify phone on Kaggle.")
 
-    # bfloat16 is the most stable for LTX; float16 is only tried if bfloat16 itself errors
-    dtypes = [torch.bfloat16, torch.float16]
+    # T4/P100 (compute < 8.0) have no fast bfloat16, which makes LTX many times slower there,
+    # so start with float16 on those GPUs; broken (black/NaN) output falls back to bfloat16
+    major, _ = torch.cuda.get_device_capability(0)
+    dtypes = [torch.bfloat16, torch.float16] if major >= 8 else [torch.float16, torch.bfloat16]
+    log(f"Compute capability {major}.x, precision order: {dtypes}")
+    started_all = time.time()
     sizes = ladder()
     dtype_i, size_i = 0, 0
     pipe = None
     results = {}
     for i, scene in enumerate(JOB["scenes"]):
+        # Stop starting new clips near the deadline so the kernel finishes and returns what it made
+        if time.time() - started_all > JOB["deadline_s"]:
+            log(f"Deadline reached, stopping after {len(results)} clips")
+            break
         while True:
             try:
                 if pipe is None:

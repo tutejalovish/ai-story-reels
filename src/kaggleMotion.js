@@ -54,6 +54,8 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
       num_frames: m.frames,
       fps: m.fps,
       steps: m.steps,
+      // Leave time for model download (~8 min) and output transfer inside the overall timeout
+      deadline_s: Math.max(m.timeoutMin - 20, 10) * 60,
       guidance: m.guidance,
       seed: 4242,
       negative_prompt: NEGATIVE,

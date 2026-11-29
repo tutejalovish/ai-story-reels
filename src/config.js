@@ -33,7 +33,7 @@ export const config = {
     height: 960,
     frames: 97, // 8n+1 frames, about 4 seconds at 24 fps (fits the 16 GB Kaggle GPU)
     fps: 24,
-    steps: Number(env('LTX_STEPS', '30')),
+    steps: Number(env('LTX_STEPS', '20')),
     guidance: 3,
     timeoutMin: Number(env('KAGGLE_TIMEOUT_MIN', '75')),
   },
