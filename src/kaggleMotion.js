@@ -126,7 +126,8 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
     log(`Motion clips ready: ${clips.filter(Boolean).length}/${scenes.length}`);
     return clips;
   } catch (e) {
-    log(`Motion failed, using camera moves instead: ${e.message.slice(0, 400)}`);
+    // The useful part of a Python traceback is at the end
+    log(`Motion failed, using camera moves instead: ${e.message.slice(0, 120)} ... ${e.message.slice(-700)}`);
     return null;
   }
 }
