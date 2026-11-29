@@ -14,11 +14,27 @@ import os
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import subprocess
 import sys
+import threading
 import time
 import traceback
 
 JOB = json.loads(r'''__JOB_JSON__''')
 OUT = "/kaggle/working"
+T0 = time.time()
+RESULTS = {}
+
+
+def write_result():
+    with open(os.path.join(OUT, "motion_result.json"), "w") as fh:
+        json.dump({"clips": RESULTS, "elapsed_s": round(time.time() - T0)}, fh)
+
+
+def watchdog():
+    """Hard stop: a slow clip must never keep the kernel running past the launcher's wait."""
+    time.sleep(JOB["hard_limit_s"])
+    print(f"[motion] hard time limit reached after {time.time() - T0:.0f}s, exiting with {len(RESULTS)} clips", flush=True)
+    write_result()
+    os._exit(0)
 
 
 def log(msg):
@@ -28,7 +44,8 @@ def log(msg):
 def install():
     log("Installing diffusers")
     subprocess.run(
-        [sys.executable, "-m", "pip", "install", "-q", "-U",
+        # No -U on transformers/accelerate: upgrading them can pull a new torch build
+        [sys.executable, "-m", "pip", "install", "-q",
          "diffusers", "transformers", "accelerate", "sentencepiece", "imageio", "imageio-ffmpeg"],
         check=True,
     )
@@ -87,6 +104,12 @@ def generate(pipe, scene, index, size):
     image = Image.open(io.BytesIO(base64.b64decode(scene["image_b64"]))).convert("RGB")
     image = image.resize((width, height))
     generator = torch.Generator(device="cpu").manual_seed(JOB["seed"] + index)
+    started = time.time()
+
+    def progress(_pipe, step, _t, kwargs):
+        if step == 0 or (step + 1) % 5 == 0:
+            log(f"clip {index + 1}: step {step + 1}/{JOB['steps']} after {time.time() - started:.0f}s")
+        return kwargs
     result = pipe(
         image=image,
         prompt=scene["prompt"],
@@ -97,6 +120,7 @@ def generate(pipe, scene, index, size):
         num_inference_steps=JOB["steps"],
         guidance_scale=JOB["guidance"],
         generator=generator,
+        callback_on_step_end=progress,
     )
     frames = result.frames[0]
     del result
@@ -108,9 +132,11 @@ def generate(pipe, scene, index, size):
 
 
 def main():
+    threading.Thread(target=watchdog, daemon=True).start()
+    install()
+    log(f"Install done after {time.time() - T0:.0f}s")
     import torch
 
-    install()
     log(f"GPU: {torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none'}")
     if not torch.cuda.is_available():
         raise SystemExit("No GPU in this session. Enable GPU / verify phone on Kaggle.")
@@ -124,7 +150,7 @@ def main():
     sizes = ladder()
     dtype_i, size_i = 0, 0
     pipe = None
-    results = {}
+    results = RESULTS
     for i, scene in enumerate(JOB["scenes"]):
         # Stop starting new clips near the deadline so the kernel finishes and returns what it made
         if time.time() - started_all > JOB["deadline_s"]:
@@ -134,6 +160,7 @@ def main():
             try:
                 if pipe is None:
                     pipe = load_pipeline(dtypes[dtype_i])
+                    log(f"Pipeline ready after {time.time() - T0:.0f}s")
                 started = time.time()
                 path = generate(pipe, scene, i, sizes[size_i])
                 log(f"clip {i + 1}/{len(JOB['scenes'])} done at {sizes[size_i]} in {time.time() - started:.0f}s")
@@ -159,8 +186,7 @@ def main():
                     dtype_i += 1
                     continue
                 break
-    with open(os.path.join(OUT, "motion_result.json"), "w") as fh:
-        json.dump({"clips": results}, fh)
+    write_result()
     log(f"Finished: {len(results)}/{len(JOB['scenes'])} clips")
 
 

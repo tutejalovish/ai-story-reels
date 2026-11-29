@@ -56,6 +56,8 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
       steps: m.steps,
       // Leave time for model download (~8 min) and output transfer inside the overall timeout
       deadline_s: Math.max(m.timeoutMin - 20, 10) * 60,
+      // The kernel exits by itself at this point, so it always finishes before the launcher gives up
+      hard_limit_s: Math.max(m.timeoutMin - 8, 12) * 60,
       guidance: m.guidance,
       seed: 4242,
       negative_prompt: NEGATIVE,
@@ -112,6 +114,11 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
     );
     const logFile = fs.readdirSync(outDir).find((f) => f.endsWith('.log'));
     if (!/complete/i.test(status)) {
+      if (/running|queued/i.test(status)) {
+        // Do not leave a stuck run burning the weekly free GPU hours; the next push recreates it
+        await kaggle(['kernels', 'delete', '-y', kernelId]).catch(() => {});
+        log('Stopped the unfinished Kaggle run');
+      }
       if (logFile) log(`Kaggle log tail:\n${fs.readFileSync(path.join(outDir, logFile), 'utf8').slice(-3000)}`);
       throw new Error(`Kaggle job did not complete (${status || 'timeout'})`);
     }
