@@ -90,6 +90,8 @@ jobs:
             output/*/episode.json
             output/*/caption.txt
             output/*/posted.json
+            output/*/kaggle_out/*.log
+            output/*/kaggle_out/*.json
           if-no-files-found: ignore
           retention-days: 14
 

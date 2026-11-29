@@ -123,7 +123,14 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
         clips.push(null);
       }
     }
-    log(`Motion clips ready: ${clips.filter(Boolean).length}/${scenes.length}`);
+    const made = clips.filter(Boolean).length;
+    log(`Motion clips ready: ${made}/${scenes.length}`);
+    if (made < scenes.length && logFile) {
+      // Show why clips are missing: the kernel prints its own [motion] lines and tracebacks
+      const text = fs.readFileSync(path.join(outDir, logFile), 'utf8');
+      const lines = text.split('\n').filter((l) => /\[motion\]|Error|error|Traceback|CUDA|memory/.test(l));
+      log(`Kaggle log (filtered):\n${lines.slice(-40).join('\n').slice(-4000)}`);
+    }
     return clips;
   } catch (e) {
     // The useful part of a Python traceback is at the end
