@@ -31,7 +31,7 @@ export const config = {
     ltxModel: env('LTX_MODEL', 'Lightricks/LTX-Video'),
     width: 544,
     height: 960,
-    frames: 121, // 8n+1 frames, about 5 seconds at 24 fps
+    frames: 97, // 8n+1 frames, about 4 seconds at 24 fps (fits the 16 GB Kaggle GPU)
     fps: 24,
     steps: Number(env('LTX_STEPS', '30')),
     guidance: 3,

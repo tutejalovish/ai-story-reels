@@ -5,9 +5,13 @@ The launcher (src/kaggleMotion.js) replaces the JOB placeholder with the scenes
 kernel, then downloads clip_<i>.mp4 files from /kaggle/working.
 """
 import base64
+import gc
 import io
 import json
 import os
+
+# Must be set before torch is imported: reduces fragmentation on the 16 GB Kaggle GPU
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 import subprocess
 import sys
 import time
@@ -50,26 +54,52 @@ def looks_broken(frames):
     return not np.isfinite(arr).all() or arr.std() < 2.0
 
 
-def generate(pipe, scene, index):
+# Quality ladder: if the GPU runs out of memory, step down to a smaller clip
+def ladder():
+    w, h, f = JOB["width"], JOB["height"], JOB["num_frames"]
+    steps = [(w, h, f), (w, h, 97), (480, 832, 73), (416, 736, 49)]
+    out = []
+    for item in steps:
+        if item not in out and item[2] <= f:
+            out.append(item)
+    return out
+
+
+def free(pipe):
+    import torch
+
+    if pipe is not None:
+        try:
+            pipe.remove_all_hooks()
+        except Exception:
+            pass
+        del pipe
+    gc.collect()
+    torch.cuda.empty_cache()
+
+
+def generate(pipe, scene, index, size):
     import torch
     from PIL import Image
     from diffusers.utils import export_to_video
 
+    width, height, num_frames = size
     image = Image.open(io.BytesIO(base64.b64decode(scene["image_b64"]))).convert("RGB")
-    image = image.resize((JOB["width"], JOB["height"]))
+    image = image.resize((width, height))
     generator = torch.Generator(device="cpu").manual_seed(JOB["seed"] + index)
     result = pipe(
         image=image,
         prompt=scene["prompt"],
         negative_prompt=JOB["negative_prompt"],
-        width=JOB["width"],
-        height=JOB["height"],
-        num_frames=JOB["num_frames"],
+        width=width,
+        height=height,
+        num_frames=num_frames,
         num_inference_steps=JOB["steps"],
         guidance_scale=JOB["guidance"],
         generator=generator,
     )
     frames = result.frames[0]
+    del result
     if looks_broken(frames):
         raise RuntimeError("generated frames look black or invalid")
     path = os.path.join(OUT, f"clip_{index}.mp4")
@@ -85,29 +115,42 @@ def main():
     if not torch.cuda.is_available():
         raise SystemExit("No GPU in this session. Enable GPU / verify phone on Kaggle.")
 
-    # Try bfloat16 first (most stable for LTX), then float16 if the GPU cannot run it
+    # bfloat16 is the most stable for LTX; float16 is only tried if bfloat16 itself errors
     dtypes = [torch.bfloat16, torch.float16]
-    pipe, dtype_index = None, 0
+    sizes = ladder()
+    dtype_i, size_i = 0, 0
+    pipe = None
     results = {}
     for i, scene in enumerate(JOB["scenes"]):
-        for attempt in range(len(dtypes) - dtype_index):
+        while True:
             try:
                 if pipe is None:
-                    pipe = load_pipeline(dtypes[dtype_index])
+                    pipe = load_pipeline(dtypes[dtype_i])
                 started = time.time()
-                path = generate(pipe, scene, i)
-                log(f"clip {i + 1}/{len(JOB['scenes'])} done in {time.time() - started:.0f}s")
+                path = generate(pipe, scene, i, sizes[size_i])
+                log(f"clip {i + 1}/{len(JOB['scenes'])} done at {sizes[size_i]} in {time.time() - started:.0f}s")
                 results[i] = os.path.basename(path)
+                gc.collect()
+                torch.cuda.empty_cache()
+                break
+            except torch.OutOfMemoryError:
+                log(f"clip {i + 1}: out of GPU memory at {sizes[size_i]}")
+                gc.collect()
+                torch.cuda.empty_cache()
+                if size_i + 1 < len(sizes):
+                    size_i += 1
+                    continue
+                log(f"clip {i + 1}: skipped, smallest size still too large")
                 break
             except Exception as e:
-                log(f"clip {i + 1} failed with {dtypes[dtype_index]}: {e}")
+                log(f"clip {i + 1} failed with {dtypes[dtype_i]}: {e}")
                 traceback.print_exc()
-                if dtype_index + 1 < len(dtypes):
-                    dtype_index += 1
-                    pipe = None
-                    torch.cuda.empty_cache()
-                else:
-                    break
+                free(pipe)
+                pipe = None
+                if dtype_i + 1 < len(dtypes):
+                    dtype_i += 1
+                    continue
+                break
     with open(os.path.join(OUT, "motion_result.json"), "w") as fh:
         json.dump({"clips": results}, fh)
     log(f"Finished: {len(results)}/{len(JOB['scenes'])} clips")
