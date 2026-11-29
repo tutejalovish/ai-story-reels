@@ -34,7 +34,7 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: |
-          pip install --quiet kaggle
+          pip install --quiet kaggle six
           kaggle --version
           echo "Username secret set: $([ -n "$KAGGLE_USERNAME" ] && echo yes || echo no)"
           echo "Token secret set: $([ -n "$KAGGLE_API_TOKEN" ] && echo yes || echo no), starts with: ${KAGGLE_API_TOKEN:0:5}..."
