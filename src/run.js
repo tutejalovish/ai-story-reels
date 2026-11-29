@@ -44,7 +44,7 @@ export async function runEpisode({
   const dir = path.join(config.paths.output, `${stamp()}_part${episode.part}`);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'episode.json'), JSON.stringify(episode, null, 2));
-  log(`Episode: "${episode.title}" part ${episode.part}, ${episode.scenes.length} scenes -> ${dir}`);
+  log(`Episode: "${episode.title}" part ${episode.part}, style ${episode.styleId}, ${episode.scenes.length} scenes -> ${dir}`);
 
   // 2. Voiceover for every scene, plus the end card line
   const lines = [...episode.scenes.map((s) => s.narration), `${episode.end_text} ${episode.cta_text}`];
@@ -53,7 +53,7 @@ export async function runEpisode({
   // 3. Scene images
   const images = [];
   for (let i = 0; i < episode.scenes.length; i++) {
-    images.push(await makeSceneImage(episode.scenes[i], i, path.join(dir, `scene_${i}.png`)));
+    images.push(await makeSceneImage(episode.scenes[i], i, path.join(dir, `scene_${i}.png`), episode.visualStyle));
   }
 
   // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)

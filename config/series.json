@@ -1,15 +1,50 @@
 {
-  "channelName": "Kahani Ghar",
+  "channelName": "Kahani Kaarkhana",
   "language": "Hindi",
-  "audience": "Indian family audience on Instagram Reels, YouTube Shorts and Facebook Reels",
-  "genre": "Short moral and twist stories set in an Indian village, with magic, mystery and emotion",
+  "audience": "Indian family audience (kids, parents and grandparents) on Instagram Reels, YouTube Shorts and Facebook Reels",
   "partsPerStory": 3,
   "scenesPerEpisode": 6,
-  "visualStyle": "3D animated feature film still, Pixar and Disney style, cinematic lighting, volumetric light rays, soft global illumination, rich warm colors, shallow depth of field, highly detailed textures, expressive characters, vertical 9:16 composition, no text, no watermark",
-  "characters": {
-    "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
-    "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
-  },
   "seed": 4242,
-  "hashtags": ["hindistory", "kahani", "moralstory", "3danimation", "aistory", "reels", "shorts"]
+  "hashtags": ["hindistory", "kahani", "kahanikaarkhana", "moralstory", "animation", "aistory", "reels", "shorts"],
+  "styles": [
+    {
+      "id": "village-3d",
+      "genre": "Heart-warming Indian village story with a little magic and a clear moral",
+      "visualStyle": "3D animated feature film still, Pixar and Disney style, cinematic lighting, volumetric light rays, soft global illumination, rich warm colors, shallow depth of field, highly detailed textures, expressive characters, vertical 9:16 composition, no text, no watermark",
+      "characters": {
+        "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
+        "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
+      }
+    },
+    {
+      "id": "animal-fable",
+      "genre": "Panchatantra-style fable with talking animals in an Indian jungle, clever twist and moral",
+      "visualStyle": "3D animated movie still of cute expressive animals, Pixar style fur and feathers, lush Indian jungle, golden sunlight through leaves, vibrant colors, shallow depth of field, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "mystery",
+      "genre": "Family-friendly mystery (old haveli, village well, secret map) with suspense but nothing gory or scary for kids",
+      "visualStyle": "3D animated film still, moody cinematic lighting, moonlight and lantern glow, blue and amber color grading, mysterious atmosphere, detailed textures, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "comedy-2d",
+      "genre": "Funny slice-of-life comedy in an Indian school, market or family home, with a silly twist and a light lesson",
+      "visualStyle": "bright flat 2D cartoon illustration, bold clean outlines, simple shapes, cheerful saturated colors, funny exaggerated expressions, kids TV cartoon style, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "folk-tale",
+      "genre": "Indian folk tale of a king, a clever minister and common people, wisdom wins",
+      "visualStyle": "hand-painted watercolor storybook illustration, soft paper texture, Indian miniature painting influences, warm earthy palette with gold accents, dreamy light, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "emotional-family",
+      "genre": "Emotional modern Indian family story about parents, children and grandparents that ends with a touching message",
+      "visualStyle": "semi-realistic 3D animation still, soft natural window light, warm cozy Indian home, gentle emotional expressions, cinematic depth of field, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "kids-scifi",
+      "genre": "Kids adventure with a friendly robot, space or future gadgets, set in India, ends with a lesson about kindness or curiosity",
+      "visualStyle": "colorful anime-inspired animation still, clean cel shading, glowing gadgets, starry sky or futuristic Indian city, dynamic angle, vertical 9:16 composition, no text, no watermark"
+    }
+  ]
 }

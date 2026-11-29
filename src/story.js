@@ -6,9 +6,13 @@ import { fetchJson, fetchRetry, extractJson, log } from './util.js';
 const CAMERA_MOVES = ['zoom_in', 'zoom_out', 'pan_left', 'pan_right'];
 
 function buildPrompt(plan) {
-  const characters = Object.entries(series.characters)
-    .map(([name, desc]) => `- ${name}: ${desc}`)
-    .join('\n');
+  const characterBlock = plan.characters
+    ? `Recurring characters (reuse these exact descriptions in image prompts whenever they appear, and return them unchanged in "characters"):\n${Object.entries(
+        plan.characters
+      )
+        .map(([name, desc]) => `- ${name}: ${desc}`)
+        .join('\n')}`
+    : `Invent 1 to 3 main characters that fit the genre. Give each a detailed, fixed visual description (age, face, hair, skin, clothes, colors; for animals: species, size, fur/feather colors, accessories) and return them in "characters". Reuse the exact description in every image prompt where that character appears.`;
   const isLast = plan.part === plan.totalParts;
 
   const continuity =
@@ -21,14 +25,14 @@ function buildPrompt(plan) {
     : `End on a strong cliffhanger so viewers follow for part ${plan.part + 1}.`;
 
   return `You write viral short-form animated stories for ${series.audience}.
-Channel: ${series.channelName}. Genre: ${series.genre}.
+Channel: ${series.channelName}. Genre for this story: ${plan.style.genre}.
+The art style is fixed by the system, so do not describe art style in image prompts; describe only the shot.
 Narration language: ${series.language} (simple, spoken, emotional; Devanagari script).
 
 This is part ${plan.part} of ${plan.totalParts}. ${continuity}
 ${ending}
 
-Recurring characters (reuse exact descriptions in image prompts when they appear):
-${characters}
+${characterBlock}
 
 Rules:
 - Exactly ${series.scenesPerEpisode} scenes. Total narration 25 to 40 seconds when spoken.
@@ -45,6 +49,7 @@ Rules:
 Reply with ONLY this JSON:
 {
   "title": "story title in ${series.language}",
+  "characters": { "Name": "fixed visual description in English" },
   "part": ${plan.part},
   "hook_text": "",
   "scenes": [{ "narration": "", "image_prompt": "", "motion_prompt": "", "camera": "zoom_in" }],
@@ -140,6 +145,10 @@ function validate(ep, plan) {
     throw new Error('Story JSON is missing title or scenes');
   }
   ep.part = plan.part;
+  ep.styleId = plan.style.id;
+  ep.visualStyle = plan.style.visualStyle;
+  // Keep established characters stable across parts; otherwise use what the model created
+  ep.characters = plan.characters || (ep.characters && typeof ep.characters === 'object' ? ep.characters : {});
   ep.scenes = ep.scenes.map((s, i) => {
     if (!s.narration || !s.image_prompt) throw new Error(`Scene ${i + 1} is incomplete`);
     return {

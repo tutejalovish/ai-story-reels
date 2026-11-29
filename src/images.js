@@ -5,8 +5,8 @@ import { fetchRetry, fetchJson, run, log, sleep } from './util.js';
 const { width: W, height: H } = config.render;
 
 /** Full prompt with the series style so every scene looks like the same film. */
-export function fullImagePrompt(scene) {
-  return `${scene.image_prompt}. Main subject centered in frame. ${series.visualStyle}`;
+export function fullImagePrompt(scene, visualStyle) {
+  return `${scene.image_prompt}. Main subject centered in frame. ${visualStyle || series.styles[0].visualStyle}`;
 }
 
 /**
@@ -95,13 +95,13 @@ function providerChain() {
   return p === 'cloudflare' ? ['cloudflare', 'pollinations'] : [p];
 }
 
-export async function makeSceneImage(scene, index, dest) {
+export async function makeSceneImage(scene, index, dest, visualStyle) {
   const seed = series.seed + index;
   let lastErr;
   for (const name of providerChain()) {
     try {
       log(`Image ${index + 1} via ${name}`);
-      const result = await PROVIDERS[name](fullImagePrompt(scene), dest, seed, index);
+      const result = await PROVIDERS[name](fullImagePrompt(scene, visualStyle), dest, seed, index);
       if (!fs.existsSync(dest) || fs.statSync(dest).size < 5000) {
         throw new Error(`Image ${index + 1} looks empty or broken`);
       }
