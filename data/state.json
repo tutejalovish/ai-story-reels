@@ -1,0 +1,28 @@
+{
+  "arc": {
+    "title": "जादुई घड़ा",
+    "partsDone": 1,
+    "summaries": [
+      "Part 1: Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door."
+    ],
+    "styleId": "village-3d",
+    "characters": {
+      "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
+      "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
+    }
+  },
+  "history": [
+    {
+      "date": "2026-11-29T13:00:00.000Z",
+      "posted": {
+        "youtube": {
+          "id": "Lo7mU6MZBxY",
+          "url": "https://youtube.com/shorts/Lo7mU6MZBxY"
+        }
+      },
+      "title": "जादुई घड़ा",
+      "part": 1,
+      "styleId": "village-3d"
+    }
+  ]
+}

@@ -6,8 +6,12 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish]
         default: kaggle-check
+      arg:
+        description: 'Extra value for the task (for youtube-publish: the video id)'
+        type: string
+        default: ''
 
 permissions:
   contents: write # the preview task pushes the latest reel to the 'preview' branch
@@ -93,6 +97,21 @@ jobs:
           git fetch -q origin preview
           mkdir -p /tmp/prev && git archive origin/preview | tar -x -C /tmp/prev
           node scripts/review-test.js "$(ls -d /tmp/prev/*/ | head -1)"
+
+      - name: YouTube list or publish
+        if: inputs.task == 'youtube-list' || inputs.task == 'youtube-publish'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TASK_ARG: ${{ inputs.arg }}
+        run: |
+          npm ci --silent
+          if [ "${{ inputs.task }}" = "youtube-list" ]; then
+            node scripts/youtube-tools.js list
+          else
+            node scripts/youtube-tools.js publish "$TASK_ARG"
+          fi
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'

@@ -11,6 +11,14 @@ on:
         type: choice
         options: [dry, post]
         default: dry
+      platforms:
+        description: 'Only these platforms, comma separated (empty = all)'
+        type: string
+        default: ''
+      mock:
+        description: 'Re-make the example episode (Jadui Ghada part 1) instead of a new one'
+        type: boolean
+        default: false
 
 permissions:
   contents: write # needed to save data/state.json (series progress) back to the repo
@@ -73,11 +81,16 @@ jobs:
         run: npm ci
 
       - name: Make (and post) the episode
+        env:
+          PLATFORMS_INPUT: ${{ inputs.platforms }}
         run: |
+          extra=""
+          [ -n "$PLATFORMS_INPUT" ] && extra="$extra --platforms=$PLATFORMS_INPUT"
+          [ "${{ inputs.mock }}" = "true" ] && extra="$extra --mock"
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "post" ]; then
-            node src/run.js
+            node src/run.js $extra
           else
-            node src/run.js --no-post
+            node src/run.js --no-post $extra
           fi
 
       - name: Upload reel

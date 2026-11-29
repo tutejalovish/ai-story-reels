@@ -21,7 +21,7 @@ function stamp() {
   return d.toISOString().slice(0, 16).replace(/[-:T]/g, '').replace(/^(\d{8})/, '$1_');
 }
 
-function buildCaption(episode) {
+export function buildCaption(episode) {
   const tags = [...new Set([...series.hashtags, `part${episode.part}`])];
   const hashtagLine = tags.map((t) => `#${t}`).join(' ');
   return {
@@ -56,7 +56,9 @@ export async function runEpisode({
   for (let i = 0; i < episode.scenes.length; i++) {
     const scene = episode.scenes[i];
     const make = () => makeSceneImage(scene, i, path.join(dir, `scene_${i}.png`), episode.visualStyle);
-    images.push(mock ? await make() : await makeCheckedImage(make, scene, i, episode.characters));
+    // Mock runs without a Gemini key (local tests) skip the check
+    const check = !mock || config.story.geminiKey;
+    images.push(check ? await makeCheckedImage(make, scene, i, episode.characters) : await make());
   }
 
   // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)

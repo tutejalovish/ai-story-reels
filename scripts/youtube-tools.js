@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { google } from 'googleapis';
 import { config, ROOT } from '../src/config.js';
+import { buildCaption } from '../src/run.js';
 
 const task = process.argv[2];
 const { clientId, clientSecret, refreshToken } = config.publish.youtube;
@@ -71,7 +72,38 @@ if (task === 'test') {
 
   const after = await youtube.channels.list({ part: ['snippet'], mine: true });
   console.log(`Channel title now: ${after.data.items?.[0]?.snippet?.title}`);
+} else if (task === 'list') {
+  const uploads = channel.contentDetails?.relatedPlaylists?.uploads
+    || (await youtube.channels.list({ part: ['contentDetails'], mine: true })).data.items[0].contentDetails.relatedPlaylists.uploads;
+  const items = (await youtube.playlistItems.list({ part: ['snippet', 'status'], playlistId: uploads, maxResults: 20 })).data.items || [];
+  for (const it of items) {
+    console.log(`${it.snippet.resourceId.videoId} | ${it.status.privacyStatus} | ${it.snippet.publishedAt} | ${it.snippet.title}`);
+  }
+} else if (task === 'publish') {
+  // Make an uploaded test video public with the real title and description of an episode file
+  const videoId = process.argv[3];
+  const episodeFile = process.argv[4] || path.join(ROOT, 'examples', 'mock-episode.json');
+  if (!videoId) throw new Error('Usage: node scripts/youtube-tools.js publish <videoId> [episode.json]');
+  const episode = JSON.parse(fs.readFileSync(episodeFile, 'utf8'));
+  const { description, tags } = buildCaption(episode);
+  const base = episode.youtube_title || `${episode.title} - Part ${episode.part}`;
+  await youtube.videos.update({
+    part: ['snippet', 'status'],
+    requestBody: {
+      id: videoId,
+      snippet: {
+        title: `${base.slice(0, 88)} #Shorts`,
+        description,
+        tags: tags.slice(0, 15),
+        categoryId: '24',
+        defaultLanguage: 'hi',
+        defaultAudioLanguage: 'hi',
+      },
+      status: { privacyStatus: 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+    },
+  });
+  console.log(`Video is now public: https://youtube.com/shorts/${videoId}`);
 } else {
-  console.error('Usage: node scripts/youtube-tools.js test|banner');
+  console.error('Usage: node scripts/youtube-tools.js test|banner|list|publish');
   process.exit(1);
 }
