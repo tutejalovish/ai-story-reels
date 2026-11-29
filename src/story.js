@@ -1,0 +1,174 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { config, series, ROOT } from './config.js';
+import { fetchJson, fetchRetry, extractJson, log } from './util.js';
+
+const CAMERA_MOVES = ['zoom_in', 'zoom_out', 'pan_left', 'pan_right'];
+
+function buildPrompt(plan) {
+  const characters = Object.entries(series.characters)
+    .map(([name, desc]) => `- ${name}: ${desc}`)
+    .join('\n');
+  const isLast = plan.part === plan.totalParts;
+
+  const continuity =
+    plan.part === 1
+      ? `Start a brand new story. Do not reuse these past titles: ${plan.pastTitles.slice(-30).join(', ') || 'none'}.`
+      : `Continue the story "${plan.storyTitle}". What happened so far:\n${plan.previousParts.join('\n')}`;
+
+  const ending = isLast
+    ? 'This is the final part: resolve the mystery with a satisfying twist and a clear, warm moral.'
+    : `End on a strong cliffhanger so viewers follow for part ${plan.part + 1}.`;
+
+  return `You write viral short-form animated stories for ${series.audience}.
+Channel: ${series.channelName}. Genre: ${series.genre}.
+Narration language: ${series.language} (simple, spoken, emotional; Devanagari script).
+
+This is part ${plan.part} of ${plan.totalParts}. ${continuity}
+${ending}
+
+Recurring characters (reuse exact descriptions in image prompts when they appear):
+${characters}
+
+Rules:
+- Exactly ${series.scenesPerEpisode} scenes. Total narration 25 to 40 seconds when spoken.
+- Scene 1 must hook in the first 2 seconds (a surprising question, danger, or mystery).
+- Each narration line: one or two short sentences, max 22 words.
+- image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Include full character descriptions every time a character appears. No text in the image.
+- camera: one of ${CAMERA_MOVES.join(', ')}.
+- hook_text: 2 to 4 word on-screen title in ${series.language}.
+- caption: ${series.language} social caption, 1 to 2 lines, with a question to drive comments.
+- youtube_title: catchy ${series.language} title under 70 characters, no hashtags.
+- summary: 2 sentences in English describing what happened in this part (for continuity).
+
+Reply with ONLY this JSON:
+{
+  "title": "story title in ${series.language}",
+  "part": ${plan.part},
+  "hook_text": "",
+  "scenes": [{ "narration": "", "image_prompt": "", "camera": "zoom_in" }],
+  "end_text": "${isLast ? 'short closing line' : 'short question like: what happened next?'} in ${series.language}",
+  "cta_text": "${isLast ? 'follow for a new story' : `follow for part ${plan.part + 1}`} in ${series.language}",
+  "caption": "",
+  "youtube_title": "",
+  "summary": ""
+}`;
+}
+
+async function askAnthropic(prompt) {
+  const { anthropicKey, anthropicModel } = config.story;
+  if (!anthropicKey) throw new Error('ANTHROPIC_API_KEY is missing');
+  const body = await fetchJson('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-api-key': anthropicKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model: anthropicModel,
+      max_tokens: 4000,
+      messages: [{ role: 'user', content: prompt }],
+    }),
+  });
+  return body.content.map((c) => c.text || '').join('');
+}
+
+const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+let geminiModelInUse = null;
+
+/** Available Flash text models for this key, newest first (full Flash before Flash-Lite). */
+async function listFlashModels(key) {
+  const list = await fetchJson(`${GEMINI_BASE}/models?pageSize=200&key=${key}`, {}, { retries: 2 });
+  const names = (list.models || [])
+    .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map((m) => m.name.replace(/^models\//, ''))
+    .filter((n) => /^gemini-[\d.]+-flash(-lite)?$/.test(n));
+  const version = (n) => parseFloat(n.split('-')[1]);
+  return names.sort((a, b) => (a.endsWith('lite') - b.endsWith('lite')) || version(b) - version(a));
+}
+
+async function callGemini(model, key, prompt) {
+  try {
+    const res = await fetchRetry(
+      `${GEMINI_BASE}/models/${model}:generateContent?key=${key}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 1.0 },
+        }),
+      },
+      { retries: 2, baseDelay: 5000, timeoutMs: 180000 }
+    );
+    return { status: res.status, ok: res.ok, text: await res.text() };
+  } catch (e) {
+    // Retries exhausted on 503/429 or network errors: report as busy so another model is tried
+    return { status: 503, ok: false, text: e.message };
+  }
+}
+
+async function askGemini(prompt) {
+  const { geminiKey, geminiModel } = config.story;
+  if (!geminiKey) throw new Error('GEMINI_API_KEY is missing');
+  const first = geminiModelInUse || geminiModel;
+  let res = await callGemini(first, geminiKey, prompt);
+  let model = first;
+
+  // Retired (404) or overloaded (503/429): try the model Google suggests, then other Flash models
+  if (!res.ok && [404, 429, 503].includes(res.status)) {
+    const suggested = res.text.match(/use models\/([\w.-]+)/)?.[1];
+    const others = await listFlashModels(geminiKey).catch(() => []);
+    const fallbacks = [...new Set([suggested, ...others].filter(Boolean))].filter((m) => m !== first);
+    for (const next of fallbacks.slice(0, 3)) {
+      log(`Gemini "${model}" failed (${res.status}), trying "${next}"`);
+      model = next;
+      res = await callGemini(model, geminiKey, prompt);
+      if (res.ok) break;
+    }
+  }
+  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${res.text.slice(0, 800)}`);
+  geminiModelInUse = model;
+  const body = JSON.parse(res.text);
+  return body.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') ?? '';
+}
+
+function validate(ep, plan) {
+  if (!ep.title || !Array.isArray(ep.scenes) || ep.scenes.length < 3) {
+    throw new Error('Story JSON is missing title or scenes');
+  }
+  ep.part = plan.part;
+  ep.scenes = ep.scenes.map((s, i) => {
+    if (!s.narration || !s.image_prompt) throw new Error(`Scene ${i + 1} is incomplete`);
+    return {
+      narration: s.narration.trim(),
+      image_prompt: s.image_prompt.trim(),
+      camera: CAMERA_MOVES.includes(s.camera) ? s.camera : CAMERA_MOVES[i % CAMERA_MOVES.length],
+    };
+  });
+  for (const key of ['hook_text', 'end_text', 'cta_text', 'caption', 'youtube_title', 'summary']) {
+    ep[key] = (ep[key] || '').trim();
+  }
+  return ep;
+}
+
+export async function writeEpisode(plan, { mock = false } = {}) {
+  if (mock) {
+    const ep = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples', 'mock-episode.json'), 'utf8'));
+    return validate(ep, plan);
+  }
+  const prompt = buildPrompt(plan);
+  const ask = config.story.provider === 'anthropic' ? askAnthropic : askGemini;
+  let lastErr;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      log(`Writing story part ${plan.part} (attempt ${attempt}) via ${config.story.provider}`);
+      return validate(extractJson(await ask(prompt)), plan);
+    } catch (e) {
+      lastErr = e;
+      log(`Story attempt ${attempt} failed: ${e.message}`);
+    }
+  }
+  throw lastErr;
+}

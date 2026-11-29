@@ -1,0 +1,143 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { config, series } from './config.js';
+import { log, mapLimit } from './util.js';
+import { loadState, saveState, nextEpisodePlan, recordEpisode } from './state.js';
+import { writeEpisode } from './story.js';
+import { speak } from './tts.js';
+import { makeSceneImage } from './images.js';
+import { writeCaptions } from './captions.js';
+import { renderReel } from './render.js';
+import { publishYouTube } from './publish/youtube.js';
+import { publishInstagram, publishFacebook } from './publish/meta.js';
+
+const PUBLISHERS = { youtube: publishYouTube, instagram: publishInstagram, facebook: publishFacebook };
+
+function stamp() {
+  const d = new Date(Date.now() + 5.5 * 3600 * 1000); // IST
+  return d.toISOString().slice(0, 16).replace(/[-:T]/g, '').replace(/^(\d{8})/, '$1_');
+}
+
+function buildCaption(episode) {
+  const tags = [...new Set([...series.hashtags, `part${episode.part}`])];
+  const hashtagLine = tags.map((t) => `#${t}`).join(' ');
+  return {
+    caption: `${episode.caption}\n\n${hashtagLine}`,
+    description: `${episode.caption}\n\n${episode.title} - Part ${episode.part}\n\n${hashtagLine}`,
+    tags,
+  };
+}
+
+export async function runEpisode({
+  mock = false,
+  post = true,
+  advance = false,
+  platforms = config.publish.platforms,
+} = {}) {
+  const state = loadState();
+  const plan = nextEpisodePlan(state);
+
+  // 1. Story and script
+  const episode = await writeEpisode(plan, { mock });
+  const dir = path.join(config.paths.output, `${stamp()}_part${episode.part}`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'episode.json'), JSON.stringify(episode, null, 2));
+  log(`Episode: "${episode.title}" part ${episode.part}, ${episode.scenes.length} scenes -> ${dir}`);
+
+  // 2. Voiceover for every scene, plus the end card line
+  const lines = [...episode.scenes.map((s) => s.narration), `${episode.end_text} ${episode.cta_text}`];
+  const voices = await mapLimit(lines, 3, (text, i) => speak(text, path.join(dir, `voice_${i}`)));
+
+  // 3. Scene images
+  const images = [];
+  for (let i = 0; i < episode.scenes.length; i++) {
+    images.push(await makeSceneImage(episode.scenes[i], i, path.join(dir, `scene_${i}.png`)));
+  }
+
+  // 4. Timeline
+  const { leadIn, tailPad } = config.render;
+  const segments = episode.scenes.map((scene, i) => ({
+    kind: 'scene',
+    narration: scene.narration,
+    camera: scene.camera,
+    image: images[i].file,
+    voice: voices[i],
+    duration: leadIn + voices[i].duration + tailPad,
+  }));
+  const endVoice = voices[voices.length - 1];
+  segments.push({
+    kind: 'end',
+    narration: '',
+    camera: 'zoom_in',
+    image: images[images.length - 1].file,
+    voice: endVoice,
+    duration: leadIn + endVoice.duration + 1.2,
+  });
+  let t = 0;
+  for (const seg of segments) {
+    seg.start = t;
+    seg.voiceStart = t + leadIn;
+    seg.voiceDuration = seg.voice.duration;
+    t += seg.duration;
+  }
+
+  // 5. Captions and render
+  const captionsFile = writeCaptions(path.join(dir, 'captions.ass'), {
+    segments,
+    hookText: episode.part === 1 ? episode.hook_text : `${episode.hook_text}`,
+    endText: episode.end_text,
+    ctaText: episode.cta_text,
+    totalDuration: t,
+  });
+  const video = await renderReel({ segments, captionsFile, outFile: path.join(dir, 'reel.mp4') });
+  log(`Reel ready: ${video.file} (${video.duration.toFixed(1)}s)`);
+
+  const { caption, description, tags } = buildCaption(episode);
+  fs.writeFileSync(path.join(dir, 'caption.txt'), caption);
+
+  // 6. Publish (each platform independent, one failure does not stop the others)
+  const posted = {};
+  if (post) {
+    for (const p of platforms) {
+      const publisher = PUBLISHERS[p];
+      if (!publisher) {
+        log(`Unknown platform skipped: ${p}`);
+        continue;
+      }
+      try {
+        posted[p] = await publisher({ file: video.file, episode, caption, description, tags });
+        log(`Posted to ${p}`, posted[p]);
+      } catch (e) {
+        posted[p] = { error: e.message };
+        log(`Posting to ${p} failed: ${e.message}`);
+      }
+    }
+  }
+  fs.writeFileSync(path.join(dir, 'posted.json'), JSON.stringify(posted, null, 2));
+
+  // 7. Advance the series only when the episode actually went out (or when forced with --advance)
+  const anyPosted = Object.values(posted).some((r) => r && !r.error);
+  if (!mock && (anyPosted || advance)) {
+    recordEpisode(state, episode, { date: new Date().toISOString(), dir, posted });
+    saveState(state);
+  }
+  return { episode, dir, video: video.file, posted };
+}
+
+// CLI entry
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const argv = process.argv.slice(2);
+  const platformsArg = argv.find((a) => a.startsWith('--platforms='));
+  runEpisode({
+    mock: argv.includes('--mock'),
+    post: !argv.includes('--no-post'),
+    advance: argv.includes('--advance'),
+    platforms: platformsArg ? platformsArg.split('=')[1].split(',') : config.publish.platforms,
+  })
+    .then((r) => log('Done', r.video))
+    .catch((e) => {
+      console.error(e);
+      process.exit(1);
+    });
+}

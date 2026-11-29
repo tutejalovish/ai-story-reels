@@ -1,0 +1,101 @@
+name: Daily story reel
+
+on:
+  schedule:
+    # 12:30 UTC = 6:00 PM IST. GitHub may start scheduled runs a few minutes late.
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'post = make and publish, dry = make only (download from Artifacts)'
+        type: choice
+        options: [dry, post]
+        default: dry
+
+permissions:
+  contents: write # needed to save data/state.json (series progress) back to the repo
+
+concurrency:
+  group: daily-reel
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TZ: Asia/Kolkata
+      STORY_PROVIDER: ${{ vars.STORY_PROVIDER }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER }}
+      TTS_PROVIDER: edge
+      EDGE_VOICE: ${{ vars.EDGE_VOICE }}
+      EDGE_RATE: ${{ vars.EDGE_RATE }}
+      PLATFORMS: ${{ vars.PLATFORMS }}
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+      GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg and voice tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet edge-tts gTTS
+          ffmpeg -hide_banner -filters | grep -q " ass " || (echo "FFmpeg is missing libass" && exit 1)
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Make (and post) the episode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "post" ]; then
+            node src/run.js
+          else
+            node src/run.js --no-post
+          fi
+
+      - name: Upload reel
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_number }}
+          path: |
+            output/*/reel.mp4
+            output/*/episode.json
+            output/*/caption.txt
+            output/*/posted.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save series progress
+        if: success()
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "story-reel-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/state.json
+            git commit -m "Update series progress [skip ci]"
+            git push
+          fi

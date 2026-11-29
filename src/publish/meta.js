@@ -1,0 +1,89 @@
+import fs from 'node:fs';
+import { config } from '../config.js';
+import { fetchJson, sleep, log } from '../util.js';
+
+const graph = (p) => `https://graph.facebook.com/${config.publish.meta.graphVersion}/${p}`;
+
+function requireMeta(...keys) {
+  for (const k of keys) {
+    if (!config.publish.meta[k]) throw new Error(`Meta setting missing: ${k}`);
+  }
+}
+
+/** Upload raw bytes to Meta's resumable upload endpoint. */
+async function uploadBytes(uploadUrl, file, token) {
+  const data = fs.readFileSync(file);
+  return fetchJson(uploadUrl, {
+    method: 'POST',
+    headers: {
+      Authorization: `OAuth ${token}`,
+      offset: '0',
+      file_size: String(data.length),
+      'Content-Type': 'application/octet-stream',
+    },
+    body: data,
+  }, { retries: 2, timeoutMs: 10 * 60 * 1000 });
+}
+
+/** Instagram Reel via resumable upload (no public video URL needed). */
+export async function publishInstagram({ file, caption }) {
+  requireMeta('pageToken', 'igUserId');
+  const { pageToken: token, igUserId, graphVersion } = config.publish.meta;
+
+  const params = new URLSearchParams({
+    media_type: 'REELS',
+    upload_type: 'resumable',
+    caption,
+    share_to_feed: 'true',
+    access_token: token,
+  });
+  const container = await fetchJson(graph(`${igUserId}/media?${params}`), { method: 'POST' });
+  const uploadUrl = container.uri || `https://rupload.facebook.com/ig-api-upload/${graphVersion}/${container.id}`;
+  await uploadBytes(uploadUrl, file, token);
+
+  // Wait for Instagram to finish processing the video
+  for (let i = 0; i < 60; i++) {
+    const st = await fetchJson(graph(`${container.id}?fields=status_code,status&access_token=${token}`));
+    if (st.status_code === 'FINISHED') break;
+    if (st.status_code === 'ERROR' || st.status_code === 'EXPIRED') {
+      throw new Error(`Instagram processing failed: ${JSON.stringify(st)}`);
+    }
+    if (i === 59) throw new Error('Instagram processing timed out');
+    await sleep(10000);
+  }
+
+  const pub = await fetchJson(
+    graph(`${igUserId}/media_publish?creation_id=${container.id}&access_token=${token}`),
+    { method: 'POST' }
+  );
+  log(`Instagram published: ${pub.id}`);
+  return { id: pub.id };
+}
+
+/** Facebook Page Reel via the video_reels upload flow. */
+export async function publishFacebook({ file, caption }) {
+  requireMeta('pageToken', 'pageId');
+  const { pageToken: token, pageId } = config.publish.meta;
+
+  const start = await fetchJson(graph(`${pageId}/video_reels`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ upload_phase: 'start', access_token: token }),
+  });
+  await uploadBytes(start.upload_url, file, token);
+
+  const finish = await fetchJson(graph(`${pageId}/video_reels`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      upload_phase: 'finish',
+      video_id: start.video_id,
+      video_state: 'PUBLISHED',
+      description: caption,
+      access_token: token,
+    }),
+  });
+  if (finish.success === false) throw new Error(`Facebook reel finish failed: ${JSON.stringify(finish)}`);
+  log(`Facebook reel published: ${start.video_id}`);
+  return { id: start.video_id };
+}

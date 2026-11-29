@@ -1,0 +1,22 @@
+{
+  "name": "ai-story-reels",
+  "version": "1.0.0",
+  "description": "Automated AI 3D animated story reels: script, images, Hindi voiceover, render, and auto-post to YouTube, Instagram and Facebook.",
+  "type": "module",
+  "main": "src/run.js",
+  "scripts": {
+    "episode": "node src/run.js",
+    "episode:dry": "node src/run.js --no-post",
+    "mock": "node src/run.js --mock --no-post",
+    "schedule": "node src/scheduler.js",
+    "youtube:auth": "node scripts/youtube-auth.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "googleapis": "^144.0.0",
+    "node-cron": "^3.0.3"
+  }
+}

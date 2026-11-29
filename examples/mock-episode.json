@@ -1,0 +1,42 @@
+{
+  "title": "जादुई घड़ा",
+  "part": 1,
+  "hook_text": "जादुई घड़ा · भाग 1",
+  "scenes": [
+    {
+      "narration": "क्या हो अगर ज़मीन में दबा एक घड़ा, आपकी किस्मत बदल दे?",
+      "image_prompt": "Wide establishing shot of a small Indian village at golden hour, mud houses with clay tile roofs, a big banyan tree, dusty path, warm sunlight rays through dust",
+      "camera": "zoom_in"
+    },
+    {
+      "narration": "गाँव में रामू नाम का एक गरीब लड़का अपनी दादी के साथ रहता था।",
+      "image_prompt": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot, sitting on the doorstep of a mud hut next to his kind old grandmother with white hair in a bun, round glasses, white cotton saree with thin blue border, sharing a single roti",
+      "camera": "pan_right"
+    },
+    {
+      "narration": "एक दिन खेत में खुदाई करते हुए, उसकी कुदाल किसी सख़्त चीज़ से टकराई।",
+      "image_prompt": "the same boy digging in a dry farm field with a small hoe, the hoe hitting something hard with a spark, low angle dramatic shot, dust flying",
+      "camera": "zoom_in"
+    },
+    {
+      "narration": "मिट्टी के नीचे एक पुराना, चमकता हुआ घड़ा दबा था।",
+      "image_prompt": "close up of an ancient clay pot with golden engravings half buried in dark soil, glowing softly with magical golden light, the boy's amazed face lit by the glow",
+      "camera": "zoom_out"
+    },
+    {
+      "narration": "रामू ने उसमें एक सिक्का डाला... और घड़े से दो सिक्के बाहर उछल आए!",
+      "image_prompt": "the boy dropping a single coin into the glowing clay pot at dusk, two shining gold coins leaping out of the pot in a burst of sparkles, his eyes wide in shock",
+      "camera": "zoom_in"
+    },
+    {
+      "narration": "लेकिन उसी रात, किसी ने ज़ोर से उसका दरवाज़ा खटखटाया।",
+      "image_prompt": "night scene, moonlit village hut with a warm lamp glowing inside, a tall mysterious shadow of a hooded figure standing at the wooden door, blue moonlight, suspenseful mood",
+      "camera": "pan_left"
+    }
+  ],
+  "end_text": "आगे क्या हुआ?",
+  "cta_text": "भाग 2 के लिए फॉलो करें",
+  "caption": "रामू को मिला जादुई घड़ा, पर रात को दरवाज़े पर कौन था? कमेंट में बताओ!",
+  "youtube_title": "रामू और जादुई घड़ा | भाग 1",
+  "summary": "Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door."
+}

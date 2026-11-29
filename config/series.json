@@ -1,0 +1,15 @@
+{
+  "channelName": "Kahani Ghar",
+  "language": "Hindi",
+  "audience": "Indian family audience on Instagram Reels, YouTube Shorts and Facebook Reels",
+  "genre": "Short moral and twist stories set in an Indian village, with magic, mystery and emotion",
+  "partsPerStory": 3,
+  "scenesPerEpisode": 6,
+  "visualStyle": "3D animated feature film still, Pixar and Disney style, cinematic lighting, volumetric light rays, soft global illumination, rich warm colors, shallow depth of field, highly detailed textures, expressive characters, vertical 9:16 composition, no text, no watermark",
+  "characters": {
+    "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
+    "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
+  },
+  "seed": 4242,
+  "hashtags": ["hindistory", "kahani", "moralstory", "3danimation", "aistory", "reels", "shorts"]
+}
