@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, facebook-branding]
+        options: [kaggle-check, facebook-branding, youtube-test, youtube-banner]
         default: kaggle-check
 
 permissions:
@@ -49,3 +49,29 @@ jobs:
         run: |
           npm ci
           node scripts/facebook-branding.js
+
+      - name: YouTube private test upload
+        if: inputs.task == 'youtube-test'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TTS_PROVIDER: edge
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet edge-tts gTTS
+          npm ci
+          node src/run.js --mock --no-post
+          node scripts/youtube-tools.js test
+
+      - name: YouTube channel banner
+        if: inputs.task == 'youtube-banner'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          npm ci
+          node scripts/youtube-tools.js banner
