@@ -62,6 +62,11 @@ export const config = {
       igUserId: env('INSTAGRAM_USER_ID'),
     },
   },
+  review: {
+    // Gemini looks at every scene image before posting (nudity, disrespect, text, wrong subject)
+    enabled: env('REVIEW_IMAGES', 'on') !== 'off',
+    attempts: Number(env('REVIEW_ATTEMPTS', '3')),
+  },
   render: {
     width: 1080,
     height: 1920,

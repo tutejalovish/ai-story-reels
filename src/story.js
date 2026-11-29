@@ -94,7 +94,9 @@ async function listFlashModels(key) {
   return names.sort((a, b) => (a.endsWith('lite') - b.endsWith('lite')) || version(b) - version(a));
 }
 
-async function callGemini(model, key, prompt) {
+async function callGemini(model, key, prompt, temperature = 1.0) {
+  // prompt is plain text or a list of Gemini content parts (text and inline images)
+  const parts = typeof prompt === 'string' ? [{ text: prompt }] : prompt;
   try {
     const res = await fetchRetry(
       `${GEMINI_BASE}/models/${model}:generateContent?key=${key}`,
@@ -102,8 +104,8 @@ async function callGemini(model, key, prompt) {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 1.0 },
+          contents: [{ role: 'user', parts }],
+          generationConfig: { responseMimeType: 'application/json', temperature },
         }),
       },
       { retries: 1, baseDelay: 5000, timeoutMs: 90000 }
@@ -115,11 +117,11 @@ async function callGemini(model, key, prompt) {
   }
 }
 
-async function askGemini(prompt) {
+export async function askGemini(prompt, temperature = 1.0) {
   const { geminiKey, geminiModel } = config.story;
   if (!geminiKey) throw new Error('GEMINI_API_KEY is missing');
   const first = geminiModelInUse || geminiModel;
-  let res = await callGemini(first, geminiKey, prompt);
+  let res = await callGemini(first, geminiKey, prompt, temperature);
   let model = first;
 
   // Retired (404) or overloaded (503/429): try the model Google suggests, then other Flash models
@@ -130,7 +132,7 @@ async function askGemini(prompt) {
     for (const next of fallbacks.slice(0, 3)) {
       log(`Gemini "${model}" failed (${res.status}), trying "${next}"`);
       model = next;
-      res = await callGemini(model, geminiKey, prompt);
+      res = await callGemini(model, geminiKey, prompt, temperature);
       if (res.ok) break;
     }
   }

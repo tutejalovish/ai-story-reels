@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, facebook-branding, youtube-test, youtube-banner]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner]
         default: kaggle-check
 
 permissions:
@@ -81,6 +81,18 @@ jobs:
           git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Preview of run $run_id"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" preview
+
+      - name: Test the image checker on the preview reel
+        if: inputs.task == 'review-test'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --silent
+          git fetch -q origin preview
+          mkdir -p /tmp/prev && git archive origin/preview | tar -x -C /tmp/prev
+          node scripts/review-test.js "$(ls -d /tmp/prev/*/ | head -1)"
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'

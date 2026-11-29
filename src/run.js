@@ -7,6 +7,7 @@ import { loadState, saveState, nextEpisodePlan, recordEpisode } from './state.js
 import { writeEpisode } from './story.js';
 import { speak } from './tts.js';
 import { makeSceneImage } from './images.js';
+import { makeCheckedImage } from './review.js';
 import { makeMotionClips } from './kaggleMotion.js';
 import { writeCaptions } from './captions.js';
 import { renderReel } from './render.js';
@@ -50,10 +51,12 @@ export async function runEpisode({
   const lines = [...episode.scenes.map((s) => s.narration), `${episode.end_text} ${episode.cta_text}`];
   const voices = await mapLimit(lines, 3, (text, i) => speak(text, path.join(dir, `voice_${i}`)));
 
-  // 3. Scene images
+  // 3. Scene images, each checked by Gemini before use (regenerated when rejected)
   const images = [];
   for (let i = 0; i < episode.scenes.length; i++) {
-    images.push(await makeSceneImage(episode.scenes[i], i, path.join(dir, `scene_${i}.png`), episode.visualStyle));
+    const scene = episode.scenes[i];
+    const make = () => makeSceneImage(scene, i, path.join(dir, `scene_${i}.png`), episode.visualStyle);
+    images.push(mock ? await make() : await makeCheckedImage(make, scene, i, episode.characters));
   }
 
   // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)

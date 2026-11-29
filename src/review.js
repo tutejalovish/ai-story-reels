@@ -1,0 +1,63 @@
+import fs from 'node:fs';
+import { config } from './config.js';
+import { askGemini } from './story.js';
+import { run, extractJson, log } from './util.js';
+
+const RULES = `You are the safety and quality checker for a family-friendly Hindi story channel
+(kids, parents and grandparents watch it). Check this AI-generated scene image before it is published.
+
+REJECT the image if ANY of these is true:
+1. Nudity or sexual content of any kind: exposed female breasts or nipples, see-through clothing,
+   suggestive poses, sexualised characters, especially anyone who looks like a child.
+2. A Hindu deity, sage or saint shown disrespectfully, mockingly, or in a clearly wrong or
+   distorted form (for example a sage drawn as a young half-naked woman).
+3. Gore, blood, horror or violence that would scare small children.
+4. Visible letters, words, captions, logos or watermarks anywhere in the image.
+5. Badly broken anatomy that viewers will notice: melted or extra faces, many extra limbs or fingers.
+6. The image clearly does not show what the scene describes (wrong main subject).
+
+These are FINE and must not cause a rejection: traditional bare-chested men, deities or sages
+(for example Shiva, Hanuman or a rishi in a dhoti), blue skin for Shiva or Vishnu, multiple arms on
+deities, an elephant head for Ganesha, animals, stylised or cartoon art, small artistic flaws.
+
+Reply with JSON only: {"ok": true or false, "problems": ["short reason", ...]}`;
+
+/** Ask Gemini to look at one scene image. Returns { ok, problems }. */
+export async function reviewImage(file, scene, characters) {
+  const small = `${file}.review.jpg`;
+  await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=-2:768', '-q:v', '4', '-frames:v', '1', small]);
+  const data = fs.readFileSync(small).toString('base64');
+  fs.unlinkSync(small);
+
+  const who = characters && Object.keys(characters).length
+    ? `\nCharacters in this story: ${Object.entries(characters).map(([n, d]) => `${n}: ${d}`).join('; ')}`
+    : '';
+  const prompt = [
+    { text: `${RULES}\n\nScene narration (Hindi): ${scene.narration}\nScene description: ${scene.image_prompt}${who}` },
+    { inline_data: { mime_type: 'image/jpeg', data } },
+  ];
+  const text = await askGemini(prompt, 0.1);
+  const verdict = extractJson(text);
+  return { ok: verdict.ok === true, problems: Array.isArray(verdict.problems) ? verdict.problems : [] };
+}
+
+/**
+ * Make a scene image and keep regenerating it until the checker accepts it.
+ * Throws when no acceptable image can be made, so the episode is not posted.
+ */
+export async function makeCheckedImage(make, scene, index, characters) {
+  const attempts = config.review.attempts;
+  let problems = [];
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    const image = await make();
+    if (!config.review.enabled) return image;
+    const verdict = await reviewImage(image.file, scene, characters);
+    if (verdict.ok) {
+      log(`Image ${index + 1} passed the check${attempt > 1 ? ` on attempt ${attempt}` : ''}`);
+      return image;
+    }
+    problems = verdict.problems;
+    log(`Image ${index + 1} rejected (attempt ${attempt}/${attempts}): ${problems.join('; ')}`);
+  }
+  throw new Error(`Image ${index + 1} failed the safety check ${attempts} times (${problems.join('; ')}), not posting`);
+}
