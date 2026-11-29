@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, facebook-branding, youtube-test, youtube-banner]
+        options: [kaggle-check, kaggle-log, facebook-branding, youtube-test, youtube-banner]
         default: kaggle-check
 
 permissions:
@@ -39,6 +39,19 @@ jobs:
           echo "Username secret set: $([ -n "$KAGGLE_USERNAME" ] && echo yes || echo no)"
           echo "Token secret set: $([ -n "$KAGGLE_API_TOKEN" ] && echo yes || echo no), starts with: ${KAGGLE_API_TOKEN:0:5}..."
           kaggle kernels list --mine --page-size 5
+
+      - name: Show the last Kaggle motion log
+        if: inputs.task == 'kaggle-log'
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          pip install --quiet kaggle six
+          kaggle kernels status "$KAGGLE_USERNAME/story-reel-motion"
+          mkdir -p out && kaggle kernels output "$KAGGLE_USERNAME/story-reel-motion" -p out || true
+          ls -la out
+          cat out/*.json 2>/dev/null || true
+          grep -hE "\[motion\]|Error|Traceback|it/s|s/it" out/*.log | tail -80 || true
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'
