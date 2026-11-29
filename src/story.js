@@ -26,7 +26,7 @@ function buildPrompt(plan) {
 
   return `You write viral short-form animated stories for ${series.audience}.
 Channel: ${series.channelName}. Genre for this story: ${plan.style.genre}.
-The art style is fixed by the system, so do not describe art style in image prompts; describe only the shot.
+The art style is fixed by the system, so do not describe art style in image prompts; describe only the shot.${plan.style.notes ? `\nImportant for this genre: ${plan.style.notes}` : ''}
 Narration language: ${series.language} (simple, spoken, emotional; Devanagari script).
 
 This is part ${plan.part} of ${plan.totalParts}. ${continuity}

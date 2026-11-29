@@ -5,7 +5,17 @@
   "partsPerStory": 3,
   "scenesPerEpisode": 6,
   "seed": 4242,
-  "hashtags": ["hindistory", "kahani", "kahanikaarkhana", "moralstory", "animation", "aistory", "reels", "shorts"],
+  "hashtags": [
+    "hindistory",
+    "kahani",
+    "kahanikaarkhana",
+    "moralstory",
+    "animation",
+    "aistory",
+    "reels",
+    "shorts",
+    "pauranikkatha"
+  ],
   "styles": [
     {
       "id": "village-3d",
@@ -17,6 +27,12 @@
       }
     },
     {
+      "id": "mythology-puranic",
+      "genre": "Pauranik katha: lesser-known episodes about deities, divine beings and devotees (for example Garuda, Vishnu, Shiva, Ganesha, Hanuman, Narada), told with awe and devotion",
+      "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson.",
+      "visualStyle": "ultra-detailed devotional Indian digital painting, divine golden glow, celestial palaces and dramatic clouds, rich jewel-tone colors, ornate gold jewelry and crowns, epic heroic scale, cinematic lighting, highly detailed, vertical 9:16 composition, no text, no watermark"
+    },
+    {
       "id": "animal-fable",
       "genre": "Panchatantra-style fable with talking animals in an Indian jungle, clever twist and moral",
       "visualStyle": "3D animated movie still of cute expressive animals, Pixar style fur and feathers, lush Indian jungle, golden sunlight through leaves, vibrant colors, shallow depth of field, vertical 9:16 composition, no text, no watermark"
@@ -25,6 +41,12 @@
       "id": "mystery",
       "genre": "Family-friendly mystery (old haveli, village well, secret map) with suspense but nothing gory or scary for kids",
       "visualStyle": "3D animated film still, moody cinematic lighting, moonlight and lantern glow, blue and amber color grading, mysterious atmosphere, detailed textures, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "mythology-epic",
+      "genre": "Untold moments from the Ramayana and Mahabharata: courage, loyalty, dharma and karma, told like an epic",
+      "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson.",
+      "visualStyle": "epic cinematic Indian mythological painting, dramatic sunset or stormy sky, ancient kingdoms and battlefields, heroic characters with ornate armor and jewelry, volumetric god rays, rich saturated colors, highly detailed, vertical 9:16 composition, no text, no watermark"
     },
     {
       "id": "comedy-2d",
