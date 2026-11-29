@@ -48,6 +48,11 @@ jobs:
         run: |
           pip install --quiet kaggle six
           kaggle kernels status "$KAGGLE_USERNAME/story-reel-motion"
+          timeout 60 kaggle kernels logs "$KAGGLE_USERNAME/story-reel-motion" > live.log 2>&1 || true
+          echo "--- live log (filtered) ---"
+          grep -E "motion\]|Error|Traceback|it/s|s/it|%\|" live.log | tail -60 || tail -c 4000 live.log
+          echo "--- raw tail ---"
+          tail -c 3000 live.log
           mkdir -p out && kaggle kernels output "$KAGGLE_USERNAME/story-reel-motion" -p out || true
           ls -la out
           cat out/*.json 2>/dev/null || true
