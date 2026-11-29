@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -112,6 +112,18 @@ jobs:
           else
             node scripts/youtube-tools.js publish "$TASK_ARG"
           fi
+
+      - name: Post the reel from the 'upload' branch to Facebook
+        if: inputs.task == 'facebook-post-file'
+        env:
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: |
+          npm ci --silent
+          git fetch -q origin upload
+          git show origin/upload:reel.mp4 > /tmp/reel.mp4
+          node scripts/facebook-post-file.js /tmp/reel.mp4
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'
