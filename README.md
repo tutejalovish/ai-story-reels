@@ -38,6 +38,7 @@ The workflow in `.github/workflows/daily-reel.yml` makes and posts one reel ever
    |---|---|
    | `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | Story |
    | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Free 3D images (Workers AI) |
+   | `KAGGLE_USERNAME`, `KAGGLE_API_TOKEN` | Free motion: animates each image on a Kaggle GPU |
    | `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN` | YouTube |
    | `META_PAGE_ACCESS_TOKEN`, `FACEBOOK_PAGE_ID`, `INSTAGRAM_USER_ID` | Instagram + Facebook |
 
@@ -47,6 +48,10 @@ The workflow in `.github/workflows/daily-reel.yml` makes and posts one reel ever
 5. Happy with it? Run once with mode `post`. After that the schedule posts daily on its own.
 
 Series progress is saved in `data/state.json`, which the workflow commits back after each posted episode, so Part 2 continues from Part 1. To change the time, edit the `cron` line (it is in UTC: IST minus 5:30).
+
+## Motion (free)
+
+With Kaggle secrets set, each scene image is sent to a private Kaggle notebook that animates it with LTX-Video on Kaggle's free weekly GPU quota (phone-verified account needed). If Kaggle is busy or fails, the reel still renders with camera moves. LTX-Video is free for creators under its revenue threshold; videos must be disclosed as AI-generated (done automatically on YouTube). Set the variable `MOTION_PROVIDER=none` to turn it off.
 
 ## Images
 

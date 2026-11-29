@@ -29,6 +29,17 @@ function stillFilter(idx, camera, frames) {
   );
 }
 
+/** Animated clip stretched (up to 1.8x slow motion) to fill its scene, then held on the last frame. */
+function clipFilter(idx, seconds, clipDuration) {
+  const stretch = Math.min(Math.max(seconds / clipDuration, 1), 1.8);
+  return (
+    `[${idx}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},` +
+    `setpts=${stretch.toFixed(3)}*(PTS-STARTPTS),fps=${FPS},setsar=1,` +
+    `tpad=stop_mode=clone:stop_duration=${seconds.toFixed(3)},trim=duration=${seconds.toFixed(3)},` +
+    `setpts=PTS-STARTPTS,format=yuv420p`
+  );
+}
+
 function pickMusic() {
   try {
     const files = fs.readdirSync(config.render.musicDir).filter((f) => /\.(mp3|m4a|wav|ogg)$/i.test(f));
@@ -41,7 +52,7 @@ function pickMusic() {
 
 /**
  * Render the final vertical reel in a single FFmpeg pass.
- * segments: [{ image, camera, voice: { file, duration }, duration }]
+ * segments: [{ image, clip: { file, duration } | null, camera, voice: { file, duration }, duration }]
  * Each segment's `duration` is its share of the timeline; transitions overlap into the next one.
  */
 export async function renderReel({ segments, captionsFile, outFile }) {
@@ -50,7 +61,7 @@ export async function renderReel({ segments, captionsFile, outFile }) {
   const filters = [];
 
   // Video inputs
-  segments.forEach((seg) => args.push('-i', seg.image));
+  segments.forEach((seg) => args.push('-i', seg.clip ? seg.clip.file : seg.image));
   // Voice inputs
   const voiceBase = segments.length;
   segments.forEach((seg) => args.push('-i', seg.voice.file));
@@ -63,7 +74,9 @@ export async function renderReel({ segments, captionsFile, outFile }) {
   segments.forEach((seg, i) => {
     const len = seg.duration + (i < segments.length - 1 ? X : 0);
     const frames = Math.round(len * FPS);
-    filters.push(`${stillFilter(i, seg.camera, frames)}[v${i}]`);
+    filters.push(
+      `${seg.clip ? clipFilter(i, len, seg.clip.duration) : stillFilter(i, seg.camera, frames)}[v${i}]`
+    );
   });
 
   // Transition chain

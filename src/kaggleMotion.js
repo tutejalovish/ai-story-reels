@@ -1,0 +1,132 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { config, ROOT } from './config.js';
+import { run, sleep, log, probeDuration } from './util.js';
+
+const NEGATIVE =
+  'worst quality, blurry, jittery, distorted face, deformed hands, extra limbs, text, watermark, flicker';
+
+const kaggle = (args) => run('kaggle', args, { env: process.env });
+
+/** Scale and compress a scene image to the model's input size before embedding it. */
+async function encodeImage(file, w, h) {
+  const tmp = `${file}.motion.jpg`;
+  await run('ffmpeg', [
+    '-y', '-loglevel', 'error', '-i', file,
+    '-vf', `scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h}`,
+    '-q:v', '3', '-frames:v', '1', tmp,
+  ]);
+  const b64 = fs.readFileSync(tmp).toString('base64');
+  fs.unlinkSync(tmp);
+  return b64;
+}
+
+function motionPrompt(scene) {
+  const move = scene.motion_prompt || 'subtle natural movement, characters breathe and blink';
+  return `${move}. ${scene.image_prompt}. 3D animated film, smooth motion, consistent characters, cinematic lighting`;
+}
+
+/**
+ * Animate every scene image on a free Kaggle GPU with LTX-Video.
+ * Returns an array of clip paths (null where a clip could not be made), or null when
+ * motion is off or Kaggle fails — the renderer then uses camera moves on the stills.
+ */
+export async function makeMotionClips(scenes, imageFiles, dir) {
+  const m = config.motion;
+  if (m.provider !== 'kaggle') return null;
+  if (!m.kaggleUser || !m.kaggleToken) {
+    log('Motion skipped: KAGGLE_USERNAME / KAGGLE_API_TOKEN not set');
+    return null;
+  }
+
+  try {
+    const slug = 'story-reel-motion';
+    const kernelId = `${m.kaggleUser}/${slug}`;
+    const jobDir = path.join(dir, 'kaggle_job');
+    const outDir = path.join(dir, 'kaggle_out');
+    fs.mkdirSync(jobDir, { recursive: true });
+    fs.mkdirSync(outDir, { recursive: true });
+
+    const job = {
+      model: m.ltxModel,
+      width: m.width,
+      height: m.height,
+      num_frames: m.frames,
+      fps: m.fps,
+      steps: m.steps,
+      guidance: m.guidance,
+      seed: 4242,
+      negative_prompt: NEGATIVE,
+      scenes: await Promise.all(
+        scenes.map(async (scene, i) => ({
+          prompt: motionPrompt(scene),
+          image_b64: await encodeImage(imageFiles[i], m.width, m.height),
+        }))
+      ),
+    };
+    const template = fs.readFileSync(path.join(ROOT, 'kaggle', 'motion_kernel.py'), 'utf8');
+    fs.writeFileSync(path.join(jobDir, 'motion.py'), template.replace('__JOB_JSON__', JSON.stringify(job).replace(/'/g, '\\u0027')));
+    fs.writeFileSync(
+      path.join(jobDir, 'kernel-metadata.json'),
+      JSON.stringify(
+        {
+          id: kernelId,
+          title: slug,
+          code_file: 'motion.py',
+          language: 'python',
+          kernel_type: 'script',
+          is_private: true,
+          enable_gpu: true,
+          enable_internet: true,
+          dataset_sources: [],
+          competition_sources: [],
+          kernel_sources: [],
+        },
+        null,
+        2
+      )
+    );
+
+    log(`Pushing motion job to Kaggle (${scenes.length} clips, ${m.width}x${m.height})`);
+    log((await kaggle(['kernels', 'push', '-p', jobDir])).trim());
+
+    // Wait for the kernel to finish
+    const started = Date.now();
+    let status = '';
+    while (Date.now() - started < m.timeoutMin * 60 * 1000) {
+      await sleep(Number(process.env.KAGGLE_POLL_MS || 30000));
+      try {
+        status = (await kaggle(['kernels', 'status', kernelId])).trim();
+      } catch (e) {
+        log(`Kaggle status check failed: ${e.message.slice(0, 200)}`);
+        continue;
+      }
+      if (/complete/i.test(status) || /error|cancel/i.test(status)) break;
+    }
+    log(`Kaggle kernel status: ${status}`);
+
+    await kaggle(['kernels', 'output', kernelId, '-p', outDir]).catch((e) =>
+      log(`Kaggle output download failed: ${e.message.slice(0, 300)}`)
+    );
+    const logFile = fs.readdirSync(outDir).find((f) => f.endsWith('.log'));
+    if (!/complete/i.test(status)) {
+      if (logFile) log(`Kaggle log tail:\n${fs.readFileSync(path.join(outDir, logFile), 'utf8').slice(-3000)}`);
+      throw new Error(`Kaggle job did not complete (${status || 'timeout'})`);
+    }
+
+    const clips = [];
+    for (let i = 0; i < scenes.length; i++) {
+      const file = path.join(outDir, `clip_${i}.mp4`);
+      if (fs.existsSync(file) && fs.statSync(file).size > 10000) {
+        clips.push({ file, duration: await probeDuration(file) });
+      } else {
+        clips.push(null);
+      }
+    }
+    log(`Motion clips ready: ${clips.filter(Boolean).length}/${scenes.length}`);
+    return clips;
+  } catch (e) {
+    log(`Motion failed, using camera moves instead: ${e.message.slice(0, 400)}`);
+    return null;
+  }
+}

@@ -23,6 +23,20 @@ export const config = {
     cfToken: env('CLOUDFLARE_API_TOKEN'),
     cfModel: env('CLOUDFLARE_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell'),
   },
+  motion: {
+    // kaggle (free GPU, LTX-Video image-to-video) | none (camera moves on stills)
+    provider: env('MOTION_PROVIDER', 'kaggle'),
+    kaggleUser: env('KAGGLE_USERNAME'),
+    kaggleToken: env('KAGGLE_API_TOKEN') || env('KAGGLE_KEY'),
+    ltxModel: env('LTX_MODEL', 'Lightricks/LTX-Video'),
+    width: 544,
+    height: 960,
+    frames: 121, // 8n+1 frames, about 5 seconds at 24 fps
+    fps: 24,
+    steps: Number(env('LTX_STEPS', '30')),
+    guidance: 3,
+    timeoutMin: Number(env('KAGGLE_TIMEOUT_MIN', '75')),
+  },
   tts: {
     provider: env('TTS_PROVIDER', 'edge'),
     edgeVoice: env('EDGE_VOICE', 'hi-IN-MadhurNeural'),

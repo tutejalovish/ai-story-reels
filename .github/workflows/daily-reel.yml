@@ -22,7 +22,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     env:
       TZ: Asia/Kolkata
       STORY_PROVIDER: ${{ vars.STORY_PROVIDER }}
@@ -33,10 +33,14 @@ jobs:
       EDGE_VOICE: ${{ vars.EDGE_VOICE }}
       EDGE_RATE: ${{ vars.EDGE_RATE }}
       PLATFORMS: ${{ vars.PLATFORMS }}
+      MOTION_PROVIDER: ${{ vars.MOTION_PROVIDER }}
       YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
       GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -62,7 +66,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          pip install --quiet edge-tts gTTS
+          pip install --quiet edge-tts gTTS kaggle
           ffmpeg -hide_banner -filters | grep -q " ass " || (echo "FFmpeg is missing libass" && exit 1)
 
       - name: Install dependencies

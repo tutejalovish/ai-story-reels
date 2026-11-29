@@ -35,6 +35,7 @@ Rules:
 - Scene 1 must hook in the first 2 seconds (a surprising question, danger, or mystery).
 - Each narration line: one or two short sentences, max 22 words.
 - image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Include full character descriptions every time a character appears. No text in the image.
+- motion_prompt: English, one short sentence describing what moves in the shot (character action, wind, light, camera).
 - camera: one of ${CAMERA_MOVES.join(', ')}.
 - hook_text: 2 to 4 word on-screen title in ${series.language}.
 - caption: ${series.language} social caption, 1 to 2 lines, with a question to drive comments.
@@ -46,7 +47,7 @@ Reply with ONLY this JSON:
   "title": "story title in ${series.language}",
   "part": ${plan.part},
   "hook_text": "",
-  "scenes": [{ "narration": "", "image_prompt": "", "camera": "zoom_in" }],
+  "scenes": [{ "narration": "", "image_prompt": "", "motion_prompt": "", "camera": "zoom_in" }],
   "end_text": "${isLast ? 'short closing line' : 'short question like: what happened next?'} in ${series.language}",
   "cta_text": "${isLast ? 'follow for a new story' : `follow for part ${plan.part + 1}`} in ${series.language}",
   "caption": "",
@@ -144,6 +145,7 @@ function validate(ep, plan) {
     return {
       narration: s.narration.trim(),
       image_prompt: s.image_prompt.trim(),
+      motion_prompt: (s.motion_prompt || '').trim(),
       camera: CAMERA_MOVES.includes(s.camera) ? s.camera : CAMERA_MOVES[i % CAMERA_MOVES.length],
     };
   });

@@ -7,6 +7,7 @@ import { loadState, saveState, nextEpisodePlan, recordEpisode } from './state.js
 import { writeEpisode } from './story.js';
 import { speak } from './tts.js';
 import { makeSceneImage } from './images.js';
+import { makeMotionClips } from './kaggleMotion.js';
 import { writeCaptions } from './captions.js';
 import { renderReel } from './render.js';
 import { publishYouTube } from './publish/youtube.js';
@@ -55,6 +56,9 @@ export async function runEpisode({
     images.push(await makeSceneImage(episode.scenes[i], i, path.join(dir, `scene_${i}.png`)));
   }
 
+  // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)
+  const clips = mock ? null : await makeMotionClips(episode.scenes, images.map((im) => im.file), dir);
+
   // 4. Timeline
   const { leadIn, tailPad } = config.render;
   const segments = episode.scenes.map((scene, i) => ({
@@ -62,6 +66,7 @@ export async function runEpisode({
     narration: scene.narration,
     camera: scene.camera,
     image: images[i].file,
+    clip: clips?.[i] || null,
     voice: voices[i],
     duration: leadIn + voices[i].duration + tailPad,
   }));
