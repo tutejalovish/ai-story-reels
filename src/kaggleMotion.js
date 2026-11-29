@@ -23,7 +23,7 @@ async function encodeImage(file, w, h) {
 
 function motionPrompt(scene) {
   const move = scene.motion_prompt || 'subtle natural movement, characters breathe and blink';
-  return `${move}. ${scene.image_prompt}. 3D animated film, smooth motion, consistent characters, cinematic lighting`;
+  return `${move}. ${scene.image_prompt}. animated film, smooth motion, consistent characters, cinematic lighting`;
 }
 
 /**
