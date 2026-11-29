@@ -30,7 +30,7 @@ export async function toVertical(file) {
   fs.renameSync(tmp, file);
 }
 
-async function cloudflare(prompt, dest, seed) {
+async function cloudflare(prompt, dest) {
   const { cfAccountId, cfToken, cfModel } = config.image;
   if (!cfAccountId || !cfToken) throw new Error('CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN missing');
   const body = await fetchJson(
@@ -38,7 +38,7 @@ async function cloudflare(prompt, dest, seed) {
     {
       method: 'POST',
       headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: 8, seed }),
+      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: 8 }),
     },
     { retries: 3, baseDelay: 5000, timeoutMs: 180000 }
   );

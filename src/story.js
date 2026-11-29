@@ -101,7 +101,7 @@ async function callGemini(model, key, prompt) {
           generationConfig: { responseMimeType: 'application/json', temperature: 1.0 },
         }),
       },
-      { retries: 2, baseDelay: 5000, timeoutMs: 180000 }
+      { retries: 1, baseDelay: 5000, timeoutMs: 90000 }
     );
     return { status: res.status, ok: res.ok, text: await res.text() };
   } catch (e) {
