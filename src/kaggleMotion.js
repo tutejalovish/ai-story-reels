@@ -106,6 +106,11 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
         continue;
       }
       if (/complete/i.test(status) || /error|cancel/i.test(status)) break;
+      // The free GPU queue can be long; do not hold the daily post for it
+      if (/queued/i.test(status) && Date.now() - started > Number(process.env.KAGGLE_QUEUE_MIN || 15) * 60 * 1000) {
+        log('Kaggle GPU still queued, giving up on motion for this episode');
+        break;
+      }
     }
     log(`Kaggle kernel status: ${status}`);
 

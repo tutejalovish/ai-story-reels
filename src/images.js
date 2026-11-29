@@ -90,9 +90,12 @@ const PROVIDERS = { cloudflare, pollinations, placeholder };
 function providerChain() {
   const p = config.image.provider;
   const hasCloudflare = Boolean(config.image.cfAccountId && config.image.cfToken);
-  if (p === 'auto') return hasCloudflare ? ['cloudflare', 'pollinations'] : ['pollinations'];
+  // Pollinations is only a keyless fallback for local tests: its free output can be off-prompt
+  // or unsafe, so a channel with Cloudflare keys never publishes it. When Cloudflare fails
+  // (for example the daily free quota is used up) the episode stops instead of posting.
+  if (p === 'auto') return hasCloudflare ? ['cloudflare'] : ['pollinations'];
   if (!PROVIDERS[p]) throw new Error(`Unknown IMAGE_PROVIDER: ${p}`);
-  return p === 'cloudflare' ? ['cloudflare', 'pollinations'] : [p];
+  return [p];
 }
 
 export async function makeSceneImage(scene, index, dest, visualStyle) {
