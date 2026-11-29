@@ -4,6 +4,27 @@ import { fetchJson, sleep, log } from '../util.js';
 
 const graph = (p) => `https://graph.facebook.com/${config.publish.meta.graphVersion}/${p}`;
 
+let resolvedToken = null;
+
+/**
+ * The secret may hold a user token or a Page token. Posting as the Page needs the Page
+ * token, so ask Graph for the Page's own token; if that fails, the secret already is one.
+ */
+export async function pageAccessToken() {
+  if (resolvedToken) return resolvedToken;
+  const { pageToken, pageId } = config.publish.meta;
+  resolvedToken = pageToken;
+  if (pageId) {
+    try {
+      const res = await fetchJson(graph(`${pageId}?fields=access_token&access_token=${pageToken}`), {}, { retries: 1 });
+      if (res.access_token) resolvedToken = res.access_token;
+    } catch {
+      // Keep the token as given
+    }
+  }
+  return resolvedToken;
+}
+
 function requireMeta(...keys) {
   for (const k of keys) {
     if (!config.publish.meta[k]) throw new Error(`Meta setting missing: ${k}`);
@@ -28,7 +49,8 @@ async function uploadBytes(uploadUrl, file, token) {
 /** Instagram Reel via resumable upload (no public video URL needed). */
 export async function publishInstagram({ file, caption }) {
   requireMeta('pageToken', 'igUserId');
-  const { pageToken: token, igUserId, graphVersion } = config.publish.meta;
+  const { igUserId, graphVersion } = config.publish.meta;
+  const token = await pageAccessToken();
 
   const params = new URLSearchParams({
     media_type: 'REELS',
@@ -63,7 +85,8 @@ export async function publishInstagram({ file, caption }) {
 /** Facebook Page Reel via the video_reels upload flow. */
 export async function publishFacebook({ file, caption }) {
   requireMeta('pageToken', 'pageId');
-  const { pageToken: token, pageId } = config.publish.meta;
+  const { pageId } = config.publish.meta;
+  const token = await pageAccessToken();
 
   const start = await fetchJson(graph(`${pageId}/video_reels`), {
     method: 'POST',

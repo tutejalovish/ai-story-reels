@@ -2,13 +2,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config, ROOT } from '../src/config.js';
+import { pageAccessToken } from '../src/publish/meta.js';
 
-const { graphVersion, pageToken, pageId } = config.publish.meta;
-if (!pageToken || !pageId) {
+const { graphVersion, pageId } = config.publish.meta;
+if (!config.publish.meta.pageToken || !pageId) {
   console.error('META_PAGE_ACCESS_TOKEN and FACEBOOK_PAGE_ID are required');
   process.exit(1);
 }
 const graph = (p) => `https://graph.facebook.com/${graphVersion}/${p}`;
+const pageToken = await pageAccessToken();
 
 async function call(url, form) {
   const res = await fetch(url, { method: 'POST', body: form });
