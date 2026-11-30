@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -135,6 +135,33 @@ jobs:
         run: |
           npm ci --silent
           node scripts/facebook-status.js "$TASK_ARG"
+
+      - name: Try free Gemini image generation
+        if: inputs.task == 'gemini-image-test'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          npm ci --silent
+          node scripts/gemini-image-test.js
+      - uses: actions/upload-artifact@v4
+        if: inputs.task == 'gemini-image-test'
+        with:
+          name: gemini-test-image
+          path: gemini_test.png
+          if-no-files-found: ignore
+
+      - name: Try one Cloudflare image
+        if: inputs.task == 'cloudflare-test'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          curl -s -o /tmp/cf.json -w "HTTP %{http_code}\n" -X POST \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/run/@cf/black-forest-labs/flux-1-schnell" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+            -d '{"prompt":"a red apple on a table","steps":4}'
+          head -c 400 /tmp/cf.json | grep -v '"image"' || true
+          date -u
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'
