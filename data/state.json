@@ -23,6 +23,23 @@
       "title": "जादुई घड़ा",
       "part": 1,
       "styleId": "village-3d"
+    },
+    {
+      "date": "2026-11-30T05:06:28.371Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261130_1008_single",
+      "posted": {
+        "youtube": {
+          "id": "VsiIy91lkvY",
+          "url": "https://youtube.com/shorts/VsiIy91lkvY"
+        },
+        "facebook": {
+          "id": "2252726832294784"
+        }
+      },
+      "title": "कावेरी नदी की अनोखी कथा",
+      "part": 1,
+      "styleId": "mythology-cartoon",
+      "standalone": true
     }
   ]
 }
