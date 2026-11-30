@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -162,6 +162,25 @@ jobs:
             -d '{"prompt":"a red apple on a table","steps":4}'
           head -c 400 /tmp/cf.json | grep -v '"image"' || true
           date -u
+
+      - name: Make one test image with the provider chain
+        if: inputs.task == 'image-test'
+        env:
+          IMAGE_PROVIDER: ${{ inputs.arg || 'auto' }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --silent
+          node scripts/image-test.js
+      - uses: actions/upload-artifact@v4
+        if: inputs.task == 'image-test'
+        with:
+          name: test-image
+          path: test_image.png
+          if-no-files-found: ignore
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'

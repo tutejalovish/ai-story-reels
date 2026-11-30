@@ -22,6 +22,7 @@ export const config = {
     cfAccountId: env('CLOUDFLARE_ACCOUNT_ID'),
     cfToken: env('CLOUDFLARE_API_TOKEN'),
     cfModel: env('CLOUDFLARE_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell'),
+    pollinationsKey: env('POLLINATIONS_API_KEY'),
   },
   motion: {
     // kaggle (free GPU, LTX-Video image-to-video) | none (camera moves on stills)

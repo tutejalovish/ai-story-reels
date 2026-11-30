@@ -71,6 +71,25 @@ async function pollinations(prompt, dest, seed) {
   throw new Error('Pollinations kept refusing (rate limit). Use IMAGE_PROVIDER=cloudflare.');
 }
 
+/**
+ * Pollinations with the account's own secret key: no logo and no per-IP limit. Only the free
+ * "flux" model is used; when the free pollen runs out the request fails and the next provider runs.
+ */
+async function pollinationsKey(prompt, dest, seed) {
+  const key = config.image.pollinationsKey;
+  if (!key) throw new Error('POLLINATIONS_API_KEY missing');
+  const url =
+    `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 1500))}` +
+    `?model=flux&width=768&height=1344&seed=${seed}&safe=true&nologo=true`;
+  const res = await fetchRetry(url, { headers: { Authorization: `Bearer ${key}` } }, { retries: 2, baseDelay: 8000, timeoutMs: 180000 });
+  const type = res.headers.get('content-type') || '';
+  if (!res.ok || !type.startsWith('image/')) {
+    throw new Error(`Pollinations HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  }
+  fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+  return { file: dest, remoteUrl: null };
+}
+
 /** Offline test image: a colored gradient with the scene number. */
 async function placeholder(_prompt, dest, _seed, index) {
   const hues = ['#1d3557', '#6a4c93', '#2a9d8f', '#e76f51', '#264653', '#8338ec', '#3a0ca3'];
@@ -85,7 +104,7 @@ async function placeholder(_prompt, dest, _seed, index) {
   return { file: dest, remoteUrl: null };
 }
 
-const PROVIDERS = { cloudflare, pollinations, placeholder };
+const PROVIDERS = { cloudflare, 'pollinations-key': pollinationsKey, pollinations, placeholder };
 
 /** Configured provider first; free providers fall back to Pollinations. "auto" picks the best free one. */
 function providerChain() {
@@ -94,15 +113,31 @@ function providerChain() {
   // Pollinations is only a keyless fallback for local tests: its free output can be off-prompt
   // or unsafe, so a channel with Cloudflare keys never publishes it. When Cloudflare fails
   // (for example the daily free quota is used up) the episode stops instead of posting.
-  if (p === 'auto') return hasCloudflare ? ['cloudflare'] : ['pollinations'];
+  // A keyed Pollinations account (no logo) is the backup when Cloudflare's daily quota is used up;
+  // the Gemini image check still reviews every picture before it can be posted.
+  const hasPollinationsKey = Boolean(config.image.pollinationsKey);
+  if (p === 'auto') {
+    const chain = [];
+    if (hasCloudflare) chain.push('cloudflare');
+    if (hasPollinationsKey) chain.push('pollinations-key');
+    return chain.length ? chain : ['pollinations'];
+  }
   if (!PROVIDERS[p]) throw new Error(`Unknown IMAGE_PROVIDER: ${p}`);
   return [p];
 }
 
+// Providers that said their free quota is used up are skipped for the rest of the run
+const exhausted = new Set();
+const attemptsPerScene = new Map();
+
 export async function makeSceneImage(scene, index, dest, visualStyle) {
-  const seed = series.seed + index;
+  // A new seed on every retry, so a rejected picture is not made again identically
+  const attempt = (attemptsPerScene.get(index) || 0) + 1;
+  attemptsPerScene.set(index, attempt);
+  const seed = series.seed + index + (attempt - 1) * 1000;
   let lastErr;
   for (const name of providerChain()) {
+    if (exhausted.has(name)) continue;
     try {
       log(`Image ${index + 1} via ${name}`);
       const result = await PROVIDERS[name](fullImagePrompt(scene, visualStyle), dest, seed, index);
@@ -114,6 +149,7 @@ export async function makeSceneImage(scene, index, dest, visualStyle) {
     } catch (e) {
       lastErr = e;
       log(`Image ${index + 1} via ${name} failed: ${e.message.slice(0, 300)}`);
+      if (/daily free allocation|HTTP 402|insufficient|balance/i.test(e.message)) exhausted.add(name);
     }
   }
   throw lastErr;
