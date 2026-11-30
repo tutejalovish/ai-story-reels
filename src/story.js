@@ -58,7 +58,7 @@ Reply with ONLY this JSON:
   "hook_text": "",
   "scenes": [{ "narration": "", "image_prompt": "", "motion_prompt": "", "camera": "zoom_in" }],
   "end_text": "${isLast ? 'short closing line (for example a short blessing or the lesson)' : 'short question like: what happened next?'} in ${series.language}",
-  "cta_text": "${isLast ? 'follow for a new story' : `follow for part ${plan.part + 1}`} in ${series.language}",
+  "cta_text": "${isLast ? 'नई कहानी के लिए फॉलो करें' : `भाग ${plan.part + 1} के लिए फॉलो करें`} (write it in ${series.language}, Devanagari)",
   "caption": "",
   "youtube_title": "",
   "summary": ""
@@ -176,6 +176,14 @@ function validate(ep, plan) {
   for (const key of ['hook_text', 'end_text', 'cta_text', 'caption', 'youtube_title', 'summary']) {
     ep[key] = (ep[key] || '').trim();
   }
+  // On-screen text must be Hindi; replace English or instruction-like leftovers with a safe default
+  const latinHeavy = (t) => (t.match(/[A-Za-z]/g) || []).length > (t.match(/[\u0900-\u097F]/g) || []).length;
+  const isLast = plan.part === plan.totalParts;
+  if (!ep.cta_text || latinHeavy(ep.cta_text) || /\(write it/i.test(ep.cta_text)) {
+    ep.cta_text = isLast ? 'नई कहानी के लिए फॉलो करें' : `भाग ${plan.part + 1} के लिए फॉलो करें`;
+  }
+  if (latinHeavy(ep.end_text)) ep.end_text = isLast ? 'जय हो!' : 'आगे क्या हुआ?';
+  if (latinHeavy(ep.hook_text)) ep.hook_text = ep.title;
   return ep;
 }
 
