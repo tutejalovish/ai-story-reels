@@ -36,7 +36,7 @@ export async function reviewImage(file, scene, characters) {
     { text: `${RULES}\n\nScene narration (Hindi): ${scene.narration}\nScene description: ${scene.image_prompt}${who}` },
     { inline_data: { mime_type: 'image/jpeg', data } },
   ];
-  const text = await askGemini(prompt, 0.1);
+  const text = await askGemini(prompt, 0.1, { preferLite: true });
   const verdict = extractJson(text);
   return { ok: verdict.ok === true, problems: Array.isArray(verdict.problems) ? verdict.problems : [] };
 }

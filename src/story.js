@@ -121,29 +121,37 @@ async function callGemini(model, key, prompt, temperature = 1.0) {
   }
 }
 
-export async function askGemini(prompt, temperature = 1.0) {
+// Models that answered "daily quota used up" (free tier: about 20 requests per model per day)
+const quotaDone = new Set();
+let flashModels = null;
+
+/**
+ * Ask Gemini, moving through every available Flash model when one is overloaded, retired or out
+ * of its free daily quota. preferLite starts with the Flash-Lite models (used by the image check,
+ * so the bigger models stay free for writing stories).
+ */
+export async function askGemini(prompt, temperature = 1.0, { preferLite = false } = {}) {
   const { geminiKey, geminiModel } = config.story;
   if (!geminiKey) throw new Error('GEMINI_API_KEY is missing');
-  const first = geminiModelInUse || geminiModel;
-  let res = await callGemini(first, geminiKey, prompt, temperature);
-  let model = first;
+  if (!flashModels) flashModels = await listFlashModels(geminiKey).catch(() => []);
+  const lite = flashModels.filter((m) => m.endsWith('lite'));
+  const full = flashModels.filter((m) => !m.endsWith('lite'));
+  const preferred = preferLite ? [...lite, geminiModelInUse, geminiModel, ...full] : [geminiModelInUse, geminiModel, ...full, ...lite];
+  const order = [...new Set(preferred.filter(Boolean))].filter((m) => !quotaDone.has(m));
 
-  // Retired (404) or overloaded (503/429): try the model Google suggests, then other Flash models
-  if (!res.ok && [404, 429, 503].includes(res.status)) {
-    const suggested = res.text.match(/use models\/([\w.-]+)/)?.[1];
-    const others = await listFlashModels(geminiKey).catch(() => []);
-    const fallbacks = [...new Set([suggested, ...others].filter(Boolean))].filter((m) => m !== first);
-    for (const next of fallbacks.slice(0, 3)) {
-      log(`Gemini "${model}" failed (${res.status}), trying "${next}"`);
-      model = next;
-      res = await callGemini(model, geminiKey, prompt, temperature);
-      if (res.ok) break;
+  let res = null;
+  for (const model of order) {
+    res = await callGemini(model, geminiKey, prompt, temperature);
+    if (res.ok) {
+      if (!preferLite) geminiModelInUse = model;
+      const body = JSON.parse(res.text);
+      return body.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') ?? '';
     }
+    if (/per day|PerDay/i.test(res.text)) quotaDone.add(model);
+    if (![404, 429, 503].includes(res.status)) break;
+    log(`Gemini "${model}" failed (${res.status}${quotaDone.has(model) ? ', daily quota used up' : ''}), trying the next model`);
   }
-  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}: ${res.text.slice(0, 800)}`);
-  geminiModelInUse = model;
-  const body = JSON.parse(res.text);
-  return body.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') ?? '';
+  throw new Error(`Gemini HTTP ${res?.status}: ${(res?.text || 'no model available').slice(0, 800)}`);
 }
 
 function validate(ep, plan) {
