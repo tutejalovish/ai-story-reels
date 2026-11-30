@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -181,6 +181,20 @@ jobs:
           name: test-image
           path: test_image.png
           if-no-files-found: ignore
+
+      - name: Delete a posted reel (arg = "youtube <id>" or "facebook <id>")
+        if: inputs.task == 'delete-post'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          TASK_ARG: ${{ inputs.arg }}
+        run: |
+          npm ci --silent
+          node scripts/delete-post.js $TASK_ARG
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'

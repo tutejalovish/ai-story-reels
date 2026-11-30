@@ -91,7 +91,7 @@ async function pollinationsKey(prompt, dest, seed, index) {
   if (!key) throw new Error('POLLINATIONS_API_KEY missing');
   const url =
     `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 1500))}` +
-    `?model=${model}&width=768&height=1344&seed=${seed}&safe=true&nologo=true`;
+    `?model=${model}&width=1080&height=1920&seed=${seed}&safe=true&nologo=true&enhance=false`;
   const res = await fetchRetry(url, { headers: { Authorization: `Bearer ${key}` } }, { retries: 2, baseDelay: 8000, timeoutMs: 180000 });
   const type = res.headers.get('content-type') || '';
   if (!res.ok || !type.startsWith('image/')) {
