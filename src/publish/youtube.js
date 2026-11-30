@@ -10,7 +10,7 @@ export async function publishYouTube({ file, episode, description, tags }) {
   auth.setCredentials({ refresh_token: refreshToken });
   const youtube = google.youtube({ version: 'v3', auth });
 
-  const base = episode.youtube_title || `${episode.title} - Part ${episode.part}`;
+  const base = episode.youtube_title || (episode.standalone ? episode.title : `${episode.title} - Part ${episode.part}`);
   const title = `${base.slice(0, 88)} #Shorts`;
 
   const res = await youtube.videos.insert({

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { config, series } from './config.js';
 import { log, mapLimit } from './util.js';
-import { loadState, saveState, nextEpisodePlan, recordEpisode } from './state.js';
+import { loadState, saveState, nextEpisodePlan, standalonePlan, recordEpisode } from './state.js';
 import { writeEpisode } from './story.js';
 import { speak } from './tts.js';
 import { makeSceneImage } from './images.js';
@@ -22,11 +22,11 @@ function stamp() {
 }
 
 export function buildCaption(episode) {
-  const tags = [...new Set([...series.hashtags, `part${episode.part}`])];
+  const tags = [...new Set([...series.hashtags, ...(episode.standalone ? [] : [`part${episode.part}`])])];
   const hashtagLine = tags.map((t) => `#${t}`).join(' ');
   return {
     caption: `${episode.caption}\n\n${hashtagLine}`,
-    description: `${episode.caption}\n\n${episode.title} - Part ${episode.part}\n\n${hashtagLine}`,
+    description: `${episode.caption}\n\n${episode.standalone ? episode.title : `${episode.title} - Part ${episode.part}`}\n\n${hashtagLine}`,
     tags,
   };
 }
@@ -36,13 +36,14 @@ export async function runEpisode({
   post = true,
   advance = false,
   platforms = config.publish.platforms,
+  standaloneStyle = null,
 } = {}) {
   const state = loadState();
-  const plan = nextEpisodePlan(state);
+  const plan = standaloneStyle ? standalonePlan(state, standaloneStyle) : nextEpisodePlan(state);
 
   // 1. Story and script
   const episode = await writeEpisode(plan, { mock });
-  const dir = path.join(config.paths.output, `${stamp()}_part${episode.part}`);
+  const dir = path.join(config.paths.output, `${stamp()}_${episode.standalone ? 'single' : `part${episode.part}`}`);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'episode.json'), JSON.stringify(episode, null, 2));
   log(`Episode: "${episode.title}" part ${episode.part}, style ${episode.styleId}, ${episode.scenes.length} scenes -> ${dir}`);
@@ -139,11 +140,13 @@ export async function runEpisode({
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   const platformsArg = argv.find((a) => a.startsWith('--platforms='));
+  const singleArg = argv.find((a) => a.startsWith('--single='));
   runEpisode({
     mock: argv.includes('--mock'),
     post: !argv.includes('--no-post'),
     advance: argv.includes('--advance'),
     platforms: platformsArg ? platformsArg.split('=')[1].split(',') : config.publish.platforms,
+    standaloneStyle: singleArg ? singleArg.split('=')[1] : null,
   })
     .then((r) => log('Done', r.video))
     .catch((e) => {

@@ -5,7 +5,7 @@ import { fetchJson, fetchRetry, extractJson, log } from './util.js';
 
 const CAMERA_MOVES = ['zoom_in', 'zoom_out', 'pan_left', 'pan_right'];
 
-function buildPrompt(plan) {
+export function buildPrompt(plan) {
   const characterBlock = plan.characters
     ? `Recurring characters (reuse these exact descriptions in image prompts whenever they appear, and return them unchanged in "characters"):\n${Object.entries(
         plan.characters
@@ -20,7 +20,9 @@ function buildPrompt(plan) {
       ? `Start a brand new story. Do not reuse these past titles: ${plan.pastTitles.slice(-30).join(', ') || 'none'}.`
       : `Continue the story "${plan.storyTitle}". What happened so far:\n${plan.previousParts.join('\n')}`;
 
-  const ending = isLast
+  const ending = plan.totalParts === 1
+    ? 'End with a satisfying resolution and the clear spiritual or moral lesson.'
+    : isLast
     ? 'This is the final part: resolve the mystery with a satisfying twist and a clear, warm moral.'
     : `End on a strong cliffhanger so viewers follow for part ${plan.part + 1}.`;
 
@@ -29,13 +31,15 @@ Channel: ${series.channelName}. Genre for this story: ${plan.style.genre}.
 The art style is fixed by the system, so do not describe art style in image prompts; describe only the shot.${plan.style.notes ? `\nImportant for this genre: ${plan.style.notes}` : ''}
 Narration language: ${series.language} (simple, spoken, emotional; Devanagari script).
 
-This is part ${plan.part} of ${plan.totalParts}. ${continuity}
+${plan.totalParts === 1
+  ? `${continuity}\nThis is a COMPLETE story told in one single reel, not a series: tell it fully from beginning to end. Never mention parts or "next part".`
+  : `This is part ${plan.part} of ${plan.totalParts}. ${continuity}`}
 ${ending}
 
 ${characterBlock}
 
 Rules:
-- Exactly ${series.scenesPerEpisode} scenes. Total narration 25 to 40 seconds when spoken.
+- Exactly ${plan.scenes || series.scenesPerEpisode} scenes. Total narration ${plan.totalParts === 1 ? '45 to 60' : '25 to 40'} seconds when spoken.
 - Scene 1 must hook in the first 2 seconds (a surprising question, danger, or mystery).
 - Each narration line: one or two short sentences, max 22 words.
 - image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Include full character descriptions every time a character appears. No text in the image.
@@ -53,7 +57,7 @@ Reply with ONLY this JSON:
   "part": ${plan.part},
   "hook_text": "",
   "scenes": [{ "narration": "", "image_prompt": "", "motion_prompt": "", "camera": "zoom_in" }],
-  "end_text": "${isLast ? 'short closing line' : 'short question like: what happened next?'} in ${series.language}",
+  "end_text": "${isLast ? 'short closing line (for example a short blessing or the lesson)' : 'short question like: what happened next?'} in ${series.language}",
   "cta_text": "${isLast ? 'follow for a new story' : `follow for part ${plan.part + 1}`} in ${series.language}",
   "caption": "",
   "youtube_title": "",
@@ -147,6 +151,7 @@ function validate(ep, plan) {
     throw new Error('Story JSON is missing title or scenes');
   }
   ep.part = plan.part;
+  ep.standalone = Boolean(plan.standalone);
   ep.styleId = plan.style.id;
   ep.visualStyle = plan.style.visualStyle;
   // Keep established characters stable across parts; otherwise use what the model created

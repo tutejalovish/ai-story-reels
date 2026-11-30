@@ -23,7 +23,7 @@ const styleById = (id) => series.styles.find((s) => s.id === id);
 
 /** Rotate through the styles so every new story has a different genre and look. */
 function nextStyle(state) {
-  const used = state.history.filter((h) => h.part === 1).map((h) => h.styleId);
+  const used = state.history.filter((h) => h.part === 1 && !h.standalone).map((h) => h.styleId);
   const lastId = used[used.length - 1];
   const lastIndex = series.styles.findIndex((s) => s.id === lastId);
   return series.styles[(lastIndex + 1) % series.styles.length];
@@ -56,7 +56,28 @@ export function nextEpisodePlan(state) {
   };
 }
 
+/** A one-off complete story in a single reel; it does not touch the running series. */
+export function standalonePlan(state, styleId) {
+  const style = styleById(styleId);
+  if (!style) throw new Error(`Unknown style: ${styleId}`);
+  return {
+    part: 1,
+    totalParts: 1,
+    standalone: true,
+    storyTitle: null,
+    previousParts: [],
+    pastTitles: state.history.map((h) => h.title),
+    style,
+    characters: style.characters || null,
+    scenes: 8,
+  };
+}
+
 export function recordEpisode(state, episode, record) {
+  if (episode.standalone) {
+    state.history.push({ ...record, title: episode.title, part: 1, styleId: episode.styleId, standalone: true });
+    return;
+  }
   if (episode.part === 1 || !state.arc) {
     state.arc = {
       title: episode.title,
