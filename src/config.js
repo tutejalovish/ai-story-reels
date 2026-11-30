@@ -23,6 +23,7 @@ export const config = {
     cfToken: env('CLOUDFLARE_API_TOKEN'),
     cfModel: env('CLOUDFLARE_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell'),
     pollinationsKey: env('POLLINATIONS_API_KEY'),
+    pollinationsModels: env('POLLINATIONS_MODELS', 'flux,zimage').split(',').map((m) => m.trim()).filter(Boolean),
   },
   motion: {
     // kaggle (free GPU, LTX-Video image-to-video) | none (camera moves on stills)
@@ -66,7 +67,7 @@ export const config = {
   review: {
     // Gemini looks at every scene image before posting (nudity, disrespect, text, wrong subject)
     enabled: env('REVIEW_IMAGES', 'on') !== 'off',
-    attempts: Number(env('REVIEW_ATTEMPTS', '3')),
+    attempts: Number(env('REVIEW_ATTEMPTS', '5')),
   },
   render: {
     width: 1080,

@@ -75,12 +75,15 @@ async function pollinations(prompt, dest, seed) {
  * Pollinations with the account's own secret key: no logo and no per-IP limit. Only the free
  * "flux" model is used; when the free pollen runs out the request fails and the next provider runs.
  */
-async function pollinationsKey(prompt, dest, seed) {
+async function pollinationsKey(prompt, dest, seed, index) {
   const key = config.image.pollinationsKey;
+  // Alternate models on retries: a picture one model keeps getting wrong often works on the other
+  const models = config.image.pollinationsModels;
+  const model = models[((attemptsPerScene.get(index) || 1) - 1) % models.length];
   if (!key) throw new Error('POLLINATIONS_API_KEY missing');
   const url =
     `https://gen.pollinations.ai/image/${encodeURIComponent(prompt.slice(0, 1500))}` +
-    `?model=flux&width=768&height=1344&seed=${seed}&safe=true&nologo=true`;
+    `?model=${model}&width=768&height=1344&seed=${seed}&safe=true&nologo=true`;
   const res = await fetchRetry(url, { headers: { Authorization: `Bearer ${key}` } }, { retries: 2, baseDelay: 8000, timeoutMs: 180000 });
   const type = res.headers.get('content-type') || '';
   if (!res.ok || !type.startsWith('image/')) {
