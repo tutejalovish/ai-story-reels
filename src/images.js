@@ -38,7 +38,8 @@ async function cloudflare(prompt, dest) {
     {
       method: 'POST',
       headers: { Authorization: `Bearer ${cfToken}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: 8 }),
+      // FLUX schnell is distilled for 1-4 steps; each extra step costs about 9.6 neurons of the free daily 10k
+      body: JSON.stringify({ prompt: prompt.slice(0, 2000), steps: Number(process.env.CF_STEPS || 4) }),
     },
     { retries: 3, baseDelay: 5000, timeoutMs: 180000 }
   );
