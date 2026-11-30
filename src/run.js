@@ -63,7 +63,7 @@ export async function runEpisode({
   }
 
   // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)
-  const clips = mock ? null : await makeMotionClips(episode.scenes, images.map((im) => im.file), dir);
+  const clips = mock ? null : await makeMotionClips(episode.scenes, images.map((im) => im.file), dir, episode.characters);
 
   // 4. Timeline
   const { leadIn, tailPad } = config.render;

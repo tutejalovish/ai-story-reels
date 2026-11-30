@@ -2,11 +2,36 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { config, ROOT } from './config.js';
 import { run, sleep, log, probeDuration } from './util.js';
+import { reviewImage } from './review.js';
 
 const NEGATIVE =
   'worst quality, blurry, jittery, distorted face, deformed hands, extra limbs, text, watermark, flicker';
 
 const kaggle = (args) => run('kaggle', args, { env: process.env });
+
+/**
+ * Video models sometimes melt faces, stretch bodies or drift into a blurry zoom. Gemini checks
+ * frames from the middle and the end of every clip; a rejected clip falls back to the clean still.
+ */
+async function clipLooksGood(clip, scene, duration, characters) {
+  for (const t of [duration / 2, Math.max(duration - 0.2, 0)]) {
+    const frame = `${clip}.check.jpg`;
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-ss', t.toFixed(2), '-i', clip, '-frames:v', '1', frame]);
+    try {
+      const v = await reviewImage(frame, scene, characters, CLIP_RULES);
+      if (!v.ok) return { ok: false, why: v.problems.join('; ') };
+    } catch (e) {
+      return { ok: false, why: `check unavailable: ${e.message.slice(0, 120)}` };
+    } finally {
+      fs.rmSync(frame, { force: true });
+    }
+  }
+  return { ok: true };
+}
+
+const CLIP_RULES = `This picture is one frame of a short AI animation made from the scene image.
+Also REJECT it if faces or bodies look melted, smeared, stretched or warped, if the frame is very blurry,
+or if the main character has lost its shape. Normal motion blur on a small moving part is fine.`;
 
 /** Scale and compress a scene image to the model's input size before embedding it. */
 async function encodeImage(file, w, h) {
@@ -31,7 +56,7 @@ function motionPrompt(scene) {
  * Returns an array of clip paths (null where a clip could not be made), or null when
  * motion is off or Kaggle fails — the renderer then uses camera moves on the stills.
  */
-export async function makeMotionClips(scenes, imageFiles, dir) {
+export async function makeMotionClips(scenes, imageFiles, dir, characters = null) {
   const m = config.motion;
   if (m.provider !== 'kaggle') return null;
   if (!m.kaggleUser || !m.kaggleToken) {
@@ -132,7 +157,14 @@ export async function makeMotionClips(scenes, imageFiles, dir) {
     for (let i = 0; i < scenes.length; i++) {
       const file = path.join(outDir, `clip_${i}.mp4`);
       if (fs.existsSync(file) && fs.statSync(file).size > 10000) {
-        clips.push({ file, duration: await probeDuration(file) });
+        const duration = await probeDuration(file);
+        const check = await clipLooksGood(file, scenes[i], duration, characters);
+        if (check.ok) {
+          clips.push({ file, duration });
+        } else {
+          log(`Clip ${i + 1} rejected (${check.why}), using the still image`);
+          clips.push(null);
+        }
       } else {
         clips.push(null);
       }

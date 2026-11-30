@@ -17,6 +17,14 @@ export async function toVertical(file) {
   const out = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', file]);
   const [w, h] = out.trim().split(',').map(Number);
   if (!w || !h || Math.abs(w / h - W / H) < 0.02) return;
+  const tmp0 = file.replace(/\.(\w+)$/, '.vertical.png');
+  // Portrait pictures close to 9:16 fill the whole screen (a small crop of the sides or top)
+  if (w / h >= 0.45 && w / h <= 0.8) {
+    await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', file,
+      '-vf', `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H}`, '-frames:v', '1', tmp0]);
+    fs.renameSync(tmp0, file);
+    return;
+  }
   const fgH = Math.round(H * 0.72);
   const tmp = file.replace(/\.(\w+)$/, '.vertical.png');
   await run('ffmpeg', [

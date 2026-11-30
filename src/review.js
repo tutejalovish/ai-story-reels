@@ -23,7 +23,7 @@ deities, an elephant head for Ganesha, animals, stylised or cartoon art, small a
 Reply with JSON only: {"ok": true or false, "problems": ["short reason", ...]}`;
 
 /** Ask Gemini to look at one scene image. Returns { ok, problems }. */
-export async function reviewImage(file, scene, characters) {
+export async function reviewImage(file, scene, characters, extraRules = '') {
   const small = `${file}.review.jpg`;
   await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', file, '-vf', 'scale=-2:768', '-q:v', '4', '-frames:v', '1', small]);
   const data = fs.readFileSync(small).toString('base64');
@@ -33,7 +33,7 @@ export async function reviewImage(file, scene, characters) {
     ? `\nCharacters in this story: ${Object.entries(characters).map(([n, d]) => `${n}: ${d}`).join('; ')}`
     : '';
   const prompt = [
-    { text: `${RULES}\n\nScene narration (Hindi): ${scene.narration}\nScene description: ${scene.image_prompt}${who}` },
+    { text: `${RULES}${extraRules ? `\n\n${extraRules}` : ''}\n\nScene narration (Hindi): ${scene.narration}\nScene description: ${scene.image_prompt}${who}` },
     { inline_data: { mime_type: 'image/jpeg', data } },
   ];
   const text = await askGemini(prompt, 0.1, { preferLite: true });
