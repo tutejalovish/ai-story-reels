@@ -42,7 +42,7 @@ Rules:
 - Exactly ${plan.scenes || series.scenesPerEpisode} scenes. Total narration ${plan.totalParts === 1 ? '45 to 60' : '25 to 40'} seconds when spoken.
 - Scene 1 must hook in the first 2 seconds (a surprising question, danger, or mystery).
 - Each narration line: one or two short sentences, max 22 words.
-- image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Include full character descriptions every time a character appears. No text in the image.
+- image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Keep it simple for an image model: one main character, at most two, with one clear action; avoid hands touching another body, crowds and complex interactions. Include full character descriptions every time a character appears. No text in the image.
 - motion_prompt: English, one short sentence describing what moves in the shot (character action, wind, light, camera).
 - camera: one of ${CAMERA_MOVES.join(', ')}.
 - hook_text: 2 to 4 word on-screen title in ${series.language}.

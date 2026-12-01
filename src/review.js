@@ -20,7 +20,8 @@ These are FINE and must not cause a rejection: traditional bare-chested men, dei
 (for example Shiva, Hanuman or a rishi in a dhoti), blue skin for Shiva or Vishnu, multiple arms on
 deities, an elephant head for Ganesha, animals, stylised or cartoon art, small artistic flaws.
 
-Reply with JSON only: {"ok": true or false, "problems": ["short reason", ...]}`;
+Reply with JSON only: {"ok": true or false, "severe": true or false, "problems": ["short reason", ...]}
+Set "severe" to true only for rules 1 to 4 (nudity, disrespect, gore or scary content, text or watermarks).`;
 
 /** Ask Gemini to look at one scene image. Returns { ok, problems }. */
 export async function reviewImage(file, scene, characters, extraRules = '') {
@@ -38,7 +39,11 @@ export async function reviewImage(file, scene, characters, extraRules = '') {
   ];
   const text = await askGemini(prompt, 0.1, { preferLite: true });
   const verdict = extractJson(text);
-  return { ok: verdict.ok === true, problems: Array.isArray(verdict.problems) ? verdict.problems : [] };
+  return {
+    ok: verdict.ok === true,
+    severe: verdict.ok !== true && verdict.severe !== false,
+    problems: Array.isArray(verdict.problems) ? verdict.problems : [],
+  };
 }
 
 /**
@@ -57,6 +62,12 @@ export async function makeCheckedImage(make, scene, index, characters) {
       return image;
     }
     problems = verdict.problems;
+    // After the last attempt, a picture that only misses some detail of the scene (a second
+    // character, a pose) is still safe to show; anything with a severe problem never is
+    if (attempt === attempts && !verdict.severe) {
+      log(`Image ${index + 1}: using the last attempt, its only issues are minor (${problems.join('; ')})`);
+      return image;
+    }
     log(`Image ${index + 1} rejected (attempt ${attempt}/${attempts}): ${problems.join('; ')}`);
   }
   throw new Error(`Image ${index + 1} failed the safety check ${attempts} times (${problems.join('; ')}), not posting`);
