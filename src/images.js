@@ -6,7 +6,8 @@ const { width: W, height: H } = config.render;
 
 /** Full prompt with the series style so every scene looks like the same film. */
 export function fullImagePrompt(scene, visualStyle) {
-  return `${scene.image_prompt}. Main subject centered in frame. ${visualStyle || series.styles[0].visualStyle}`;
+  // The scene comes first and the style adds no scenery of its own, so every picture shows its own setting
+  return `${scene.image_prompt}. Main subject centered in frame. Art style: ${visualStyle || series.styles[0].visualStyle}`;
 }
 
 /**
