@@ -93,6 +93,23 @@
       "title": "जादुई घड़ा - भाग 3",
       "part": 3,
       "styleId": "village-3d"
+    },
+    {
+      "date": "2026-12-01T13:38:49.231Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261201_1905_single",
+      "posted": {
+        "youtube": {
+          "id": "RdxuefCzwUU",
+          "url": "https://youtube.com/shorts/RdxuefCzwUU"
+        },
+        "facebook": {
+          "id": "4306633612960089"
+        }
+      },
+      "title": "समुद्र मंथन और नीलकंठ महादेव",
+      "part": 1,
+      "styleId": "mythology-cartoon",
+      "standalone": true
     }
   ]
 }
