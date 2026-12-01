@@ -3,7 +3,11 @@ name: Daily story reel
 on:
   schedule:
     # 12:30 UTC = 6:00 PM IST. GitHub may start scheduled runs a few minutes late.
-    - cron: '30 12 * * *'
+    # GitHub often starts scheduled runs late or drops them, so there are three tries; a run
+    # that finds today's series reel already posted exits without doing anything.
+    - cron: '17 12 * * *'
+    - cron: '47 13 * * *'
+    - cron: '23 15 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -22,7 +26,7 @@ on:
       no_motion:
         description: 'Skip the Kaggle animation and use sharp still images with camera moves'
         type: boolean
-        default: false
+        default: true
       mock:
         description: 'Re-make the example episode (Jadui Ghada part 1) instead of a new one'
         type: boolean
@@ -94,12 +98,14 @@ jobs:
           PLATFORMS_INPUT: ${{ inputs.platforms }}
           SINGLE_STYLE: ${{ inputs.single_style }}
           NO_MOTION: ${{ inputs.no_motion }}
+          SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: |
           extra=""
           [ -n "$PLATFORMS_INPUT" ] && extra="$extra --platforms=$PLATFORMS_INPUT"
           [ "${{ inputs.mock }}" = "true" ] && extra="$extra --mock"
           [ -n "$SINGLE_STYLE" ] && extra="$extra --single=$SINGLE_STYLE"
-          [ "$NO_MOTION" = "true" ] && export MOTION_PROVIDER=none
+          # Kaggle clips are still softer than the stills, so motion is off unless asked for
+          [ "$NO_MOTION" != "false" ] && export MOTION_PROVIDER=none
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "post" ]; then
             node src/run.js $extra
           else

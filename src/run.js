@@ -39,6 +39,14 @@ export async function runEpisode({
   standaloneStyle = null,
 } = {}) {
   const state = loadState();
+  // Scheduled runs: skip when a series reel already went out in the last 16 hours
+  if (process.env.SCHEDULED === 'true' && !standaloneStyle) {
+    const last = state.history.filter((h) => !h.standalone && h.date).map((h) => Date.parse(h.date)).sort().pop();
+    if (last && Date.now() - last < 16 * 3600 * 1000) {
+      log(`A series reel was posted ${((Date.now() - last) / 3600000).toFixed(1)} hours ago, nothing to do`);
+      return;
+    }
+  }
   const plan = standaloneStyle ? standalonePlan(state, standaloneStyle) : nextEpisodePlan(state);
 
   // 1. Story and script
