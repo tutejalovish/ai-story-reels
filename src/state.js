@@ -22,11 +22,19 @@ export function saveState(state) {
 const styleById = (id) => series.styles.find((s) => s.id === id);
 
 /** Rotate through the styles so every new story has a different genre and look. */
+const isMythology = (id) => /^mythology/.test(id || '');
+
+/**
+ * Mythology (Bhagwan) stories get every second story; the other genres share the rest.
+ * Inside each group the styles rotate in config order.
+ */
 function nextStyle(state) {
   const used = state.history.filter((h) => h.part === 1 && !h.standalone).map((h) => h.styleId);
-  const lastId = used[used.length - 1];
-  const lastIndex = series.styles.findIndex((s) => s.id === lastId);
-  return series.styles[(lastIndex + 1) % series.styles.length];
+  const wantMythology = !isMythology(used[used.length - 1]);
+  const group = series.styles.filter((s) => isMythology(s.id) === wantMythology);
+  const lastInGroup = [...used].reverse().find((id) => isMythology(id) === wantMythology);
+  const lastIndex = group.findIndex((s) => s.id === lastInGroup);
+  return group[(lastIndex + 1) % group.length];
 }
 
 /** What the next episode should be: a new story or the next part of the running one. */
