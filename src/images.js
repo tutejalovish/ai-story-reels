@@ -129,9 +129,11 @@ function providerChain() {
   // the Gemini image check still reviews every picture before it can be posted.
   const hasPollinationsKey = Boolean(config.image.pollinationsKey);
   if (p === 'auto') {
+    // Pollinations makes true 1080x1920 portrait pictures that fill the screen; Cloudflare's
+    // FLUX only makes squares (shown with blurred bars), so it is the backup
     const chain = [];
-    if (hasCloudflare) chain.push('cloudflare');
     if (hasPollinationsKey) chain.push('pollinations-key');
+    if (hasCloudflare) chain.push('cloudflare');
     return chain.length ? chain : ['pollinations'];
   }
   if (!PROVIDERS[p]) throw new Error(`Unknown IMAGE_PROVIDER: ${p}`);
