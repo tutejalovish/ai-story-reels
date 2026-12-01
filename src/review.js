@@ -21,7 +21,7 @@ These are FINE and must not cause a rejection: traditional bare-chested men, dei
 deities, an elephant head for Ganesha, animals, stylised or cartoon art, small artistic flaws.
 
 Reply with JSON only: {"ok": true or false, "severe": true or false, "problems": ["short reason", ...]}
-Set "severe" to true only for rules 1 to 4 (nudity, disrespect, gore or scary content, text or watermarks).`;
+Set "severe" to true for rules 1 to 5 (nudity, disrespect, gore or scary content, text or watermarks, broken anatomy); only rule 6 alone is not severe.`;
 
 /** Ask Gemini to look at one scene image. Returns { ok, problems }. */
 export async function reviewImage(file, scene, characters, extraRules = '') {
