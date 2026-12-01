@@ -133,12 +133,13 @@ jobs:
           retention-days: 14
 
       - name: Save series progress
-        if: success()
+        if: always()
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then
             git config user.name "story-reel-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/state.json
             git commit -m "Update series progress [skip ci]"
-            git push
+            # Code pushes may land while a reel is being made; replay the state commit on top
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
           fi

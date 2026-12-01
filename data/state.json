@@ -1,10 +1,11 @@
 {
   "arc": {
     "title": "जादुई घड़ा",
-    "partsDone": 2,
+    "partsDone": 3,
     "summaries": [
       "Part 1: Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door.",
-      "Part 2: The hooded stranger reveals that the magic pot steals the owner's health and happiness in exchange for doubled money, causing Dadi to suddenly fall gravely ill. The stranger warns Ramu that he must destroy the pot before sunrise to save his grandmother, but as Ramu prepares to break it, the pot begins bursting with dangerous dark magic."
+      "Part 2: The hooded stranger reveals that the magic pot steals the owner's health and happiness in exchange for doubled money, causing Dadi to suddenly fall gravely ill. The stranger warns Ramu that he must destroy the pot before sunrise to save his grandmother, but as Ramu prepares to break it, the pot begins bursting with dangerous dark magic.",
+      "Part 3: Final part, the Jadui Ghada story ends with its lesson."
     ],
     "styleId": "village-3d",
     "characters": {
@@ -76,6 +77,21 @@
       },
       "title": "जादुई घड़ा - भाग 2",
       "part": 2,
+      "styleId": "village-3d"
+    },
+    {
+      "date": "2026-12-01T13:28:39.317Z",
+      "posted": {
+        "youtube": {
+          "id": "S9V_I8yoQLk",
+          "url": "https://youtube.com/shorts/S9V_I8yoQLk"
+        },
+        "facebook": {
+          "id": "1451679830485642"
+        }
+      },
+      "title": "जादुई घड़ा - भाग 3",
+      "part": 3,
       "styleId": "village-3d"
     }
   ]
