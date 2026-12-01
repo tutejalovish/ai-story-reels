@@ -14,7 +14,7 @@ REJECT the image if ANY of these is true:
 3. Gore, blood, horror or violence that would scare small children.
 4. Visible letters, words, captions, logos or watermarks anywhere in the image.
 5. Badly broken anatomy that viewers will notice: melted or extra faces, many extra limbs or fingers.
-6. The image clearly does not show what the scene describes (wrong main subject).
+6. The image shows something clearly different from the scene (for example the wrong main character, a modern city in an ancient story, or the wrong kind of creature). A missing secondary character, a different pose or a slightly different setting is FINE.
 
 These are FINE and must not cause a rejection: traditional bare-chested men, deities or sages
 (for example Shiva, Hanuman or a rishi in a dhoti), blue skin for Shiva or Vishnu, multiple arms on

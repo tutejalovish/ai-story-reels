@@ -147,7 +147,10 @@ export async function makeSceneImage(scene, index, dest, visualStyle) {
   attemptsPerScene.set(index, attempt);
   const seed = series.seed + index + (attempt - 1) * 1000;
   let lastErr;
-  for (const name of providerChain()) {
+  // From the third attempt on, start with the other provider: one model may keep failing a scene
+  let chain = providerChain();
+  if (attempt >= 3 && chain.length > 1) chain = [...chain.slice(1), chain[0]];
+  for (const name of chain) {
     if (exhausted.has(name)) continue;
     try {
       log(`Image ${index + 1} via ${name}`);
