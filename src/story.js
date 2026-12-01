@@ -17,7 +17,7 @@ export function buildPrompt(plan) {
 
   const continuity =
     plan.part === 1
-      ? `Start a brand new story. Do not reuse these past titles: ${plan.pastTitles.slice(-30).join(', ') || 'none'}.`
+      ? `Start a brand new story${plan.topic ? ` about this topic: ${plan.topic}` : ''}. Do not reuse these past titles: ${plan.pastTitles.slice(-30).join(', ') || 'none'}.`
       : `Continue the story "${plan.storyTitle}". What happened so far:\n${plan.previousParts.join('\n')}`;
 
   const ending = plan.totalParts === 1

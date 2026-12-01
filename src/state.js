@@ -57,7 +57,7 @@ export function nextEpisodePlan(state) {
 }
 
 /** A one-off complete story in a single reel; it does not touch the running series. */
-export function standalonePlan(state, styleId) {
+export function standalonePlan(state, styleId, topic = null) {
   const style = styleById(styleId);
   if (!style) throw new Error(`Unknown style: ${styleId}`);
   return {
@@ -70,6 +70,7 @@ export function standalonePlan(state, styleId) {
     style,
     characters: style.characters || null,
     scenes: 8,
+    topic,
   };
 }
 

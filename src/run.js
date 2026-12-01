@@ -37,6 +37,7 @@ export async function runEpisode({
   advance = false,
   platforms = config.publish.platforms,
   standaloneStyle = null,
+  topic = null,
 } = {}) {
   const state = loadState();
   // Scheduled runs: skip when a series reel already went out in the last 16 hours
@@ -47,7 +48,7 @@ export async function runEpisode({
       return;
     }
   }
-  const plan = standaloneStyle ? standalonePlan(state, standaloneStyle) : nextEpisodePlan(state);
+  const plan = standaloneStyle ? standalonePlan(state, standaloneStyle, topic) : nextEpisodePlan(state);
 
   // 1. Story and script
   const episode = await writeEpisode(plan, { mock });
@@ -149,12 +150,14 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const argv = process.argv.slice(2);
   const platformsArg = argv.find((a) => a.startsWith('--platforms='));
   const singleArg = argv.find((a) => a.startsWith('--single='));
+  const topicArg = process.env.STORY_TOPIC || null;
   runEpisode({
     mock: argv.includes('--mock'),
     post: !argv.includes('--no-post'),
     advance: argv.includes('--advance'),
     platforms: platformsArg ? platformsArg.split('=')[1].split(',') : config.publish.platforms,
     standaloneStyle: singleArg ? singleArg.split('=')[1] : null,
+    topic: topicArg,
   })
     .then((r) => log('Done', r.video))
     .catch((e) => {

@@ -23,6 +23,10 @@ on:
         description: 'One complete story in a single reel in this style id (for example mythology-cartoon); the series is not affected'
         type: string
         default: ''
+      topic:
+        description: 'Optional story topic for a single reel'
+        type: string
+        default: ''
       no_motion:
         description: 'Skip the Kaggle animation and use sharp still images with camera moves'
         type: boolean
@@ -99,6 +103,7 @@ jobs:
           SINGLE_STYLE: ${{ inputs.single_style }}
           NO_MOTION: ${{ inputs.no_motion }}
           SCHEDULED: ${{ github.event_name == 'schedule' }}
+          STORY_TOPIC: ${{ inputs.topic }}
         run: |
           extra=""
           [ -n "$PLATFORMS_INPUT" ] && extra="$extra --platforms=$PLATFORMS_INPUT"
