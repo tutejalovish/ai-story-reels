@@ -1,9 +1,10 @@
 {
   "arc": {
     "title": "जादुई घड़ा",
-    "partsDone": 1,
+    "partsDone": 2,
     "summaries": [
-      "Part 1: Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door."
+      "Part 1: Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door.",
+      "Part 2: The hooded stranger reveals that the magic pot steals the owner's health and happiness in exchange for doubled money, causing Dadi to suddenly fall gravely ill. The stranger warns Ramu that he must destroy the pot before sunrise to save his grandmother, but as Ramu prepares to break it, the pot begins bursting with dangerous dark magic."
     ],
     "styleId": "village-3d",
     "characters": {
@@ -57,6 +58,25 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-01T03:23:12.268Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261201_0830_part2",
+      "posted": {
+        "youtube": {
+          "id": "mDaLFePPUxc",
+          "url": "https://youtube.com/shorts/mDaLFePPUxc"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1519508173440063"
+        }
+      },
+      "title": "जादुई घड़ा - भाग 2",
+      "part": 2,
+      "styleId": "village-3d"
     }
   ]
 }
