@@ -77,7 +77,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id=$(gh run list --workflow daily-reel.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          run_id="${{ inputs.arg }}"
+          [ -z "$run_id" ] && run_id=$(gh run list --workflow daily-reel.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
           mkdir -p /tmp/prev && gh run download "$run_id" -D /tmp/prev
           cd /tmp/prev && dir=$(ls | head -1) && cd "$dir"
           git init -q && git checkout -q -b preview
