@@ -59,8 +59,8 @@ def load_pipeline(dtype):
         # Wan 2.2 TI2V 5B: image-to-video with real character motion; its VAE stays in float32
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
 
-        # float16 VAE with tiling keeps decoding inside the 16 GB T4
-        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=dtype)
+        # The Wan VAE gives black/NaN frames in float16, so it stays in float32 (tiled to fit the T4)
+        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=torch.float32)
         pipe = WanImageToVideoPipeline.from_pretrained(JOB["model"], vae=vae, torch_dtype=dtype)
         log(f"GPU memory before offload setup: {torch.cuda.memory_allocated() / 2**30:.1f} GB")
         pipe.enable_model_cpu_offload()
@@ -165,6 +165,8 @@ def main():
     # so start with float16 on those GPUs; broken (black/NaN) output falls back to bfloat16
     major, _ = torch.cuda.get_device_capability(0)
     dtypes = [torch.bfloat16, torch.float16] if major >= 8 else [torch.float16, torch.bfloat16]
+    if JOB.get("engine") == "wan" and major < 8:
+        dtypes = [torch.float16]
     log(f"Compute capability {major}.x, precision order: {dtypes}")
     started_all = time.time()
     sizes = ladder()
