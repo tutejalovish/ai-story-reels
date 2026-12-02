@@ -1,16 +1,14 @@
 {
   "arc": {
-    "title": "जादुई घड़ा",
-    "partsDone": 3,
+    "title": "हनुमान जी और रावण का घमंड",
+    "partsDone": 1,
     "summaries": [
-      "Part 1: Ramu, a poor village boy, finds a magic clay pot that doubles any coin put inside. That night a mysterious hooded stranger knocks on his door.",
-      "Part 2: The hooded stranger reveals that the magic pot steals the owner's health and happiness in exchange for doubled money, causing Dadi to suddenly fall gravely ill. The stranger warns Ramu that he must destroy the pot before sunrise to save his grandmother, but as Ramu prepares to break it, the pot begins bursting with dangerous dark magic.",
-      "Part 3: Final part, the Jadui Ghada story ends with its lesson."
+      "Part 1: Ravan's immense ego in Lanka is challenged when Hanuman quietly enters his palace in a divine form to test his pride."
     ],
-    "styleId": "village-3d",
+    "styleId": "mythology-cartoon",
     "characters": {
-      "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
-      "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
+      "Hanuman": "a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace), wearing traditional saffron dhotis and beaded necklaces, peaceful and devoted expression",
+      "Ravan": "a ten-headed demon king with dark skin, royal golden crowns on all heads, fierce eyes, wearing rich red and gold silk robes and heavy jeweled necklaces"
     }
   },
   "history": [
@@ -126,6 +124,25 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-02T12:16:57.305Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261202_1743_part1",
+      "posted": {
+        "youtube": {
+          "id": "p_E4NQC86Vk",
+          "url": "https://youtube.com/shorts/p_E4NQC86Vk"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1910123676653855"
+        }
+      },
+      "title": "हनुमान जी और रावण का घमंड",
+      "part": 1,
+      "styleId": "mythology-cartoon"
     }
   ]
 }
