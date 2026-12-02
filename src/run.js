@@ -81,6 +81,16 @@ export async function runEpisode({
     clips = await makeParallaxClips(episode.scenes, imageFiles, seconds, dir);
   } else if (!mock && config.motion.provider === 'kaggle') {
     clips = await makeMotionClips(episode.scenes, imageFiles, dir, episode.characters);
+    // Scenes whose video clip failed the check get sharp parallax motion instead of a plain still
+    const missing = episode.scenes.map((_, i) => i).filter((i) => !clips?.[i]);
+    if (missing.length) {
+      const seconds = missing.map((i) => leadIn + voices[i].duration + tailPad + transition + 0.2);
+      const filled = await makeParallaxClips(missing.map((i) => episode.scenes[i]), missing.map((i) => imageFiles[i]), seconds, dir);
+      if (filled) {
+        clips = clips || episode.scenes.map(() => null);
+        missing.forEach((i, k) => { clips[i] = filled[k]; });
+      }
+    }
   }
 
   // 4. Timeline

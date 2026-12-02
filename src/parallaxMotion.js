@@ -14,7 +14,7 @@ export async function makeParallaxClips(scenes, imageFiles, seconds, dir) {
   log(`Parallax motion for ${scenes.length} scenes (${model ? 'depth model' : 'simple depth guess'})`);
   try {
     return await mapLimit(scenes, 2, async (scene, i) => {
-      const out = path.join(dir, `parallax_${i}.mp4`);
+      const out = path.join(dir, `parallax_${path.basename(imageFiles[i], path.extname(imageFiles[i]))}.mp4`);
       const args = [SCRIPT, imageFiles[i], out, seconds[i].toFixed(2), scene.camera || 'zoom_in'];
       if (model) args.push(model);
       await run('python3', args);
