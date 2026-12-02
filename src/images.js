@@ -58,6 +58,32 @@ async function cloudflare(prompt, dest) {
   return { file: dest, remoteUrl: null };
 }
 
+/**
+ * FLUX.2 [klein] 4B on Cloudflare: newer than schnell and makes true portrait pictures.
+ * 768x1344 costs about 160 of the free 10,000 daily neurons, so roughly 60 pictures a day.
+ */
+async function cloudflareKlein(prompt, dest, seed) {
+  const { cfAccountId, cfToken } = config.image;
+  if (!cfAccountId || !cfToken) throw new Error('CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN missing');
+  const form = new FormData();
+  form.append('prompt', prompt.slice(0, 2000));
+  form.append('width', '768');
+  form.append('height', '1344');
+  form.append('seed', String(seed));
+  const res = await fetchRetry(
+    `https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
+    { method: 'POST', headers: { Authorization: `Bearer ${cfToken}` }, body: form },
+    { retries: 2, baseDelay: 5000, timeoutMs: 180000 }
+  );
+  const text = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status} from Cloudflare klein: ${text.slice(0, 300)}`);
+  const body = JSON.parse(text);
+  const b64 = body.result?.image || body.image;
+  if (!b64) throw new Error(`Cloudflare klein returned no image: ${text.slice(0, 300)}`);
+  fs.writeFileSync(dest, Buffer.from(b64, 'base64'));
+  return { file: dest, remoteUrl: null };
+}
+
 // Keyless Pollinations allows one request at a time with a gap of about 45s per IP.
 let lastPollinations = 0;
 async function pollinations(prompt, dest, seed) {
@@ -116,7 +142,7 @@ async function placeholder(_prompt, dest, _seed, index) {
   return { file: dest, remoteUrl: null };
 }
 
-const PROVIDERS = { cloudflare, 'pollinations-key': pollinationsKey, pollinations, placeholder };
+const PROVIDERS = { 'cloudflare-klein': cloudflareKlein, cloudflare, 'pollinations-key': pollinationsKey, pollinations, placeholder };
 
 /** Configured provider first; free providers fall back to Pollinations. "auto" picks the best free one. */
 function providerChain() {
@@ -129,9 +155,10 @@ function providerChain() {
   // the Gemini image check still reviews every picture before it can be posted.
   const hasPollinationsKey = Boolean(config.image.pollinationsKey);
   if (p === 'auto') {
-    // Pollinations makes true 1080x1920 portrait pictures that fill the screen; Cloudflare's
-    // FLUX only makes squares (shown with blurred bars), so it is the backup
+    // FLUX.2 klein (portrait, free daily quota) first; Pollinations only while its small free
+    // balance lasts; FLUX schnell squares (shown with blurred bars) as the last resort
     const chain = [];
+    if (hasCloudflare) chain.push('cloudflare-klein');
     if (hasPollinationsKey) chain.push('pollinations-key');
     if (hasCloudflare) chain.push('cloudflare');
     return chain.length ? chain : ['pollinations'];
@@ -166,7 +193,11 @@ export async function makeSceneImage(scene, index, dest, visualStyle) {
     } catch (e) {
       lastErr = e;
       log(`Image ${index + 1} via ${name} failed: ${e.message.slice(0, 300)}`);
-      if (/daily free allocation|HTTP 402|insufficient|balance/i.test(e.message)) exhausted.add(name);
+      if (/daily free allocation|HTTP 402|insufficient|balance/i.test(e.message)) {
+        exhausted.add(name);
+        // Both Cloudflare models share one daily quota
+        if (/daily free allocation/i.test(e.message)) ['cloudflare', 'cloudflare-klein'].forEach((n) => exhausted.add(n));
+      }
     }
   }
   throw lastErr;

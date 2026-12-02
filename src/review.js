@@ -56,7 +56,15 @@ export async function makeCheckedImage(make, scene, index, characters) {
   const attempts = config.review.attempts;
   let problems = [];
   for (let attempt = 1; attempt <= attempts; attempt++) {
-    const image = await make();
+    let image;
+    try {
+      image = await make();
+    } catch (e) {
+      // For example a provider's false "NSFW" flag on a harmless prompt: try again with a new seed
+      problems = [e.message.slice(0, 200)];
+      log(`Image ${index + 1} could not be made (attempt ${attempt}/${attempts}): ${problems[0]}`);
+      continue;
+    }
     if (!config.review.enabled) return image;
     const verdict = await reviewImage(image.file, scene, characters);
     if (verdict.ok) {
