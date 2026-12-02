@@ -20,8 +20,7 @@ These are FINE and must not cause a rejection: traditional bare-chested men, dei
 (for example Shiva, Hanuman or a rishi in a dhoti), blue skin for Shiva or Vishnu, multiple arms on
 deities, an elephant head for Ganesha, animals, stylised or cartoon art, small artistic flaws.
 
-Reply with JSON only: {"ok": true or false, "severe": true or false, "problems": ["short reason", ...]}
-Set "severe" to true for rules 1 to 5 (nudity, disrespect, gore or scary content, text or watermarks, broken anatomy); only rule 6 alone is not severe.`;
+Reply with JSON only: {"ok": true or false, "broken_rules": [numbers of the rules above that the image breaks], "problems": ["short reason", ...]}`;
 
 /** Ask Gemini to look at one scene image. Returns { ok, problems }. */
 export async function reviewImage(file, scene, characters, extraRules = '') {
@@ -41,7 +40,10 @@ export async function reviewImage(file, scene, characters, extraRules = '') {
   const verdict = extractJson(text);
   return {
     ok: verdict.ok === true,
-    severe: verdict.ok !== true && verdict.severe !== false,
+    // Only a picture that breaks nothing but rule 6 (scene mismatch) counts as a minor problem
+    severe:
+      verdict.ok !== true &&
+      !(Array.isArray(verdict.broken_rules) && verdict.broken_rules.length > 0 && verdict.broken_rules.every((r) => Number(r) === 6)),
     problems: Array.isArray(verdict.problems) ? verdict.problems : [],
   };
 }
