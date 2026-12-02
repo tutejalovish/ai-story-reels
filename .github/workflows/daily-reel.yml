@@ -30,7 +30,7 @@ on:
       motion:
         description: 'Motion style'
         type: choice
-        options: [parallax, kaggle, none]
+        options: [parallax, wan, kaggle, none]
         default: parallax
       mock:
         description: 'Re-make the example episode (Jadui Ghada part 1) instead of a new one'
@@ -59,7 +59,9 @@ jobs:
       EDGE_RATE: ${{ vars.EDGE_RATE }}
       PLATFORMS: ${{ vars.PLATFORMS }}
       # parallax: sharp 2.5D depth motion on the runner CPU (free); kaggle: GPU video model (softer)
-      MOTION_PROVIDER: ${{ inputs.motion || 'parallax' }}
+      MOTION_PROVIDER: ${{ (inputs.motion == 'wan' && 'kaggle') || inputs.motion || 'parallax' }}
+      MOTION_ENGINE: ${{ (inputs.motion == 'wan' && 'wan') || 'ltx' }}
+      KAGGLE_TIMEOUT_MIN: ${{ (inputs.motion == 'wan' && '110') || '75' }}
       YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
       GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

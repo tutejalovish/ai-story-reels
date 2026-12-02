@@ -73,7 +73,8 @@ export async function makeMotionClips(scenes, imageFiles, dir, characters = null
     fs.mkdirSync(outDir, { recursive: true });
 
     const job = {
-      model: m.ltxModel,
+      engine: m.engine,
+      model: m.engine === 'wan' ? m.wanModel : m.ltxModel,
       width: m.width,
       height: m.height,
       num_frames: m.frames,

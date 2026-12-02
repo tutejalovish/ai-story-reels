@@ -46,16 +46,31 @@ def install():
     subprocess.run(
         # No -U on transformers/accelerate: upgrading them can pull a new torch build
         [sys.executable, "-m", "pip", "install", "-q",
-         "diffusers", "transformers", "accelerate", "sentencepiece", "imageio", "imageio-ffmpeg"],
+         "diffusers>=0.35", "transformers", "accelerate", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg"],
         check=True,
     )
 
 
 def load_pipeline(dtype):
     import torch
-    from diffusers import LTXImageToVideoPipeline
 
     log(f"Loading {JOB['model']} as {dtype}")
+    if JOB.get("engine") == "wan":
+        # Wan 2.2 TI2V 5B: image-to-video with real character motion; its VAE stays in float32
+        from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
+
+        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=torch.float32)
+        pipe = WanImageToVideoPipeline.from_pretrained(JOB["model"], vae=vae, torch_dtype=dtype)
+        pipe.enable_model_cpu_offload()
+        if hasattr(pipe.vae, "enable_tiling"):
+            try:
+                pipe.vae.enable_tiling()
+            except Exception:
+                pass
+        return pipe
+
+    from diffusers import LTXImageToVideoPipeline
+
     pipe = LTXImageToVideoPipeline.from_pretrained(JOB["model"], torch_dtype=dtype)
     # Keeps only the active part on the GPU so the large text encoder fits in 16 GB
     pipe.enable_model_cpu_offload()
@@ -74,7 +89,10 @@ def looks_broken(frames):
 # Quality ladder: if the GPU runs out of memory, step down to a smaller clip
 def ladder():
     w, h, f = JOB["width"], JOB["height"], JOB["num_frames"]
-    steps = [(w, h, f), (w, h, 97), (480, 832, 73), (416, 736, 49)]
+    if JOB.get("engine") == "wan":
+        steps = [(w, h, f), (w, h, 49), (384, 672, 49)]
+    else:
+        steps = [(w, h, f), (w, h, 97), (480, 832, 73), (416, 736, 49)]
     out = []
     for item in steps:
         if item not in out and item[2] <= f:

@@ -31,13 +31,13 @@ export const config = {
     depthModel: env('DEPTH_MODEL', path.join(ROOT, 'models', 'depth-anything-v2-small.onnx')),
     kaggleUser: env('KAGGLE_USERNAME'),
     kaggleToken: env('KAGGLE_API_TOKEN') || env('KAGGLE_KEY'),
+    // ltx (LTX-Video 2B, fast but soft) | wan (Wan 2.2 TI2V 5B, real character motion, slower)
+    engine: env('MOTION_ENGINE', 'ltx'),
     ltxModel: env('LTX_MODEL', 'Lightricks/LTX-Video'),
-    width: 544,
-    height: 960,
-    frames: 97, // 8n+1 frames, about 4 seconds at 24 fps (fits the 16 GB Kaggle GPU)
-    fps: 24,
-    steps: Number(env('LTX_STEPS', '20')),
-    guidance: 3,
+    wanModel: env('WAN_MODEL', 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'),
+    ...(env('MOTION_ENGINE', 'ltx') === 'wan'
+      ? { width: 480, height: 832, frames: 81, fps: 24, steps: Number(env('WAN_STEPS', '20')), guidance: 5 }
+      : { width: 544, height: 960, frames: 97, fps: 24, steps: Number(env('LTX_STEPS', '20')), guidance: 3 }),
     timeoutMin: Number(env('KAGGLE_TIMEOUT_MIN', '75')),
   },
   tts: {
