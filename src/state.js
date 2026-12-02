@@ -66,6 +66,12 @@ export function nextEpisodePlan(state) {
 
 /** A one-off complete story in a single reel; it does not touch the running series. */
 export function standalonePlan(state, styleId, topic = null) {
+  // "mythology" picks the next mythology look in turn, so daily Bhagwan reels vary
+  if (styleId === 'mythology') {
+    const myth = series.styles.filter((s) => s.id.startsWith('mythology'));
+    const done = state.history.filter((h) => h.standalone).length;
+    styleId = myth[done % myth.length].id;
+  }
   const style = styleById(styleId);
   if (!style) throw new Error(`Unknown style: ${styleId}`);
   return {
