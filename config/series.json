@@ -21,13 +21,23 @@
       "id": "mythology-cartoon",
       "genre": "Pauranik katha in a modern animated style: lesser-known episodes of Shiva and Parvati, Ganesha, Kartikeya, Vishnu's avatars, Hanuman and the great sages and devotees, told with awe, suspense and devotion",
       "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson. Open with a strong mystery hook question (for example why, how or who). If the story comes from a popular belief rather than a scripture, say so as 'मान्यता है कि'. In image_prompt, always describe every deity with traditional Indian iconography in plain visual words, never just a name: for example Hanuman = a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace); Shiva = blue-skinned ascetic with matted hair, crescent moon, Ganga, third eye, tiger skin, trident and damru; Ganesha = elephant-headed child god with one broken tusk and a mouse; Vishnu = blue-skinned four-armed god with conch, chakra, mace and lotus. Keep all characters fully and modestly dressed. Use each deity's correct names and epithets only (for example never call Hanuman 'Balgopal', which is Krishna's name).",
-      "visualStyle": "stylized 2.5D cartoon illustration, layered paper cut-out diorama look, bold simple shapes, flat cel shading with soft gradients and subtle grain, Indian devotional art motifs, glowing halos, rich purple, saffron and sky blue palette, cute but respectful character design, vertical 9:16 composition, no text, no watermark"
+      "visualStyle": "stylized 2.5D cartoon illustration, layered paper cut-out diorama look, bold simple shapes, flat cel shading with soft gradients and subtle grain, Indian devotional art motifs, glowing halos, rich purple, saffron and sky blue palette, cute but respectful character design, vertical 9:16 composition, no text, no watermark",
+      "voice": {
+        "name": "hi-IN-MadhurNeural",
+        "rate": "-8%",
+        "pitch": "-4Hz"
+      }
     },
     {
       "id": "mythology-3d-bhakt",
       "genre": "Heart-warming devotional story from the Ramayana or Krishna leela told through a simple, funny, lovable common devotee (for example a chubby village cook or boatman) who meets Shri Ram, Sita Mata, Lakshman ji, Hanuman ji or Shri Krishna; gentle humour, deep bhakti, and an emotional ending with a lesson about true devotion",
       "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson. Open with a strong mystery hook question (for example why, how or who). If the story comes from a popular belief rather than a scripture, say so as 'मान्यता है कि'. In image_prompt, always describe every deity with traditional Indian iconography in plain visual words, never just a name: for example Hanuman = a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace); Shiva = blue-skinned ascetic with matted hair, crescent moon, Ganga, third eye, tiger skin, trident and damru; Ganesha = elephant-headed child god with one broken tusk and a mouse; Vishnu = blue-skinned four-armed god with conch, chakra, mace and lotus. Keep all characters fully and modestly dressed. Use each deity's correct names and epithets only (for example never call Hanuman 'Balgopal', which is Krishna's name). The devotee is a fictional common person; the humour comes only from the devotee, never from the deities, who are always shown with grace and dignity. If the episode is a popular folk belief rather than scripture, say 'मान्यता है कि'.",
-      "visualStyle": "ultra-detailed 3D animated feature film still, Pixar style, warm golden sunset light, lush Indian riverside village with thatched huts and temple spires, vibrant saffron and green colors, expressive faces, soft global illumination, vertical 9:16 composition, no text, no watermark"
+      "visualStyle": "ultra-detailed 3D animated feature film still, Pixar style, warm golden sunset light, lush Indian riverside village with thatched huts and temple spires, vibrant saffron and green colors, expressive faces, soft global illumination, vertical 9:16 composition, no text, no watermark",
+      "voice": {
+        "name": "hi-IN-MadhurNeural",
+        "rate": "-8%",
+        "pitch": "-4Hz"
+      }
     },
     {
       "id": "village-3d",
@@ -42,7 +52,12 @@
       "id": "mythology-puranic",
       "genre": "Pauranik katha: lesser-known episodes about deities, divine beings and devotees (for example Garuda, Vishnu, Shiva, Ganesha, Hanuman, Narada), told with awe and devotion",
       "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson. In image_prompt, always describe every deity with traditional Indian iconography in plain visual words, never just a name: for example Hanuman = a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace); Shiva = blue-skinned ascetic with matted hair, crescent moon, Ganga, third eye, tiger skin, trident and damru; Ganesha = elephant-headed child god with one broken tusk and a mouse; Vishnu = blue-skinned four-armed god with conch, chakra, mace and lotus. Keep all characters fully and modestly dressed. Use each deity's correct names and epithets only (for example never call Hanuman 'Balgopal', which is Krishna's name).",
-      "visualStyle": "ultra-detailed devotional Indian digital painting, divine golden glow, dramatic clouds, rich jewel-tone colors, ornate gold jewelry and crowns, epic heroic scale, cinematic lighting, highly detailed, vertical 9:16 composition, no text, no watermark"
+      "visualStyle": "ultra-detailed devotional Indian digital painting, divine golden glow, dramatic clouds, rich jewel-tone colors, ornate gold jewelry and crowns, epic heroic scale, cinematic lighting, highly detailed, vertical 9:16 composition, no text, no watermark",
+      "voice": {
+        "name": "hi-IN-MadhurNeural",
+        "rate": "-8%",
+        "pitch": "-4Hz"
+      }
     },
     {
       "id": "animal-fable",
@@ -58,7 +73,12 @@
       "id": "mythology-epic",
       "genre": "Untold moments from the Ramayana and Mahabharata: courage, loyalty, dharma and karma, told like an epic",
       "notes": "Retell stories faithfully from well-known versions of the Puranas, Ramayana and Mahabharata, with deep respect for deities and saints. Never mock, alter core events, or show deities in a disrespectful way. Prefer lesser-known, surprising episodes and end with the spiritual lesson. In image_prompt, always describe every deity with traditional Indian iconography in plain visual words, never just a name: for example Hanuman = a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace); Shiva = blue-skinned ascetic with matted hair, crescent moon, Ganga, third eye, tiger skin, trident and damru; Ganesha = elephant-headed child god with one broken tusk and a mouse; Vishnu = blue-skinned four-armed god with conch, chakra, mace and lotus. Keep all characters fully and modestly dressed. Use each deity's correct names and epithets only (for example never call Hanuman 'Balgopal', which is Krishna's name).",
-      "visualStyle": "epic cinematic Indian mythological painting, dramatic sunset or stormy sky, heroic characters with ornate armor and jewelry, volumetric god rays, rich saturated colors, highly detailed, vertical 9:16 composition, no text, no watermark"
+      "visualStyle": "epic cinematic Indian mythological painting, dramatic sunset or stormy sky, heroic characters with ornate armor and jewelry, volumetric god rays, rich saturated colors, highly detailed, vertical 9:16 composition, no text, no watermark",
+      "voice": {
+        "name": "hi-IN-MadhurNeural",
+        "rate": "-8%",
+        "pitch": "-4Hz"
+      }
     },
     {
       "id": "comedy-2d",

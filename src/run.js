@@ -60,7 +60,7 @@ export async function runEpisode({
 
   // 2. Voiceover for every scene, plus the end card line
   const lines = [...episode.scenes.map((s) => s.narration), `${episode.end_text} ${episode.cta_text}`];
-  const voices = await mapLimit(lines, 3, (text, i) => speak(text, path.join(dir, `voice_${i}`)));
+  const voices = await mapLimit(lines, 3, (text, i) => speak(text, path.join(dir, `voice_${i}`), plan.style.voice || {}));
 
   // 3. Scene images, each checked by Gemini before use (regenerated when rejected)
   const images = [];

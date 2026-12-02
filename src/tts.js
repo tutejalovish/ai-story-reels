@@ -12,10 +12,11 @@ export function cleanForSpeech(text) {
     .trim();
 }
 
-async function edge(text, dest) {
+async function edge(text, dest, voice = {}) {
   await run('edge-tts', [
-    '--voice', config.tts.edgeVoice,
-    `--rate=${config.tts.edgeRate}`,
+    '--voice', voice.name || config.tts.edgeVoice,
+    `--rate=${voice.rate || config.tts.edgeRate}`,
+    `--pitch=${voice.pitch || '+0Hz'}`,
     '--text', text,
     '--write-media', dest,
   ]);
@@ -49,7 +50,8 @@ function providerChain() {
 }
 
 /** Speak one line and return { file, duration, provider }. */
-export async function speak(rawText, destBase) {
+/** voice: optional { name, rate, pitch } for edge-tts, set per style in config/series.json */
+export async function speak(rawText, destBase, voice = {}) {
   const text = cleanForSpeech(rawText);
   if (!text) throw new Error('Nothing to speak after cleaning the text');
   let lastErr;
@@ -58,7 +60,7 @@ export async function speak(rawText, destBase) {
     const dest = `${destBase}.${ext}`;
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        await fn(text, dest);
+        await fn(text, dest, voice);
         return { file: dest, duration: await probeDuration(dest), provider: name };
       } catch (e) {
         lastErr = e;
