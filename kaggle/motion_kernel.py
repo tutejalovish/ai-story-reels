@@ -59,8 +59,10 @@ def load_pipeline(dtype):
         # Wan 2.2 TI2V 5B: image-to-video with real character motion; its VAE stays in float32
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
 
-        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=torch.float32)
+        # float16 VAE with tiling keeps decoding inside the 16 GB T4
+        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=dtype)
         pipe = WanImageToVideoPipeline.from_pretrained(JOB["model"], vae=vae, torch_dtype=dtype)
+        log(f"GPU memory before offload setup: {torch.cuda.memory_allocated() / 2**30:.1f} GB")
         pipe.enable_model_cpu_offload()
         if hasattr(pipe.vae, "enable_tiling"):
             try:
@@ -186,10 +188,12 @@ def main():
                 gc.collect()
                 torch.cuda.empty_cache()
                 break
-            except torch.OutOfMemoryError:
-                log(f"clip {i + 1}: out of GPU memory at {sizes[size_i]}")
-                gc.collect()
-                torch.cuda.empty_cache()
+            except torch.OutOfMemoryError as e:
+                log(f"clip {i + 1}: out of GPU memory at {sizes[size_i]}: {str(e).splitlines()[0][:300]}")
+                log(f"memory: allocated {torch.cuda.memory_allocated() / 2**30:.1f} GB, reserved {torch.cuda.memory_reserved() / 2**30:.1f} GB")
+                # Start the next try from a clean GPU: drop the pipeline and load it again
+                free(pipe)
+                pipe = None
                 if size_i + 1 < len(sizes):
                     size_i += 1
                     continue
