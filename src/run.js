@@ -167,7 +167,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     standaloneStyle: singleArg ? singleArg.split('=')[1] : null,
     topic: topicArg,
   })
-    .then((r) => log('Done', r.video))
+    .then((r) => log('Done', r ? r.video : '(nothing posted)'))
     .catch((e) => {
       console.error(e);
       process.exit(1);
