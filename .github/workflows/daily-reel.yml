@@ -27,10 +27,11 @@ on:
         description: 'Optional story topic for a single reel'
         type: string
         default: ''
-      no_motion:
-        description: 'Skip the Kaggle animation and use sharp still images with camera moves'
-        type: boolean
-        default: true
+      motion:
+        description: 'Motion style'
+        type: choice
+        options: [parallax, kaggle, none]
+        default: parallax
       mock:
         description: 'Re-make the example episode (Jadui Ghada part 1) instead of a new one'
         type: boolean
@@ -57,7 +58,8 @@ jobs:
       EDGE_VOICE: ${{ vars.EDGE_VOICE }}
       EDGE_RATE: ${{ vars.EDGE_RATE }}
       PLATFORMS: ${{ vars.PLATFORMS }}
-      MOTION_PROVIDER: ${{ vars.MOTION_PROVIDER }}
+      # parallax: sharp 2.5D depth motion on the runner CPU (free); kaggle: GPU video model (softer)
+      MOTION_PROVIDER: ${{ inputs.motion || 'parallax' }}
       YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
       GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -91,17 +93,28 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          pip install --quiet edge-tts gTTS kaggle six
+          pip install --quiet edge-tts gTTS kaggle six opencv-python-headless onnxruntime numpy
           ffmpeg -hide_banner -filters | grep -q " ass " || (echo "FFmpeg is missing libass" && exit 1)
 
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache the depth model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: depth-anything-v2-small-q-v1
+
+      - name: Download the depth model (free, about 27 MB)
+        run: |
+          mkdir -p models
+          [ -s models/depth-anything-v2-small.onnx ] || curl -sSfL -o models/depth-anything-v2-small.onnx \
+            https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model_quantized.onnx || true
+
       - name: Make (and post) the episode
         env:
           PLATFORMS_INPUT: ${{ inputs.platforms }}
           SINGLE_STYLE: ${{ inputs.single_style }}
-          NO_MOTION: ${{ inputs.no_motion }}
           SCHEDULED: ${{ github.event_name == 'schedule' }}
           STORY_TOPIC: ${{ inputs.topic }}
         run: |
@@ -109,8 +122,6 @@ jobs:
           [ -n "$PLATFORMS_INPUT" ] && extra="$extra --platforms=$PLATFORMS_INPUT"
           [ "${{ inputs.mock }}" = "true" ] && extra="$extra --mock"
           [ -n "$SINGLE_STYLE" ] && extra="$extra --single=$SINGLE_STYLE"
-          # Kaggle clips are still softer than the stills, so motion is off unless asked for
-          [ "$NO_MOTION" != "false" ] && export MOTION_PROVIDER=none
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "post" ]; then
             node src/run.js $extra
           else

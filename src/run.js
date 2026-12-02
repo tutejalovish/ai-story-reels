@@ -9,6 +9,7 @@ import { speak } from './tts.js';
 import { makeSceneImage } from './images.js';
 import { makeCheckedImage } from './review.js';
 import { makeMotionClips } from './kaggleMotion.js';
+import { makeParallaxClips } from './parallaxMotion.js';
 import { writeCaptions } from './captions.js';
 import { renderReel } from './render.js';
 import { publishYouTube } from './publish/youtube.js';
@@ -71,11 +72,18 @@ export async function runEpisode({
     images.push(check ? await makeCheckedImage(make, scene, i, episode.characters) : await make());
   }
 
-  // 3b. Animate the images on a free Kaggle GPU (falls back to camera moves on failure)
-  const clips = mock ? null : await makeMotionClips(episode.scenes, images.map((im) => im.file), dir, episode.characters);
+  // 3b. Motion (falls back to camera moves on stills on any failure)
+  const { leadIn, tailPad, transition } = config.render;
+  const imageFiles = images.map((im) => im.file);
+  let clips = null;
+  if (config.motion.provider === 'parallax') {
+    const seconds = voices.slice(0, episode.scenes.length).map((v) => leadIn + v.duration + tailPad + transition + 0.2);
+    clips = await makeParallaxClips(episode.scenes, imageFiles, seconds, dir);
+  } else if (!mock && config.motion.provider === 'kaggle') {
+    clips = await makeMotionClips(episode.scenes, imageFiles, dir, episode.characters);
+  }
 
   // 4. Timeline
-  const { leadIn, tailPad } = config.render;
   const segments = episode.scenes.map((scene, i) => ({
     kind: 'scene',
     narration: scene.narration,

@@ -26,8 +26,9 @@ export const config = {
     pollinationsModels: env('POLLINATIONS_MODELS', 'flux,zimage').split(',').map((m) => m.trim()).filter(Boolean),
   },
   motion: {
-    // kaggle (free GPU, LTX-Video image-to-video) | none (camera moves on stills)
-    provider: env('MOTION_PROVIDER', 'kaggle'),
+    // parallax (2.5D depth motion on the CPU, sharp) | kaggle (free GPU, LTX-Video) | none (camera moves on stills)
+    provider: env('MOTION_PROVIDER', 'parallax'),
+    depthModel: env('DEPTH_MODEL', path.join(ROOT, 'models', 'depth-anything-v2-small.onnx')),
     kaggleUser: env('KAGGLE_USERNAME'),
     kaggleToken: env('KAGGLE_API_TOKEN') || env('KAGGLE_KEY'),
     ltxModel: env('LTX_MODEL', 'Lightricks/LTX-Video'),
