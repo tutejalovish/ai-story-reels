@@ -59,8 +59,12 @@ def load_pipeline(dtype):
         # Wan 2.2 TI2V 5B: image-to-video with real character motion; its VAE stays in float32
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
 
-        # The Wan VAE gives black/NaN frames in float16, so it stays in float32 (tiled to fit the T4)
-        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=torch.float32)
+        # The pipeline runs fully in float16 to fit the T4 and returns latents; a separate float32
+        # VAE (kept on the CPU until needed) decodes them, because float16 decoding gives black frames
+        vae = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=dtype)
+        global DECODER
+        DECODER = AutoencoderKLWan.from_pretrained(JOB["model"], subfolder="vae", torch_dtype=torch.float32)
+        DECODER.enable_tiling()
         pipe = WanImageToVideoPipeline.from_pretrained(JOB["model"], vae=vae, torch_dtype=dtype)
         log(f"GPU memory before offload setup: {torch.cuda.memory_allocated() / 2**30:.1f} GB")
         pipe.enable_model_cpu_offload()
@@ -78,6 +82,28 @@ def load_pipeline(dtype):
     pipe.enable_model_cpu_offload()
     pipe.vae.enable_tiling()
     return pipe
+
+
+DECODER = None
+
+
+def decode_wan(pipe, latents):
+    import torch
+
+    pipe.maybe_free_model_hooks()
+    torch.cuda.empty_cache()
+    vae = DECODER.to("cuda")
+    try:
+        lat = latents.to("cuda", torch.float32)
+        mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(lat)
+        inv_std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(lat)
+        lat = lat / inv_std + mean
+        with torch.no_grad():
+            video = vae.decode(lat, return_dict=False)[0]
+        return pipe.video_processor.postprocess_video(video, output_type="pil")[0]
+    finally:
+        DECODER.to("cpu")
+        torch.cuda.empty_cache()
 
 
 def looks_broken(frames):
@@ -141,8 +167,14 @@ def generate(pipe, scene, index, size):
         guidance_scale=JOB["guidance"],
         generator=generator,
         callback_on_step_end=progress,
+        **({"output_type": "latent"} if JOB.get("engine") == "wan" else {}),
     )
-    frames = result.frames[0]
+    if JOB.get("engine") == "wan":
+        latents = result.frames
+        log(f"clip {index + 1}: latents finite={bool(torch.isfinite(latents).all())}, decoding in float32")
+        frames = decode_wan(pipe, latents)
+    else:
+        frames = result.frames[0]
     del result
     if looks_broken(frames):
         raise RuntimeError("generated frames look black or invalid")
@@ -193,9 +225,12 @@ def main():
             except torch.OutOfMemoryError as e:
                 log(f"clip {i + 1}: out of GPU memory at {sizes[size_i]}: {str(e).splitlines()[0][:300]}")
                 log(f"memory: allocated {torch.cuda.memory_allocated() / 2**30:.1f} GB, reserved {torch.cuda.memory_reserved() / 2**30:.1f} GB")
-                # Start the next try from a clean GPU: drop the pipeline and load it again
-                free(pipe)
-                pipe = None
+                # Start the next try from a clean GPU (LTX only: reloading Wan takes minutes)
+                if JOB.get("engine") != "wan":
+                    free(pipe)
+                    pipe = None
+                gc.collect()
+                torch.cuda.empty_cache()
                 if size_i + 1 < len(sizes):
                     size_i += 1
                     continue
