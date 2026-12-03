@@ -2,7 +2,7 @@
   "channelName": "Kahani Kaarkhana",
   "language": "Hindi",
   "audience": "Indian family audience (kids, parents and grandparents) on Instagram Reels, YouTube Shorts and Facebook Reels",
-  "partsPerStory": 3,
+  "partsPerStory": 1,
   "scenesPerEpisode": 6,
   "seed": 4242,
   "hashtags": [
@@ -100,5 +100,6 @@
       "genre": "Kids adventure with a friendly robot, space or future gadgets, set in India, ends with a lesson about kindness or curiosity",
       "visualStyle": "colorful anime-inspired animation still, clean cel shading, glowing gadgets, starry sky or futuristic Indian city, dynamic angle, vertical 9:16 composition, no text, no watermark"
     }
-  ]
+  ],
+  "singleStoryScenes": 7
 }

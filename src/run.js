@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { config, series } from './config.js';
-import { log, mapLimit } from './util.js';
+import { log, mapLimit, run, probeDuration } from './util.js';
 import { loadState, saveState, nextEpisodePlan, standalonePlan, recordEpisode } from './state.js';
 import { writeEpisode } from './story.js';
 import { speak } from './tts.js';
@@ -23,11 +23,11 @@ function stamp() {
 }
 
 export function buildCaption(episode) {
-  const tags = [...new Set([...series.hashtags, ...(episode.standalone ? [] : [`part${episode.part}`])])];
+  const tags = [...new Set([...series.hashtags, ...(episode.totalParts === 1 ? [] : [`part${episode.part}`])])];
   const hashtagLine = tags.map((t) => `#${t}`).join(' ');
   return {
     caption: `${episode.caption}\n\n${hashtagLine}`,
-    description: `${episode.caption}\n\n${episode.standalone ? episode.title : `${episode.title} - Part ${episode.part}`}\n\n${hashtagLine}`,
+    description: `${episode.caption}\n\n${episode.totalParts === 1 ? episode.title : `${episode.title} - Part ${episode.part}`}\n\n${hashtagLine}`,
     tags,
   };
 }
@@ -61,6 +61,24 @@ export async function runEpisode({
   // 2. Voiceover for every scene, plus the end card line
   const lines = [...episode.scenes.map((s) => s.narration), `${episode.end_text} ${episode.cta_text}`];
   const voices = await mapLimit(lines, 3, (text, i) => speak(text, path.join(dir, `voice_${i}`), plan.style.voice || {}));
+
+  // Single-part stories must stay within one minute: speed the narration up a little if needed
+  if (episode.totalParts === 1) {
+    const { leadIn, tailPad } = config.render;
+    const padding = voices.length * (leadIn + tailPad);
+    const spoken = voices.reduce((sum, v) => sum + v.duration, 0);
+    const limit = Number(process.env.MAX_REEL_SECONDS || 56);
+    if (spoken + padding > limit) {
+      const tempo = Math.min((spoken / (limit - padding)), 1.2);
+      log(`Reel would be ${(spoken + padding).toFixed(1)}s, speeding narration by x${tempo.toFixed(2)}`);
+      for (const v of voices) {
+        const faster = v.file.replace(/(\.\w+)$/, '_fast$1');
+        await run('ffmpeg', ['-y', '-loglevel', 'error', '-i', v.file, '-filter:a', `atempo=${tempo.toFixed(3)}`, faster]);
+        v.file = faster;
+        v.duration = await probeDuration(faster);
+      }
+    }
+  }
 
   // 3. Scene images, each checked by Gemini before use (regenerated when rejected)
   const images = [];

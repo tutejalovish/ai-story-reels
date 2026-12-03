@@ -40,12 +40,15 @@ function nextStyle(state) {
 /** What the next episode should be: a new story or the next part of the running one. */
 export function nextEpisodePlan(state) {
   const arc = state.arc;
-  if (!arc || arc.partsDone >= series.partsPerStory) {
+  // A story started when stories had several parts keeps its own part count until it ends
+  const arcParts = arc?.totalParts || 3;
+  if (!arc || arc.partsDone >= arcParts) {
     const style = nextStyle(state);
     const pastTitles = state.history.map((h) => h.title);
     return {
       part: 1,
       totalParts: series.partsPerStory,
+      scenes: series.partsPerStory === 1 ? series.singleStoryScenes : undefined,
       storyTitle: null,
       previousParts: [],
       pastTitles,
@@ -55,7 +58,7 @@ export function nextEpisodePlan(state) {
   }
   return {
     part: arc.partsDone + 1,
-    totalParts: series.partsPerStory,
+    totalParts: arcParts,
     storyTitle: arc.title,
     previousParts: arc.summaries,
     pastTitles: [],
@@ -83,7 +86,7 @@ export function standalonePlan(state, styleId, topic = null) {
     pastTitles: state.history.map((h) => h.title),
     style,
     characters: style.characters || null,
-    scenes: 8,
+    scenes: series.singleStoryScenes,
     topic,
   };
 }
@@ -97,6 +100,7 @@ export function recordEpisode(state, episode, record) {
     state.arc = {
       title: episode.title,
       partsDone: 0,
+      totalParts: episode.totalParts || series.partsPerStory,
       summaries: [],
       styleId: episode.styleId,
       characters: episode.characters,

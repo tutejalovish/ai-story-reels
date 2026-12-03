@@ -39,7 +39,7 @@ ${ending}
 ${characterBlock}
 
 Rules:
-- Exactly ${plan.scenes || series.scenesPerEpisode} scenes. Total narration ${plan.totalParts === 1 ? '45 to 60' : '25 to 40'} seconds when spoken.
+- Exactly ${plan.scenes || series.scenesPerEpisode} scenes. ${plan.totalParts === 1 ? 'The whole reel must last 50 to 60 seconds: total narration of all scenes together 110 to 135 Hindi words (never more), hook and ending included.' : 'Total narration 25 to 40 seconds when spoken.'}
 - Scene 1 must hook in the first 2 seconds (a surprising question, danger, or mystery).
 - Each narration line: one or two short sentences, max 22 words.
 - image_prompt: English, describes ONE cinematic shot (subject, action, emotion, setting, camera angle, lighting). Keep it simple for an image model: one main character, at most two, with one clear action; avoid hands touching another body, crowds and complex interactions. Include full character descriptions every time a character appears. No text in the image.
@@ -159,6 +159,7 @@ function validate(ep, plan) {
     throw new Error('Story JSON is missing title or scenes');
   }
   ep.part = plan.part;
+  ep.totalParts = plan.totalParts;
   ep.standalone = Boolean(plan.standalone);
   ep.styleId = plan.style.id;
   ep.visualStyle = plan.style.visualStyle;
