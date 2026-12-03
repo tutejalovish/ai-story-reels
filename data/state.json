@@ -1,9 +1,10 @@
 {
   "arc": {
     "title": "हनुमान जी और रावण का घमंड",
-    "partsDone": 1,
+    "partsDone": 2,
     "summaries": [
-      "Part 1: Ravan's immense ego in Lanka is challenged when Hanuman quietly enters his palace in a divine form to test his pride."
+      "Part 1: Ravan's immense ego in Lanka is challenged when Hanuman quietly enters his palace in a divine form to test his pride.",
+      "Part 2: Hanuman appears calmly in Ravan's royal court, facing the arrogant demon king and his angry guards with absolute fearlessness and devotion."
     ],
     "styleId": "mythology-cartoon",
     "characters": {
@@ -160,6 +161,25 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-03T12:21:28.878Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261203_1746_part2",
+      "posted": {
+        "youtube": {
+          "id": "4dxsZ_20ewY",
+          "url": "https://youtube.com/shorts/4dxsZ_20ewY"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "4628749530716991"
+        }
+      },
+      "title": "हनुमान जी और रावण का घमंड",
+      "part": 2,
+      "styleId": "mythology-cartoon"
     }
   ]
 }
