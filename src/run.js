@@ -13,9 +13,14 @@ import { makeParallaxClips } from './parallaxMotion.js';
 import { writeCaptions } from './captions.js';
 import { renderReel } from './render.js';
 import { publishYouTube } from './publish/youtube.js';
-import { publishInstagram, publishFacebook } from './publish/meta.js';
+import { publishInstagram, publishFacebook, publishFacebookStory } from './publish/meta.js';
 
-const PUBLISHERS = { youtube: publishYouTube, instagram: publishInstagram, facebook: publishFacebook };
+const PUBLISHERS = {
+  youtube: publishYouTube,
+  instagram: publishInstagram,
+  facebook: publishFacebook,
+  facebook_story: publishFacebookStory,
+};
 
 function stamp() {
   const d = new Date(Date.now() + 5.5 * 3600 * 1000); // IST
@@ -155,7 +160,12 @@ export async function runEpisode({
   // 6. Publish (each platform independent, one failure does not stop the others)
   const posted = {};
   if (post) {
-    for (const p of platforms) {
+    // Every Facebook reel also goes to the Page story (FACEBOOK_STORY=off turns it off)
+    const targets = [...platforms];
+    if (targets.includes('facebook') && !targets.includes('facebook_story') && process.env.FACEBOOK_STORY !== 'off') {
+      targets.push('facebook_story');
+    }
+    for (const p of targets) {
       const publisher = PUBLISHERS[p];
       if (!publisher) {
         log(`Unknown platform skipped: ${p}`);

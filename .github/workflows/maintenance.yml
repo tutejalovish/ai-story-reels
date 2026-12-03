@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file, facebook-story]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -217,6 +217,20 @@ jobs:
           git add data/state.json
           git commit -m "Update series progress [skip ci]" || true
           for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+
+      - name: Post a finished reel as a Facebook Page story (arg = run id)
+        if: inputs.task == 'facebook-story'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --silent
+          mkdir -p /tmp/run && gh run download "${{ inputs.arg }}" -D /tmp/run
+          reel=$(find /tmp/run -name reel.mp4 | head -1)
+          node --input-type=module -e "import { publishFacebookStory } from './src/publish/meta.js'; console.log(await publishFacebookStory({ file: process.argv[1] }));" "$reel"
 
       - name: Set Facebook Page picture and cover
         if: inputs.task == 'facebook-branding'

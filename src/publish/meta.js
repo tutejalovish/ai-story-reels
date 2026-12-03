@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { config } from '../config.js';
-import { fetchJson, sleep, log } from '../util.js';
+import { fetchJson, sleep, log, run } from '../util.js';
 
 const graph = (p) => `https://graph.facebook.com/${config.publish.meta.graphVersion}/${p}`;
 
@@ -109,4 +109,35 @@ export async function publishFacebook({ file, caption }) {
   if (finish.success === false) throw new Error(`Facebook reel finish failed: ${JSON.stringify(finish)}`);
   log(`Facebook reel published: ${start.video_id}`);
   return { id: start.video_id };
+}
+
+/**
+ * The same reel as a Facebook Page story. Stories allow at most 60 seconds and want stereo
+ * 48 kHz AAC and a short keyframe interval, so a story copy of the reel is encoded first.
+ */
+export async function publishFacebookStory({ file }) {
+  requireMeta('pageToken', 'pageId');
+  const { pageId } = config.publish.meta;
+  const token = await pageAccessToken();
+  const storyFile = file.replace(/\.mp4$/, '_story.mp4');
+  await run('ffmpeg', [
+    '-y', '-loglevel', 'error', '-i', file, '-t', '59.5',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30', '-g', '60',
+    '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', storyFile,
+  ]);
+
+  const start = await fetchJson(graph(`${pageId}/video_stories`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ upload_phase: 'start', access_token: token }),
+  });
+  await uploadBytes(start.upload_url, storyFile, token);
+  const finish = await fetchJson(graph(`${pageId}/video_stories`), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ upload_phase: 'finish', video_id: start.video_id, access_token: token }),
+  });
+  if (finish.success === false) throw new Error(`Facebook story finish failed: ${JSON.stringify(finish)}`);
+  log(`Facebook story published: ${finish.post_id || start.video_id}`);
+  return { id: finish.post_id || start.video_id };
 }
