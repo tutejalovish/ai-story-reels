@@ -1,10 +1,11 @@
 {
   "arc": {
     "title": "हनुमान जी और रावण का घमंड",
-    "partsDone": 2,
+    "partsDone": 3,
     "summaries": [
       "Part 1: Ravan's immense ego in Lanka is challenged when Hanuman quietly enters his palace in a divine form to test his pride.",
-      "Part 2: Hanuman appears calmly in Ravan's royal court, facing the arrogant demon king and his angry guards with absolute fearlessness and devotion."
+      "Part 2: Hanuman appears calmly in Ravan's royal court, facing the arrogant demon king and his angry guards with absolute fearlessness and devotion.",
+      "Part 3: Hanuman effortlessly counters Ravan's attempt to humiliate him by creating his own elevated seat out of his tail, demonstrating divine authority and quiet grace. He warns Ravan that pride leads to total destruction, leaving the arrogant king stunned and teaching the eternal power of devotion over ego."
     ],
     "styleId": "mythology-cartoon",
     "characters": {
@@ -179,6 +180,25 @@
       },
       "title": "हनुमान जी और रावण का घमंड",
       "part": 2,
+      "styleId": "mythology-cartoon"
+    },
+    {
+      "date": "2026-12-03T15:07:30.999Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261203_2029_part3",
+      "posted": {
+        "youtube": {
+          "id": "qPn7j6EGV2E",
+          "url": "https://youtube.com/shorts/qPn7j6EGV2E"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1462618742067646"
+        }
+      },
+      "title": "हनुमान जी और रावण का घमंड - भाग 3",
+      "part": 3,
       "styleId": "mythology-cartoon"
     }
   ]
