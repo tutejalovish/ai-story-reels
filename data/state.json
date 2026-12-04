@@ -1,16 +1,15 @@
 {
   "arc": {
-    "title": "हनुमान जी और रावण का घमंड",
-    "partsDone": 3,
+    "title": "चतुर कछुआ और मूर्ख लोमड़",
+    "partsDone": 1,
+    "totalParts": 1,
     "summaries": [
-      "Part 1: Ravan's immense ego in Lanka is challenged when Hanuman quietly enters his palace in a divine form to test his pride.",
-      "Part 2: Hanuman appears calmly in Ravan's royal court, facing the arrogant demon king and his angry guards with absolute fearlessness and devotion.",
-      "Part 3: Hanuman effortlessly counters Ravan's attempt to humiliate him by creating his own elevated seat out of his tail, demonstrating divine authority and quiet grace. He warns Ravan that pride leads to total destruction, leaving the arrogant king stunned and teaching the eternal power of devotion over ego."
+      "Part 1: A sly jackal named Shero captures a small tortoise named Golu in the jungle. Using his intelligence, Golu tricks the jackal into throwing him into the river to soften his shell, safely escaping into the water."
     ],
-    "styleId": "mythology-cartoon",
+    "styleId": "animal-fable",
     "characters": {
-      "Hanuman": "a strong vanara deity with a human body, a gentle monkey face, a long tail, golden crown and gada (mace), wearing traditional saffron dhotis and beaded necklaces, peaceful and devoted expression",
-      "Ravan": "a ten-headed demon king with dark skin, royal golden crowns on all heads, fierce eyes, wearing rich red and gold silk robes and heavy jeweled necklaces"
+      "Golu": "A small green tortoise with a smooth hard brown shell, large expressive friendly black eyes, wearing a tiny yellow jungle flower behind his left ear.",
+      "Shero": "A sly medium-sized golden-brown jackal with a bushy tail, sharp yellow eyes, pointed ears, and a mischievous arrogant smile."
     }
   },
   "history": [
@@ -220,6 +219,28 @@
       "part": 1,
       "styleId": "mythology-3d-bhakt",
       "standalone": true
+    },
+    {
+      "date": "2026-12-04T12:21:41.850Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261204_1746_part1",
+      "posted": {
+        "youtube": {
+          "id": "8Ke9_yczXY0",
+          "url": "https://youtube.com/shorts/8Ke9_yczXY0"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1897168534628726"
+        },
+        "facebook_story": {
+          "id": "1473932548249919"
+        }
+      },
+      "title": "चतुर कछुआ और मूर्ख लोमड़",
+      "part": 1,
+      "styleId": "animal-fable"
     }
   ]
 }
