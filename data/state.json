@@ -241,6 +241,26 @@
       "title": "चतुर कछुआ और मूर्ख लोमड़",
       "part": 1,
       "styleId": "animal-fable"
+    },
+    {
+      "date": "2026-12-05T03:00:25.776Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261205_0824_single",
+      "posted": {
+        "youtube": {
+          "id": "zzJRceg4TSI",
+          "url": "https://youtube.com/shorts/zzJRceg4TSI"
+        },
+        "facebook": {
+          "id": "1660787905529777"
+        },
+        "facebook_story": {
+          "id": "2544239712735178"
+        }
+      },
+      "title": "गरुड़ देव और यमराज का रहस्य",
+      "part": 1,
+      "styleId": "mythology-puranic",
+      "standalone": true
     }
   ]
 }
