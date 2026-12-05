@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "चतुर कछुआ और मूर्ख लोमड़",
+    "title": "कन्हैया और भोलू हलवाई",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: A sly jackal named Shero captures a small tortoise named Golu in the jungle. Using his intelligence, Golu tricks the jackal into throwing him into the river to soften his shell, safely escaping into the water."
+      "Part 1: In Vrindavan, a lovable chubby sweetmaker named Bholu catches a charming dark-complexioned boy stealing a fresh sweet and jokingly asks for payment. The boy offers a simple forest flower in return, revealing His divine form as Shri Krishna, teaching that God seeks only pure love and devotion."
     ],
-    "styleId": "animal-fable",
+    "styleId": "mythology-3d-bhakt",
     "characters": {
-      "Golu": "A small green tortoise with a smooth hard brown shell, large expressive friendly black eyes, wearing a tiny yellow jungle flower behind his left ear.",
-      "Shero": "A sly medium-sized golden-brown jackal with a bushy tail, sharp yellow eyes, pointed ears, and a mischievous arrogant smile."
+      "Bholu": "A chubby 40-year-old Indian village sweetmaker with a round cheerful face, twirled mustache, dusky skin, dressed in a saffron cotton dhoti, bare chest with a white sacred thread, and an ochre cloth tied around his waist.",
+      "Shri Krishna": "A divine eight-year-old child god with luminous sky-blue skin, large lotus eyes, curly black hair adorned with a vibrant peacock feather and a delicate golden crown, wearing a radiant yellow pitambara silk dhoti and ornate golden necklace."
     }
   },
   "history": [
@@ -261,6 +261,28 @@
       "part": 1,
       "styleId": "mythology-puranic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-05T12:20:51.002Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261205_1743_part1",
+      "posted": {
+        "youtube": {
+          "id": "qIKe3BRg9u8",
+          "url": "https://youtube.com/shorts/qIKe3BRg9u8"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "2189556951952738"
+        },
+        "facebook_story": {
+          "id": "2110884042946532"
+        }
+      },
+      "title": "कन्हैया और भोलू हलवाई",
+      "part": 1,
+      "styleId": "mythology-3d-bhakt"
     }
   ]
 }
