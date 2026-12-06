@@ -211,7 +211,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           npm ci --silent
-          node scripts/character-sheet.js /tmp/sheet
+          node scripts/character-sheet.js /tmp/sheet "${{ inputs.arg }}"
           cd /tmp/sheet && git init -q && git checkout -q -b sheet-out
           git config user.name "github-actions[bot]"
           git config user.email "41898319+github-actions[bot]@users.noreply.github.com"

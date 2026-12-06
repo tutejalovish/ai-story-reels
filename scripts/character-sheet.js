@@ -31,6 +31,38 @@ async function klein(seed, dest) {
   fs.writeFileSync(dest, Buffer.from(b64, 'base64'));
 }
 
+if (process.argv[3] === 'strips') {
+  const STYLE = 'modern Japanese anime feature-film look, crisp clean line art with soft cel shading, richly detailed, dramatic golden-hour lighting, '
+    + 'warm glowing light, high colour contrast of deep crimson red against bright golden yellow, vivid saturated colours, emotional, romantic, hopeful, '
+    + 'perfect hands with five fingers, clean natural faces, no text, no letters, no watermark, no chibi, no flat cartoon, no 3D render';
+  const who = {
+    him: 'a 23-year-old Indian young man, soft messy black hair, warm brown skin, kind dark eyes, cream shirt with rolled-up sleeves, dark trousers',
+    her: 'a 22-year-old Indian young woman, long flowing dark hair, big expressive eyes, a small gold jhumka earring, mustard-yellow kurta with a deep red dupatta over her shoulders, churidar',
+  };
+  async function strip(prompt, seed, dest) {
+    const { cfAccountId, cfToken } = config.image;
+    const form = new FormData();
+    form.append('prompt', prompt);
+    form.append('width', '1920');
+    form.append('height', '512');
+    form.append('seed', String(seed));
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${cfAccountId}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
+      { method: 'POST', headers: { Authorization: `Bearer ${cfToken}` }, body: form });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 200)}`);
+    fs.writeFileSync(dest, Buffer.from(JSON.parse(text).result.image, 'base64'));
+  }
+  for (const [name, d] of Object.entries(who)) {
+    for (const seed of [5, 66, 777]) {
+      const prompt = `Character model sheet strip on a plain warm cream background, one single character only: ${d}. `
+        + 'Left to right: full-body front view, full-body three-quarter view, full-body side view, then three head close-up expressions (shy smile, laughing, soft lovestruck). '
+        + `The same face and outfit in every drawing, evenly spaced, nothing else. Style: ${STYLE}`;
+      try { await strip(prompt, seed, path.join(out, `${name}_${seed}.png`)); console.log(`${name} ${seed}: ok`); } catch (e) { console.log(`${name} ${seed}: ${e.message}`); }
+    }
+  }
+  process.exit(0);
+}
+
 for (const seed of [11, 222, 3333]) {
   const dest = path.join(out, `klein_${seed}.png`);
   try { await klein(seed, dest); console.log(`klein ${seed}: ok`); } catch (e) { console.log(`klein ${seed}: ${e.message}`); }
