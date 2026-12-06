@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "कन्हैया और भोलू हलवाई",
+    "title": "पुरानी हवेली का गुप्त खजाना",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: In Vrindavan, a lovable chubby sweetmaker named Bholu catches a charming dark-complexioned boy stealing a fresh sweet and jokingly asks for payment. The boy offers a simple forest flower in return, revealing His divine form as Shri Krishna, teaching that God seeks only pure love and devotion."
+      "Part 1: Young Aarav and his grandfather find an ancient brass cylinder in a dried village well containing a mysterious map of an old haveli. Following the map to the cellar, they unlock a hidden ancestral water mechanism, restoring sweet spring water to save the entire village."
     ],
-    "styleId": "mythology-3d-bhakt",
+    "styleId": "mystery",
     "characters": {
-      "Bholu": "A chubby 40-year-old Indian village sweetmaker with a round cheerful face, twirled mustache, dusky skin, dressed in a saffron cotton dhoti, bare chest with a white sacred thread, and an ochre cloth tied around his waist.",
-      "Shri Krishna": "A divine eight-year-old child god with luminous sky-blue skin, large lotus eyes, curly black hair adorned with a vibrant peacock feather and a delicate golden crown, wearing a radiant yellow pitambara silk dhoti and ornate golden necklace."
+      "Aarav": "10-year-old Indian boy, short wavy black hair, expressive big brown eyes, wheatish skin, wearing a mustard yellow cotton kurta and faded denim shorts.",
+      "Dada Ji": "68-year-old Indian grandfather, kind wrinkled face, short white hair with trimmed white beard, warm dark eyes, wearing a crisp white cotton kurta-pajama with a beige Nehru jacket."
     }
   },
   "history": [
@@ -303,6 +303,28 @@
       "part": 1,
       "styleId": "mythology-epic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-06T12:29:32.735Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261206_1754_part1",
+      "posted": {
+        "youtube": {
+          "id": "GJo_YG1Tb4A",
+          "url": "https://youtube.com/shorts/GJo_YG1Tb4A"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "2460150747878226"
+        },
+        "facebook_story": {
+          "id": "1246075384794139"
+        }
+      },
+      "title": "पुरानी हवेली का गुप्त खजाना",
+      "part": 1,
+      "styleId": "mystery"
     }
   ]
 }
