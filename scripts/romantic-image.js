@@ -12,6 +12,20 @@ fs.mkdirSync(out, { recursive: true });
 const STYLE = 'soft digital illustration, semi-realistic anime-inspired art, clean line art, smooth shading, '
   + 'cinematic warm lighting, rich deep color palette, aesthetic Instagram couple art, no text, no watermark, portrait 9:16';
 
+const HIM = 'a 23-year-old Indian young man with soft messy black hair, warm brown skin, kind dark eyes, cream shirt with rolled-up sleeves';
+const HER = 'a 22-year-old Indian young woman with long flowing dark hair, big expressive eyes, a small gold jhumka earring, mustard-yellow kurta and a long deep red dupatta';
+const ANIME_STYLE = 'modern Japanese anime feature-film still, hyper-detailed luminous sky, dramatic golden-hour light, glowing lens flares and light streaks, '
+  + 'crisp clean character line art with soft cel shading, rich painterly detailed background, cinematic composition, high colour contrast of deep crimson red '
+  + 'against bright golden yellow, vivid saturated colours, emotional, romantic, hopeful, perfect hands, no text, no letters, no watermark, fully clothed, modest';
+const anime = [
+  { narration: 'छत पर खड़ा लड़का सूरज डूबते देख रहा है।', image_prompt: `${HIM}, standing alone on a rooftop looking toward a huge red-orange sunset sky with golden clouds, wind in his hair, wide cinematic shot` },
+  { narration: 'सुनहरे खेतों में लड़की का लाल दुपट्टा हवा में उड़ रहा है।', image_prompt: `${HER}, standing in golden wheat fields at sunset, her long red dupatta flowing in the wind, looking up with a gentle smile, glowing sun flare` },
+  { narration: 'पुल पर दोनों एक-दूसरे को देख रहे हैं।', image_prompt: `${HIM} and ${HER} facing each other on an old stone bridge at sunset, her red dupatta flying between them, golden light, deep red sky` },
+  { narration: 'लड़की प्यार भरी नज़रों से मुस्कुरा रही है।', image_prompt: `close-up portrait of ${HER}, soft lovestruck smile, eyes sparkling, sunlight streaming through her hair, lens flare, red and gold bokeh behind her` },
+  { narration: 'गेंदे के खेत में दोनों साथ चल रहे हैं।', image_prompt: `${HIM} and ${HER} walking side by side through a field of marigold flowers at golden hour, seen from behind and slightly to the side, red dupatta fluttering, warm glowing sky` },
+  { narration: 'छत पर दोनों साथ बैठे सपने देख रहे हैं।', image_prompt: `${HIM} and ${HER} sitting close on a rooftop edge watching a crimson and golden sunset, her red dupatta resting on his shoulder, hopeful peaceful mood, wide shot` },
+];
+
 const kurmai = [
   {
     narration: 'एक जोड़ा सगाई में एक-दूसरे को अंगूठी पहना रहा है।',
@@ -48,13 +62,14 @@ const ideas = [
   },
 ];
 
-const list = process.argv[3] === 'kurmai' ? kurmai : ideas;
+const list = process.argv[3] === 'anime' ? anime : process.argv[3] === 'kurmai' ? kurmai : ideas;
+const style = process.argv[3] === 'anime' ? ANIME_STYLE : STYLE;
 for (let i = 0; i < list.length; i++) {
   const scene = list[i];
   const dest = path.join(out, `option_${i + 1}.png`);
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      await makeSceneImage(scene, i, dest, STYLE);
+      await makeSceneImage(scene, i, dest, style);
       const v = await reviewImage(dest, scene, null);
       console.log(`Option ${i + 1} attempt ${attempt}: ${v.ok ? 'OK' : `rejected: ${v.problems.join('; ')}`}`);
       if (v.ok) break;
