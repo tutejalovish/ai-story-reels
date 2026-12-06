@@ -195,7 +195,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm ci --silent
-          node scripts/romantic-image.js /tmp/romantic
+          node scripts/romantic-image.js /tmp/romantic "${{ inputs.arg }}"
           cd /tmp/romantic && git init -q && git checkout -q -b romantic-out
           git config user.name "github-actions[bot]"
           git config user.email "41898319+github-actions[bot]@users.noreply.github.com"

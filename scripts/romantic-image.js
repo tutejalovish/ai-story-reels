@@ -12,6 +12,21 @@ fs.mkdirSync(out, { recursive: true });
 const STYLE = 'soft digital illustration, semi-realistic anime-inspired art, clean line art, smooth shading, '
   + 'cinematic warm lighting, rich deep color palette, aesthetic Instagram couple art, no text, no watermark, portrait 9:16';
 
+const kurmai = [
+  {
+    narration: 'एक जोड़ा सगाई में एक-दूसरे को अंगूठी पहना रहा है।',
+    image_prompt: 'A young Indian couple at their engagement ceremony, the girl in an elegant pink and gold lehenga with a dupatta and '
+      + 'jhumka earrings, the boy in a cream sherwani, he gently slides a ring on her finger while both smile shyly at each other, '
+      + 'marigold flower decoration and warm fairy lights behind them, soft golden glow, fully clothed, modest, no text',
+  },
+  {
+    narration: 'सगाई के मंच पर जोड़ा खुश होकर मुस्कुरा रहा है।',
+    image_prompt: 'A young Indian couple standing close on a flower-decorated stage at their engagement, the girl in a deep red '
+      + 'lehenga with gold jewelry holding up her hand to show a ring, the boy in a maroon kurta looking at her lovingly, '
+      + 'rose and marigold backdrop, warm lights, family guests softly blurred behind, fully clothed, modest, no text',
+  },
+];
+
 const ideas = [
   {
     narration: 'एक प्यारा जोड़ा शादी के संगीत में नाच रहा है।',
@@ -33,8 +48,9 @@ const ideas = [
   },
 ];
 
-for (let i = 0; i < ideas.length; i++) {
-  const scene = ideas[i];
+const list = process.argv[3] === 'kurmai' ? kurmai : ideas;
+for (let i = 0; i < list.length; i++) {
+  const scene = list[i];
   const dest = path.join(out, `option_${i + 1}.png`);
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
