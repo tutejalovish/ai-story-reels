@@ -21,14 +21,21 @@ const prompt = find
   + 'Answer only with JSON: [{"start":0,"end":0,"type":"","voice":"","language":"","summary":"","love":false}]';
 const models = [config.story.geminiModel, 'gemini-3.7-flash', 'gemini-2.5-flash'];
 for (const model of models) {
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${config.story.geminiKey}`, {
+  let res;
+  try {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${config.story.geminiKey}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       contents: [{ parts: [{ inlineData: { mimeType: mime, data } }, { text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
     }),
+    signal: AbortSignal.timeout(280000),
   });
+  } catch (e) {
+    console.log(`FAIL ${model}: ${e.message}`);
+    continue;
+  }
   const body = await res.json();
   const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('');
   if (text) {
