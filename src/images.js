@@ -125,7 +125,7 @@ async function hfSpace(prompt, dest, seed) {
   let lastErr;
   for (const space of hfSpaces) {
     try {
-      const app = await Client.connect(space, { hf_token: hfToken });
+      const app = await Client.connect(space, { token: hfToken });
       const api = await app.view_api();
       const [endpoint, info] = Object.entries(api.named_endpoints || {})
         .find(([, e]) => e.parameters?.some((p) => p.parameter_name === 'prompt')) || [];
