@@ -26,6 +26,18 @@ const anime = [
   { narration: 'छत पर दोनों साथ बैठे सपने देख रहे हैं।', image_prompt: `${HIM} and ${HER} sitting close on a rooftop edge watching a crimson and golden sunset, her red dupatta resting on his shoulder, hopeful peaceful mood, wide shot` },
 ];
 
+// "Long way from home": he lives far away in the city, she waits at home, then he comes back.
+const home = [
+  { narration: 'लड़का शहर में खिड़की के पास अकेला बैठा है।', image_prompt: `${HIM}, sitting alone by a big window in a small city apartment at dusk, looking at glowing city lights far below, missing someone, melancholic blue and orange light` },
+  { narration: 'लड़की घर की छत पर बैठी चाँद देख रही है।', image_prompt: `${HER}, sitting alone on the rooftop of a small village house at twilight, red dupatta around her shoulders, looking at a big rising moon, waiting, soft purple and golden sky` },
+  { narration: 'लड़का ट्रेन की खिड़की से बाहर देख रहा है।', image_prompt: `${HIM}, sitting at the window of a moving Indian train, warm golden sunset light falling on his face, green fields and sun passing by outside, a small smile, going home` },
+  { narration: 'लड़की आंगन में खड़ी दरवाज़े की तरफ देख रही है।', image_prompt: `${HER}, standing in the courtyard of an old village house with a tulsi plant and marigold garlands on the door, looking hopefully toward the gate, golden hour light` },
+  { narration: 'लड़का गाँव की कच्ची सड़क पर बैग लेकर चल रहा है।', image_prompt: `${HIM}, walking on a dirt village road with a travel bag on his shoulder, mustard fields on both sides, huge glowing sunset ahead of him, wide cinematic shot from behind` },
+  { narration: 'दोनों दरवाज़े पर एक-दूसरे को देखकर रुक गए।', image_prompt: `${HIM} and ${HER} seeing each other again at the wooden gate of her house, both stopped in surprise, her red dupatta fluttering, warm golden light and floating petals between them` },
+  { narration: 'लड़की खुशी से मुस्कुरा रही है, आँखों में आँसू।', image_prompt: `close-up portrait of ${HER}, happy tearful smile, eyes shining with joy, sunset light in her hair, lens flare, red and gold bokeh behind her` },
+  { narration: 'दोनों छत पर साथ बैठे सूरज डूबते देख रहे हैं।', image_prompt: `${HIM} and ${HER} sitting together on a village rooftop, her head resting on his shoulder, watching a crimson and golden sunset over the fields, peaceful, finally home, wide shot` },
+];
+
 const kurmai = [
   {
     narration: 'एक जोड़ा सगाई में एक-दूसरे को अंगूठी पहना रहा है।',
@@ -62,8 +74,9 @@ const ideas = [
   },
 ];
 
-const list = process.argv[3] === 'anime' ? anime : process.argv[3] === 'kurmai' ? kurmai : ideas;
-const style = process.argv[3] === 'anime' ? ANIME_STYLE : STYLE;
+const sets = { anime, home, kurmai };
+const list = sets[process.argv[3]] || ideas;
+const style = ['anime', 'home'].includes(process.argv[3]) ? ANIME_STYLE : STYLE;
 for (let i = 0; i < list.length; i++) {
   const scene = list[i];
   const dest = path.join(out, `option_${i + 1}.png`);
