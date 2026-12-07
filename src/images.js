@@ -264,7 +264,7 @@ export async function makeSceneImage(scene, index, dest, visualStyle) {
     } catch (e) {
       lastErr = e;
       log(`Image ${index + 1} via ${name} failed: ${e.message.slice(0, 300)}`);
-      if (/daily free allocation|HTTP 402|insufficient|balance/i.test(e.message)) {
+      if (/daily free allocation|HTTP 402|insufficient|balance|ZeroGPU runs limit|pre-paid credits/i.test(e.message)) {
         exhausted.add(name);
         // Both Cloudflare models share one daily quota
         if (/daily free allocation/i.test(e.message)) ['cloudflare', 'cloudflare-klein'].forEach((n) => exhausted.add(n));
