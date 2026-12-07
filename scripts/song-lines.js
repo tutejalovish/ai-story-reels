@@ -8,9 +8,9 @@ const file = process.argv[2];
 if (!file) throw new Error('Usage: node scripts/song-lines.js <audio file>');
 const data = fs.readFileSync(file).toString('base64');
 const mime = file.endsWith('.mp3') ? 'audio/mpeg' : 'audio/ogg';
-const prompt = 'Listen to this Hindi/English song. Split it into its sung sections (verses, hooks, chorus, rap parts). '
+const prompt = 'Listen to this Hindi/English song. Split it into short sung phrases of 4 to 12 seconds each (one or two lines each), covering the whole song. '
   + 'For each section give start and end time in seconds, the section type, the language, who is singing (male/female voice), '
-  + 'and a short summary in English (max 15 words) of what the lines are about. Do not write out the lyrics. '
+  + 'and a short summary in English (max 12 words) of what the lines are about. Do not write out the lyrics. '
   + 'Mark with "love": true the sections that are about a boy and a girl / lovers / missing a partner. '
   + 'Answer only with JSON: [{"start":0,"end":0,"type":"","voice":"","language":"","summary":"","love":false}]';
 const models = [config.story.geminiModel, 'gemini-3.7-flash', 'gemini-2.5-flash'];
