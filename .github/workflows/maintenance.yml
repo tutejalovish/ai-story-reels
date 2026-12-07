@@ -208,6 +208,7 @@ jobs:
         if: inputs.task == 'song-lines'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FIND_PHRASE: ${{ inputs.arg }}
         run: |
           npm ci --silent
           git fetch -q origin song-in

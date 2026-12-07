@@ -8,7 +8,13 @@ const file = process.argv[2];
 if (!file) throw new Error('Usage: node scripts/song-lines.js <audio file>');
 const data = fs.readFileSync(file).toString('base64');
 const mime = file.endsWith('.mp3') ? 'audio/mpeg' : 'audio/ogg';
-const prompt = 'Listen to this Hindi/English song. Split it into short sung phrases of 4 to 12 seconds each (one or two lines each), covering the whole song. '
+const find = process.env.FIND_PHRASE;
+const prompt = find
+  ? `Listen to this song and find every time the sung line containing the words "${find}" is sung. `
+    + 'For each time give the start and end of that whole line in seconds (as exact as you can, to 0.5 s), '
+    + 'and the start of the musical phrase or couplet it belongs to. Do not write out the lyrics. '
+    + 'Answer only with JSON: [{"line_start":0,"line_end":0,"phrase_start":0,"phrase_end":0,"voice":""}]'
+  : 'Listen to this Hindi/English song. Split it into short sung phrases of 4 to 12 seconds each (one or two lines each), covering the whole song. '
   + 'For each section give start and end time in seconds, the section type, the language, who is singing (male/female voice), '
   + 'and a short summary in English (max 12 words) of what the lines are about. Do not write out the lyrics. '
   + 'Mark with "love": true the sections that are about a boy and a girl / lovers / missing a partner. '
