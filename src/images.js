@@ -114,6 +114,45 @@ async function huggingface(prompt, dest, seed) {
   return { file: dest, remoteUrl: null };
 }
 
+/**
+ * FLUX on a free Hugging Face ZeroGPU Space (HF_TOKEN gives the account's own daily GPU minutes).
+ * Each Space in HF_SPACES is tried in turn; the endpoint that takes a "prompt" is used.
+ */
+async function hfSpace(prompt, dest, seed) {
+  const { hfToken, hfSpaces } = config.image;
+  if (!hfToken) throw new Error('HF_TOKEN missing');
+  const { Client } = await import('@gradio/client');
+  let lastErr;
+  for (const space of hfSpaces) {
+    try {
+      const app = await Client.connect(space, { hf_token: hfToken });
+      const api = await app.view_api();
+      const [endpoint, info] = Object.entries(api.named_endpoints || {})
+        .find(([, e]) => e.parameters?.some((p) => p.parameter_name === 'prompt')) || [];
+      if (!endpoint) throw new Error(`no prompt endpoint in ${space}`);
+      const names = info.parameters.map((p) => p.parameter_name);
+      const args = { prompt: prompt.slice(0, 1500) };
+      if (names.includes('seed')) args.seed = seed;
+      if (names.includes('randomize_seed')) args.randomize_seed = false;
+      if (names.includes('width')) args.width = 768;
+      if (names.includes('height')) args.height = 1344;
+      if (names.includes('num_inference_steps')) args.num_inference_steps = 4;
+      const result = await app.predict(endpoint, args);
+      const out = Array.isArray(result.data) ? result.data[0] : result.data;
+      const url = typeof out === 'string' ? out : out?.url;
+      if (!url) throw new Error(`no image from ${space}: ${JSON.stringify(result.data).slice(0, 200)}`);
+      const res = await fetchRetry(url, { headers: { Authorization: `Bearer ${hfToken}` } }, { retries: 2, baseDelay: 4000, timeoutMs: 120000 });
+      if (!res.ok) throw new Error(`HTTP ${res.status} downloading the image from ${space}`);
+      fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+      return { file: dest, remoteUrl: null };
+    } catch (e) {
+      lastErr = new Error(`HF Space ${space}: ${String(e?.message || JSON.stringify(e)).slice(0, 300)}`);
+      log(lastErr.message);
+    }
+  }
+  throw lastErr;
+}
+
 // Keyless Pollinations allows one request at a time with a gap of about 45s per IP.
 let lastPollinations = 0;
 async function pollinations(prompt, dest, seed) {
@@ -172,7 +211,7 @@ async function placeholder(_prompt, dest, _seed, index) {
   return { file: dest, remoteUrl: null };
 }
 
-const PROVIDERS = { 'cloudflare-klein': cloudflareKlein, cloudflare, huggingface, 'pollinations-key': pollinationsKey, pollinations, placeholder };
+const PROVIDERS = { 'cloudflare-klein': cloudflareKlein, cloudflare, huggingface, 'hf-space': hfSpace, 'pollinations-key': pollinationsKey, pollinations, placeholder };
 
 /** Configured provider first; free providers fall back to Pollinations. "auto" picks the best free one. */
 function providerChain() {
@@ -190,7 +229,7 @@ function providerChain() {
     const chain = [];
     if (hasCloudflare) chain.push('cloudflare-klein');
     // Hugging Face free credits are the backup when Cloudflare's daily quota is used up
-    if (config.image.hfToken) chain.push('huggingface');
+    if (config.image.hfToken) chain.push('hf-space', 'huggingface');
     if (hasPollinationsKey) chain.push('pollinations-key');
     if (hasCloudflare) chain.push('cloudflare');
     return chain.length ? chain : ['pollinations'];
