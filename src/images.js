@@ -84,6 +84,33 @@ async function cloudflareKlein(prompt, dest, seed) {
   return { file: dest, remoteUrl: null };
 }
 
+/**
+ * FLUX.1 schnell through Hugging Face Inference Providers (HF_TOKEN). Uses the account's monthly
+ * free credits; when they run out Hugging Face answers 402 and the next provider runs.
+ */
+async function huggingface(prompt, dest, seed) {
+  const { hfToken, hfModel } = config.image;
+  if (!hfToken) throw new Error('HF_TOKEN missing');
+  const res = await fetchRetry(
+    `https://router.huggingface.co/hf-inference/models/${hfModel}`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${hfToken}`, 'Content-Type': 'application/json', Accept: 'image/png' },
+      body: JSON.stringify({
+        inputs: prompt.slice(0, 2000),
+        parameters: { width: 768, height: 1344, num_inference_steps: 4, seed },
+      }),
+    },
+    { retries: 2, baseDelay: 8000, timeoutMs: 180000 }
+  );
+  const type = res.headers.get('content-type') || '';
+  if (!res.ok || !type.startsWith('image/')) {
+    throw new Error(`Hugging Face HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  }
+  fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+  return { file: dest, remoteUrl: null };
+}
+
 // Keyless Pollinations allows one request at a time with a gap of about 45s per IP.
 let lastPollinations = 0;
 async function pollinations(prompt, dest, seed) {
@@ -142,7 +169,7 @@ async function placeholder(_prompt, dest, _seed, index) {
   return { file: dest, remoteUrl: null };
 }
 
-const PROVIDERS = { 'cloudflare-klein': cloudflareKlein, cloudflare, 'pollinations-key': pollinationsKey, pollinations, placeholder };
+const PROVIDERS = { 'cloudflare-klein': cloudflareKlein, cloudflare, huggingface, 'pollinations-key': pollinationsKey, pollinations, placeholder };
 
 /** Configured provider first; free providers fall back to Pollinations. "auto" picks the best free one. */
 function providerChain() {
@@ -159,6 +186,8 @@ function providerChain() {
     // balance lasts; FLUX schnell squares (shown with blurred bars) as the last resort
     const chain = [];
     if (hasCloudflare) chain.push('cloudflare-klein');
+    // Hugging Face free credits are the backup when Cloudflare's daily quota is used up
+    if (config.image.hfToken) chain.push('huggingface');
     if (hasPollinationsKey) chain.push('pollinations-key');
     if (hasCloudflare) chain.push('cloudflare');
     return chain.length ? chain : ['pollinations'];
