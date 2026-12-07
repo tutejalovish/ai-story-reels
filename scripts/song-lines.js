@@ -19,7 +19,7 @@ const prompt = find
   + 'and a short summary in English (max 12 words) of what the lines are about. Do not write out the lyrics. '
   + 'Mark with "love": true the sections that are about a boy and a girl / lovers / missing a partner. '
   + 'Answer only with JSON: [{"start":0,"end":0,"type":"","voice":"","language":"","summary":"","love":false}]';
-const models = [config.story.geminiModel, 'gemini-3.7-flash', 'gemini-2.5-flash'];
+const models = [config.story.geminiModel, 'gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 for (const model of models) {
   let res;
   try {
