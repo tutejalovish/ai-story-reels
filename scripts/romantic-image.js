@@ -1,10 +1,14 @@
 // Make a few candidate pictures for a romantic "song edit" reel (one still picture, gentle motion,
 // music is chosen later in the Instagram app). Each picture goes through the Gemini check.
-// Usage: node scripts/romantic-image.js <out dir>
+// Usage: node scripts/romantic-image.js <out dir> "<set> [image provider]"
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeSceneImage } from '../src/images.js';
-import { reviewImage } from '../src/review.js';
+
+// The task passes one argument like "home pollinations": the picture set, then an optional provider.
+const [setName, providerName] = (process.argv[3] || '').trim().split(/\s+/);
+if (providerName) process.env.IMAGE_PROVIDER = providerName;
+const { makeSceneImage } = await import('../src/images.js');
+const { reviewImage } = await import('../src/review.js');
 
 const out = process.argv[2] || 'romantic_out';
 fs.mkdirSync(out, { recursive: true });
@@ -75,8 +79,8 @@ const ideas = [
 ];
 
 const sets = { anime, home, kurmai };
-const list = sets[process.argv[3]] || ideas;
-const style = ['anime', 'home'].includes(process.argv[3]) ? ANIME_STYLE : STYLE;
+const list = sets[setName] || ideas;
+const style = ['anime', 'home'].includes(setName) ? ANIME_STYLE : STYLE;
 for (let i = 0; i < list.length; i++) {
   const scene = list[i];
   const dest = path.join(out, `option_${i + 1}.png`);
@@ -87,7 +91,7 @@ for (let i = 0; i < list.length; i++) {
       console.log(`Option ${i + 1} attempt ${attempt}: ${v.ok ? 'OK' : `rejected: ${v.problems.join('; ')}`}`);
       if (v.ok) break;
     } catch (e) {
-      console.log(`Option ${i + 1} attempt ${attempt} failed: ${e.message.slice(0, 200)}`);
+      console.log(`Option ${i + 1} attempt ${attempt} failed: ${String(e?.message ?? e).slice(0, 200)}`);
     }
     if (attempt === 4 && fs.existsSync(dest)) fs.renameSync(dest, path.join(out, `option_${i + 1}_REJECTED.png`));
   }
