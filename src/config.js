@@ -23,6 +23,10 @@ export const config = {
     cfToken: env('CLOUDFLARE_API_TOKEN'),
     cfModel: env('CLOUDFLARE_IMAGE_MODEL', '@cf/black-forest-labs/flux-1-schnell'),
     pollinationsKey: env('POLLINATIONS_API_KEY'),
+    hfToken: env('HF_TOKEN'),
+    hfModel: env('HF_IMAGE_MODEL', 'black-forest-labs/FLUX.1-schnell'),
+    hfProvider: env('HF_IMAGE_PROVIDER', 'auto'),
+    hfSpaces: env('HF_SPACES', 'black-forest-labs/FLUX.1-schnell,evalstate/flux1_schnell').split(',').map((s) => s.trim()).filter(Boolean),
     pollinationsModels: env('POLLINATIONS_MODELS', 'flux,zimage').split(',').map((m) => m.trim()).filter(Boolean),
   },
   motion: {
