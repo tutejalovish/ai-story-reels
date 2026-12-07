@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file, facebook-story, romantic-image, character-sheet]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file, facebook-story, romantic-image, character-sheet, song-lines]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -201,6 +201,16 @@ jobs:
           git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Romantic reel picture options"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" romantic-out
+
+      - name: List a song's sections with timestamps (song from the 'song-in' branch)
+        if: inputs.task == 'song-lines'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          npm ci --silent
+          git fetch -q origin song-in
+          git show origin/song-in:song.mp3 > /tmp/song.mp3
+          node scripts/song-lines.js /tmp/song.mp3
 
       - name: Make 16:9 character sheet candidates (pushed to the 'sheet-out' branch)
         if: inputs.task == 'character-sheet'
