@@ -25,6 +25,7 @@ export const config = {
     pollinationsKey: env('POLLINATIONS_API_KEY'),
     hfToken: env('HF_TOKEN'),
     hfModel: env('HF_IMAGE_MODEL', 'black-forest-labs/FLUX.1-schnell'),
+    hfProvider: env('HF_IMAGE_PROVIDER', 'auto'),
     pollinationsModels: env('POLLINATIONS_MODELS', 'flux,zimage').split(',').map((m) => m.trim()).filter(Boolean),
   },
   motion: {

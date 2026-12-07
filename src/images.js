@@ -85,29 +85,32 @@ async function cloudflareKlein(prompt, dest, seed) {
 }
 
 /**
- * FLUX.1 schnell through Hugging Face Inference Providers (HF_TOKEN). Uses the account's monthly
- * free credits; when they run out Hugging Face answers 402 and the next provider runs.
+ * FLUX through Hugging Face Inference Providers (HF_TOKEN). Hugging Face picks a provider that serves
+ * the model and bills the account's monthly free credits; when they run out it answers 402 and the
+ * next provider in the chain runs.
  */
 async function huggingface(prompt, dest, seed) {
-  const { hfToken, hfModel } = config.image;
+  const { hfToken, hfModel, hfProvider } = config.image;
   if (!hfToken) throw new Error('HF_TOKEN missing');
-  const res = await fetchRetry(
-    `https://router.huggingface.co/hf-inference/models/${hfModel}`,
-    {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${hfToken}`, 'Content-Type': 'application/json', Accept: 'image/png' },
-      body: JSON.stringify({
+  const { InferenceClient } = await import('@huggingface/inference');
+  const client = new InferenceClient(hfToken);
+  let blob;
+  try {
+    blob = await client.textToImage(
+      {
+        provider: hfProvider,
+        model: hfModel,
         inputs: prompt.slice(0, 2000),
         parameters: { width: 768, height: 1344, num_inference_steps: 4, seed },
-      }),
-    },
-    { retries: 2, baseDelay: 8000, timeoutMs: 180000 }
-  );
-  const type = res.headers.get('content-type') || '';
-  if (!res.ok || !type.startsWith('image/')) {
-    throw new Error(`Hugging Face HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+      },
+      { outputType: 'blob' }
+    );
+  } catch (e) {
+    const status = e.httpResponse?.status || e.response?.status || '';
+    const body = e.httpResponse?.body ? JSON.stringify(e.httpResponse.body) : '';
+    throw new Error(`Hugging Face HTTP ${status}: ${e.message} ${body}`.slice(0, 400));
   }
-  fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+  fs.writeFileSync(dest, Buffer.from(await blob.arrayBuffer()));
   return { file: dest, remoteUrl: null };
 }
 
