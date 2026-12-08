@@ -345,6 +345,26 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-08T03:04:04.510Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261208_0828_single",
+      "posted": {
+        "youtube": {
+          "id": "mwA3Rspkkg0",
+          "url": "https://youtube.com/shorts/mwA3Rspkkg0"
+        },
+        "facebook": {
+          "id": "1473673808274552"
+        },
+        "facebook_story": {
+          "id": "1525080943049169"
+        }
+      },
+      "title": "दीनू फलवाला और बाल-कृष्ण",
+      "part": 1,
+      "styleId": "mythology-3d-bhakt",
+      "standalone": true
     }
   ]
 }
