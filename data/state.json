@@ -1,15 +1,16 @@
 {
   "arc": {
-    "title": "पुरानी हवेली का गुप्त खजाना",
+    "title": "कुबेर का अहंकार और श्री गणेश",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Young Aarav and his grandfather find an ancient brass cylinder in a dried village well containing a mysterious map of an old haveli. Following the map to the cellar, they unlock a hidden ancestral water mechanism, restoring sweet spring water to save the entire village."
+      "Part 1: Kubera invites Ganesha to a lavish feast to show off his immense wealth, but Ganesha eats everything without feeling full. Realizing his vanity, Kubera seeks Shiva's help, who offers a simple handful of rice given with pure devotion to satisfy Ganesha."
     ],
-    "styleId": "mystery",
+    "styleId": "mythology-puranic",
     "characters": {
-      "Aarav": "10-year-old Indian boy, short wavy black hair, expressive big brown eyes, wheatish skin, wearing a mustard yellow cotton kurta and faded denim shorts.",
-      "Dada Ji": "68-year-old Indian grandfather, kind wrinkled face, short white hair with trimmed white beard, warm dark eyes, wearing a crisp white cotton kurta-pajama with a beige Nehru jacket."
+      "Ganesha": "An elephant-headed child god with a sweet expressive face, one intact tusk and one broken tusk, wearing a bright yellow silk dhoti, ornate golden crown, and small golden jewels",
+      "Kubera": "A plump middle-aged divine king with fair skin, wearing opulent red silk garments, heavy golden necklaces, and a tall glittering jeweled crown",
+      "Shiva": "A calm blue-skinned ascetic deity with matted dark hair, crescent moon on his head, wearing a tiger skin, holding a trident, with a peaceful expression"
     }
   },
   "history": [
@@ -365,6 +366,28 @@
       "part": 1,
       "styleId": "mythology-3d-bhakt",
       "standalone": true
+    },
+    {
+      "date": "2026-12-08T04:35:26.399Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261208_1001_part1",
+      "posted": {
+        "youtube": {
+          "id": "bTxlrRx0x_A",
+          "url": "https://youtube.com/shorts/bTxlrRx0x_A"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "2817535475314424"
+        },
+        "facebook_story": {
+          "id": "1235662969032895"
+        }
+      },
+      "title": "कुबेर का अहंकार और श्री गणेश",
+      "part": 1,
+      "styleId": "mythology-puranic"
     }
   ]
 }
