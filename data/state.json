@@ -1,16 +1,15 @@
 {
   "arc": {
-    "title": "कुबेर का अहंकार और श्री गणेश",
+    "title": "गोलू और जादुई जलेबी",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Kubera invites Ganesha to a lavish feast to show off his immense wealth, but Ganesha eats everything without feeling full. Realizing his vanity, Kubera seeks Shiva's help, who offers a simple handful of rice given with pure devotion to satisfy Ganesha."
+      "Part 1: To escape a tough math test, Golu fakes a terrible stomach ache, convincing his teacher to send him home. However, as soon as the teacher announces fresh hot jalebis for everyone after the test, Golu instantly recovers, getting caught red-handed in a funny way."
     ],
-    "styleId": "mythology-puranic",
+    "styleId": "comedy-2d",
     "characters": {
-      "Ganesha": "An elephant-headed child god with a sweet expressive face, one intact tusk and one broken tusk, wearing a bright yellow silk dhoti, ornate golden crown, and small golden jewels",
-      "Kubera": "A plump middle-aged divine king with fair skin, wearing opulent red silk garments, heavy golden necklaces, and a tall glittering jeweled crown",
-      "Shiva": "A calm blue-skinned ascetic deity with matted dark hair, crescent moon on his head, wearing a tiger skin, holding a trident, with a peaceful expression"
+      "Golu": "A chubby 9-year-old Indian boy with messy curly black hair, big expressive brown eyes, wearing a half-sleeved white school uniform shirt and navy blue shorts.",
+      "Masterji": "A kindly 55-year-old Indian school teacher with graying hair, thick black-framed spectacles on his nose, wearing a light yellow kurta and carrying a wooden pointer stick."
     }
   },
   "history": [
@@ -388,6 +387,28 @@
       "title": "कुबेर का अहंकार और श्री गणेश",
       "part": 1,
       "styleId": "mythology-puranic"
+    },
+    {
+      "date": "2026-12-08T23:43:29.400Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261209_0508_part1",
+      "posted": {
+        "youtube": {
+          "id": "fHEkNVTWS2Y",
+          "url": "https://youtube.com/shorts/fHEkNVTWS2Y"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1037847029364254"
+        },
+        "facebook_story": {
+          "id": "29950036054621595"
+        }
+      },
+      "title": "गोलू और जादुई जलेबी",
+      "part": 1,
+      "styleId": "comedy-2d"
     }
   ]
 }
