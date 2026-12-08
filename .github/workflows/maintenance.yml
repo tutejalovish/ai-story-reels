@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file, facebook-story]
+        options: [kaggle-check, kaggle-log, kaggle-stop, preview, review-test, facebook-branding, youtube-test, youtube-banner, youtube-list, youtube-publish, facebook-post-file, facebook-status, gemini-image-test, cloudflare-test, image-test, delete-post, post-file, facebook-story, custom-image]
         default: kaggle-check
       arg:
         description: 'Extra value for the task (for youtube-publish: the video id)'
@@ -182,6 +182,27 @@ jobs:
         with:
           name: test-image
           path: test_image.png
+          if-no-files-found: ignore
+
+      - name: Make 3 images from a free-form prompt (arg = prompt)
+        if: inputs.task == 'custom-image'
+        env:
+          CUSTOM_PROMPT: ${{ inputs.arg }}
+          IMAGE_PROVIDER: auto
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm ci --silent
+          node scripts/custom-image.js
+      - uses: actions/upload-artifact@v4
+        if: inputs.task == 'custom-image'
+        with:
+          name: custom-images
+          path: custom_*.png
           if-no-files-found: ignore
 
       - name: Delete a posted reel (arg = "youtube <id>" or "facebook <id>")
