@@ -98,10 +98,14 @@ export async function runEpisode({
 
   // 3b. Motion (falls back to camera moves on stills on any failure)
   const { leadIn, tailPad, transition } = config.render;
+  // Music-video styles: no voice-over or captions, every scene the same short length; music is added on Instagram
+  const styleConf = series.styles.find((s) => s.id === episode.styleId) || {};
+  const musicOnly = Boolean(styleConf.musicOnly);
+  const sceneSec = styleConf.sceneSeconds || 3.2;
   const imageFiles = images.map((im) => im.file);
   let clips = null;
   if (config.motion.provider === 'parallax') {
-    const seconds = voices.slice(0, episode.scenes.length).map((v) => leadIn + v.duration + tailPad + transition + 0.2);
+    const seconds = voices.slice(0, episode.scenes.length).map((v) => (musicOnly ? sceneSec : leadIn + v.duration + tailPad) + transition + 0.2);
     clips = await makeParallaxClips(episode.scenes, imageFiles, seconds, dir);
   } else if (!mock && config.motion.provider === 'kaggle') {
     clips = await makeMotionClips(episode.scenes, imageFiles, dir, episode.characters);
@@ -125,10 +129,10 @@ export async function runEpisode({
     image: images[i].file,
     clip: clips?.[i] || null,
     voice: voices[i],
-    duration: leadIn + voices[i].duration + tailPad,
+    duration: musicOnly ? sceneSec : leadIn + voices[i].duration + tailPad,
   }));
   const endVoice = voices[voices.length - 1];
-  segments.push({
+  if (!musicOnly) segments.push({
     kind: 'end',
     narration: '',
     camera: 'zoom_in',
@@ -145,14 +149,14 @@ export async function runEpisode({
   }
 
   // 5. Captions and render
-  const captionsFile = writeCaptions(path.join(dir, 'captions.ass'), {
+  const captionsFile = musicOnly ? null : writeCaptions(path.join(dir, 'captions.ass'), {
     segments,
     hookText: episode.part === 1 ? episode.hook_text : `${episode.hook_text}`,
     endText: episode.end_text,
     ctaText: episode.cta_text,
     totalDuration: t,
   });
-  const video = await renderReel({ segments, captionsFile, outFile: path.join(dir, 'reel.mp4') });
+  const video = await renderReel({ segments, captionsFile, silent: musicOnly, outFile: path.join(dir, 'reel.mp4') });
   log(`Reel ready: ${video.file} (${video.duration.toFixed(1)}s)`);
 
   const { caption, description, tags } = buildCaption(episode);

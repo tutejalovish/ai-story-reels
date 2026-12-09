@@ -55,7 +55,7 @@ function pickMusic() {
  * segments: [{ image, clip: { file, duration } | null, camera, voice: { file, duration }, duration }]
  * Each segment's `duration` is its share of the timeline; transitions overlap into the next one.
  */
-export async function renderReel({ segments, captionsFile, outFile }) {
+export async function renderReel({ segments, captionsFile, silent = false, outFile }) {
   const X = config.render.transition;
   const args = ['-y', '-loglevel', 'error'];
   const filters = [];
@@ -64,9 +64,12 @@ export async function renderReel({ segments, captionsFile, outFile }) {
   segments.forEach((seg) => args.push('-i', seg.clip ? seg.clip.file : seg.image));
   // Voice inputs
   const voiceBase = segments.length;
-  segments.forEach((seg) => args.push('-i', seg.voice.file));
-  // Optional background music
-  const music = pickMusic();
+  const total0 = segments.reduce((s, seg) => s + seg.duration, 0);
+  // Silent reels get one empty stereo track instead of the voice lines (music is added on Instagram)
+  if (silent) args.push('-f', 'lavfi', '-t', total0.toFixed(3), '-i', 'anullsrc=r=48000:cl=stereo');
+  else segments.forEach((seg) => args.push('-i', seg.voice.file));
+  // Optional background music (never on silent reels)
+  const music = silent ? null : pickMusic();
   const musicIdx = voiceBase + segments.length;
   if (music) args.push('-stream_loop', '-1', '-i', music);
 
@@ -94,18 +97,20 @@ export async function renderReel({ segments, captionsFile, outFile }) {
   // Color grade, vignette and burned-in captions
   filters.push(
     `[${last}]eq=contrast=1.05:saturation=1.12,vignette=PI/6,` +
-      `ass='${esc(captionsFile)}':fontsdir='${esc(config.render.fontsDir)}':shaping=complex,format=yuv420p[vout]`
+      (captionsFile ? `ass='${esc(captionsFile)}':fontsdir='${esc(config.render.fontsDir)}':shaping=complex,` : '') +
+      'format=yuv420p[vout]'
   );
 
   // Voice track: each line placed at the start of its segment
   const lead = config.render.leadIn;
-  segments.forEach((seg, i) => {
+  if (silent) filters.push(`[${voiceBase}:a]anull[voice]`);
+  else segments.forEach((seg, i) => {
     filters.push(
       `[${voiceBase + i}:a]aresample=48000,aformat=channel_layouts=stereo,` +
         `adelay=${Math.round(lead * 1000)}:all=1,apad,atrim=duration=${seg.duration.toFixed(3)}[a${i}]`
     );
   });
-  filters.push(`${segments.map((_, i) => `[a${i}]`).join('')}concat=n=${segments.length}:v=0:a=1[voice]`);
+  if (!silent) filters.push(`${segments.map((_, i) => `[a${i}]`).join('')}concat=n=${segments.length}:v=0:a=1[voice]`);
 
   if (music) {
     filters.push(
@@ -116,7 +121,7 @@ export async function renderReel({ segments, captionsFile, outFile }) {
   } else {
     filters.push('[voice]anull[mix]');
   }
-  filters.push('[mix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]');
+  filters.push(silent ? '[mix]aresample=48000[aout]' : '[mix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]');
 
   const tmp = outFile.replace(/\.mp4$/, '.part.mp4');
   args.push(
