@@ -21,12 +21,12 @@ export function buildPrompt(plan) {
       : `Continue the story "${plan.storyTitle}". What happened so far:\n${plan.previousParts.join('\n')}`;
 
   const ending = plan.totalParts === 1
-    ? 'End with a satisfying resolution and the clear spiritual or moral lesson.'
+    ? (plan.style.ending || 'End with a satisfying resolution and the clear spiritual or moral lesson.')
     : isLast
     ? 'This is the final part: resolve the mystery with a satisfying twist and a clear, warm moral.'
     : `End on a strong cliffhanger so viewers follow for part ${plan.part + 1}.`;
 
-  return `You write viral short-form animated stories for ${series.audience}.
+  return `You write viral short-form animated stories for ${plan.style.audience || series.audience}.
 Channel: ${series.channelName}. Genre for this story: ${plan.style.genre}.
 The art style is fixed by the system, so do not describe art style in image prompts; describe only the shot.${plan.style.notes ? `\nImportant for this genre: ${plan.style.notes}` : ''}
 Narration language: ${series.language} (simple, spoken, emotional; Devanagari script).

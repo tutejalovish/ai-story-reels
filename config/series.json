@@ -99,6 +99,26 @@
       "id": "kids-scifi",
       "genre": "Kids adventure with a friendly robot, space or future gadgets, set in India, ends with a lesson about kindness or curiosity",
       "visualStyle": "colorful anime-inspired animation still, clean cel shading, glowing gadgets, starry sky or futuristic Indian city, dynamic angle, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "romance-bollywood",
+      "rotation": false,
+      "audience": "adult Indian viewers (18+) who love Bollywood romance, on Instagram Reels, YouTube Shorts and Facebook Reels",
+      "genre": "Bollywood-style romantic love story of a married or engaged adult Indian couple (both clearly 25 to 30 years old): first meeting, rain, a wedding or a reunion, with filmy chemistry, a romantic kiss at the emotional peak and a sweet ending",
+      "notes": "Both lovers are always clearly adults (25 to 30 years old); write their age in every character description and never show anyone who looks like a teenager or a child. Never use Hindu deities, Radha-Krishna, saints or any religious figure as the lovers, and keep temples and religious symbols out of the romantic scenes. The woman wears a stylish saree, lehenga or crop top with her bare midriff clearly visible; the man wears a kurta or open-collar shirt. Romance is filmy and sensual like a Bollywood song scene: close embraces, forehead touch, a kiss on the lips in at most one or two scenes, rain and golden light. Never show nudity, exposed breasts or nipples, see-through clothing, underwear, bed scenes or sexual acts. For this genre, two characters touching and kissing in one shot is allowed; keep it to exactly two people. End with a sweet romantic line instead of a moral lesson.",
+      "visualStyle": "semi-realistic 3D cinematic film still, Bollywood romance movie look, glamorous adult Indian couple, soft golden hour or monsoon rain light, warm pink and gold color grading, shallow depth of field, elegant fashionable outfits, beautiful faces with natural correct anatomy, vertical 9:16 composition, no text, no watermark",
+      "hashtags": [
+        "hindistory",
+        "lovestory",
+        "romantic",
+        "bollywood",
+        "couplegoals",
+        "reels",
+        "shorts",
+        "kahanikaarkhana"
+      ],
+      "reviewRules": "This reel is a Bollywood romance for adult viewers, so the following are FINE here and must not cause a rejection under rule 1: an adult woman in a saree, lehenga or crop top with her bare midriff or navel showing, a romantic embrace, and a kiss between the two adult lovers. Rule 1 still REJECTS: exposed breasts or nipples, see-through clothing, underwear or lingerie, bed or sexual scenes, and ANY romantic or revealing image of someone who looks under 20. Rule 2 also REJECTS any deity or religious figure shown in a romantic scene.",
+      "ending": "End with a sweet, warm romantic moment and a short filmy love line (no moral lesson)."
     }
   ],
   "singleStoryScenes": 7

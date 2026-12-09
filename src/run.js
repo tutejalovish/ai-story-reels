@@ -28,7 +28,8 @@ function stamp() {
 }
 
 export function buildCaption(episode) {
-  const tags = [...new Set([...series.hashtags, ...(episode.totalParts === 1 ? [] : [`part${episode.part}`])])];
+  const style = series.styles.find((s) => s.id === episode.styleId);
+  const tags = [...new Set([...(style?.hashtags || series.hashtags), ...(episode.totalParts === 1 ? [] : [`part${episode.part}`])])];
   const hashtagLine = tags.map((t) => `#${t}`).join(' ');
   return {
     caption: `${episode.caption}\n\n${hashtagLine}`,
@@ -92,7 +93,7 @@ export async function runEpisode({
     const make = () => makeSceneImage(scene, i, path.join(dir, `scene_${i}.png`), episode.visualStyle);
     // Mock runs without a Gemini key (local tests) skip the check
     const check = !mock || config.story.geminiKey;
-    images.push(check ? await makeCheckedImage(make, scene, i, episode.characters) : await make());
+    images.push(check ? await makeCheckedImage(make, scene, i, episode.characters, series.styles.find((s) => s.id === episode.styleId)?.reviewRules) : await make());
   }
 
   // 3b. Motion (falls back to camera moves on stills on any failure)

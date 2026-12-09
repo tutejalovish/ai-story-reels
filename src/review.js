@@ -52,7 +52,7 @@ export async function reviewImage(file, scene, characters, extraRules = '') {
  * Make a scene image and keep regenerating it until the checker accepts it.
  * Throws when no acceptable image can be made, so the episode is not posted.
  */
-export async function makeCheckedImage(make, scene, index, characters) {
+export async function makeCheckedImage(make, scene, index, characters, extraRules = '') {
   const attempts = config.review.attempts;
   let problems = [];
   for (let attempt = 1; attempt <= attempts; attempt++) {
@@ -66,7 +66,7 @@ export async function makeCheckedImage(make, scene, index, characters) {
       continue;
     }
     if (!config.review.enabled) return image;
-    const verdict = await reviewImage(image.file, scene, characters);
+    const verdict = await reviewImage(image.file, scene, characters, extraRules);
     if (verdict.ok) {
       log(`Image ${index + 1} passed the check${attempt > 1 ? ` on attempt ${attempt}` : ''}`);
       return image;
