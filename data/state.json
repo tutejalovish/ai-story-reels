@@ -409,6 +409,26 @@
       "title": "गोलू और जादुई जलेबी",
       "part": 1,
       "styleId": "comedy-2d"
+    },
+    {
+      "date": "2026-12-09T03:01:48.719Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261209_0825_single",
+      "posted": {
+        "youtube": {
+          "id": "eYVdJmowPDU",
+          "url": "https://youtube.com/shorts/eYVdJmowPDU"
+        },
+        "facebook": {
+          "id": "1877718080090477"
+        },
+        "facebook_story": {
+          "id": "1093943603728957"
+        }
+      },
+      "title": "सुदर्शन चक्र और कमलनयन श्रीहरि",
+      "part": 1,
+      "styleId": "mythology-puranic",
+      "standalone": true
     }
   ]
 }
