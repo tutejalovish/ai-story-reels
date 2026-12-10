@@ -429,6 +429,26 @@
       "part": 1,
       "styleId": "mythology-puranic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-10T03:01:08.291Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261210_0825_single",
+      "posted": {
+        "youtube": {
+          "id": "PWQw3qPTa78",
+          "url": "https://youtube.com/shorts/PWQw3qPTa78"
+        },
+        "facebook": {
+          "id": "1730574585241094"
+        },
+        "facebook_story": {
+          "id": "2379778819445440"
+        }
+      },
+      "title": "अर्जुन और शिकारी महादेव",
+      "part": 1,
+      "styleId": "mythology-epic",
+      "standalone": true
     }
   ]
 }
