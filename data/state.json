@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "गोलू और जादुई जलेबी",
+    "title": "कुरुक्षेत्र में टिटहरी और श्री कृष्ण",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: To escape a tough math test, Golu fakes a terrible stomach ache, convincing his teacher to send him home. However, as soon as the teacher announces fresh hot jalebis for everyone after the test, Golu instantly recovers, getting caught red-handed in a funny way."
+      "Part 1: Before the Kurukshetra war begins, a frightened lapwing bird prays to Lord Krishna to save her unhatched eggs from the marching armies. Krishna protects the nest under a massive elephant bell for eighteen days, proving that total surrender to God ensures absolute protection."
     ],
-    "styleId": "comedy-2d",
+    "styleId": "mythology-epic",
     "characters": {
-      "Golu": "A chubby 9-year-old Indian boy with messy curly black hair, big expressive brown eyes, wearing a half-sleeved white school uniform shirt and navy blue shorts.",
-      "Masterji": "A kindly 55-year-old Indian school teacher with graying hair, thick black-framed spectacles on his nose, wearing a light yellow kurta and carrying a wooden pointer stick."
+      "Shri Krishna": "A divine youthful god with glowing dark-blue skin, serene lotus eyes, a golden crown adorned with a radiant peacock feather, dressed in modest yellow silk pitambar dhoti, wearing a sacred tulsi garland and golden armlets.",
+      "Titahari Bird": "A small delicate lapwing bird with smooth speckled brown and cream feathers, a black crest on its head, slender black legs, and bright expressive eyes."
     }
   },
   "history": [
@@ -449,6 +449,28 @@
       "part": 1,
       "styleId": "mythology-epic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-10T03:20:01.892Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261210_0844_part1",
+      "posted": {
+        "youtube": {
+          "id": "iJukBjB7zQU",
+          "url": "https://youtube.com/shorts/iJukBjB7zQU"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1016420444875932"
+        },
+        "facebook_story": {
+          "id": "1026124403886821"
+        }
+      },
+      "title": "कुरुक्षेत्र में टिटहरी और श्री कृष्ण",
+      "part": 1,
+      "styleId": "mythology-epic"
     }
   ]
 }
