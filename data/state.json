@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "कुरुक्षेत्र में टिटहरी और श्री कृष्ण",
+    "title": "अक्ल का घड़ा",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Before the Kurukshetra war begins, a frightened lapwing bird prays to Lord Krishna to save her unhatched eggs from the marching armies. Krishna protects the nest under a massive elephant bell for eighteen days, proving that total surrender to God ensures absolute protection."
+      "Part 1: King Bhojraj challenges the kingdom to bring a pot full of wisdom under threat of punishment. The clever farmer Madhav outsmarts the king using a pumpkin grown inside a clay pot, proving that true wisdom triumphs over power."
     ],
-    "styleId": "mythology-epic",
+    "styleId": "folk-tale",
     "characters": {
-      "Shri Krishna": "A divine youthful god with glowing dark-blue skin, serene lotus eyes, a golden crown adorned with a radiant peacock feather, dressed in modest yellow silk pitambar dhoti, wearing a sacred tulsi garland and golden armlets.",
-      "Titahari Bird": "A small delicate lapwing bird with smooth speckled brown and cream feathers, a black crest on its head, slender black legs, and bright expressive eyes."
+      "Raja Bhojraj": "A 45-year-old Indian king with a proud expression, twirled black mustache, wearing an ornate gold crown, royal ruby-red silk angrakha with heavy emerald necklaces, and a golden waistband.",
+      "Madhav": "A 30-year-old humble Indian farmer with a warm, clever smile, dusky skin, short black hair tied with a saffron gamcha headband, wearing a simple beige dhoti and open vest."
     }
   },
   "history": [
@@ -491,6 +491,28 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-11T06:01:27.707Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261211_1127_part1",
+      "posted": {
+        "youtube": {
+          "id": "pUo0q2z4GrA",
+          "url": "https://youtube.com/shorts/pUo0q2z4GrA"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "1026128153874106"
+        },
+        "facebook_story": {
+          "id": "1477994617238798"
+        }
+      },
+      "title": "अक्ल का घड़ा",
+      "part": 1,
+      "styleId": "folk-tale"
     }
   ]
 }
