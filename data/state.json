@@ -1,15 +1,16 @@
 {
   "arc": {
-    "title": "अक्ल का घड़ा",
+    "title": "मार्कंडेय और मृत्युंजय महादेव",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: King Bhojraj challenges the kingdom to bring a pot full of wisdom under threat of punishment. The clever farmer Madhav outsmarts the king using a pumpkin grown inside a clay pot, proving that true wisdom triumphs over power."
+      "Part 1: When sixteen-year-old sage Markandeya was destined to face death, he embraced the Shiva Linga in unshakeable devotion. Seeing the sacred lingam caught in Yama's lasso, Mahadev manifested as Kalantaka and granted the young devotee eternal life."
     ],
-    "styleId": "folk-tale",
+    "styleId": "mythology-cartoon",
     "characters": {
-      "Raja Bhojraj": "A 45-year-old Indian king with a proud expression, twirled black mustache, wearing an ornate gold crown, royal ruby-red silk angrakha with heavy emerald necklaces, and a golden waistband.",
-      "Madhav": "A 30-year-old humble Indian farmer with a warm, clever smile, dusky skin, short black hair tied with a saffron gamcha headband, wearing a simple beige dhoti and open vest."
+      "Markandeya": "A devout 16-year-old boy ascetic with glowing tan skin, shaved head with a small topknot, wearing a simple saffron cloth wrapped around waist, peaceful and determined expression.",
+      "Yamaraja": "A formidable dark-skinned deity of death, wearing a regal golden crown, ornate dark red and gold armor, fierce eyes, carrying a glowing dark rope lasso.",
+      "Shiva": "A magnificent glowing blue-skinned ascetic god with flowing matted hair, crescent moon on his head, three horizontal ash lines on forehead, wearing rudraksha beads and tiger skin garment, holding a divine golden trident."
     }
   },
   "history": [
@@ -533,6 +534,28 @@
       "part": 1,
       "styleId": "mythology-3d-bhakt",
       "standalone": true
+    },
+    {
+      "date": "2026-12-12T06:02:43.582Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261212_1126_part1",
+      "posted": {
+        "youtube": {
+          "id": "W-_tOyfQh4w",
+          "url": "https://youtube.com/shorts/W-_tOyfQh4w"
+        },
+        "instagram": {
+          "error": "Meta setting missing: igUserId"
+        },
+        "facebook": {
+          "id": "29608184348818759"
+        },
+        "facebook_story": {
+          "id": "908488462321419"
+        }
+      },
+      "title": "मार्कंडेय और मृत्युंजय महादेव",
+      "part": 1,
+      "styleId": "mythology-cartoon"
     }
   ]
 }
