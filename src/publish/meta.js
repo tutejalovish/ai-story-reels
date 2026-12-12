@@ -31,6 +31,23 @@ function requireMeta(...keys) {
   }
 }
 
+/**
+ * INSTAGRAM_USER_ID if set; otherwise ask Graph for the Instagram professional account
+ * linked to the Facebook Page.
+ */
+async function instagramUserId(token) {
+  const { igUserId, pageId } = config.publish.meta;
+  if (igUserId) return igUserId;
+  if (!pageId) throw new Error('Meta setting missing: igUserId (and no pageId to look it up)');
+  const res = await fetchJson(graph(`${pageId}?fields=instagram_business_account&access_token=${token}`), {}, { retries: 1 });
+  const id = res.instagram_business_account?.id;
+  if (!id) {
+    throw new Error('No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID.');
+  }
+  log(`Instagram account found from the Page: ${id}`);
+  return id;
+}
+
 /** Upload raw bytes to Meta's resumable upload endpoint. */
 async function uploadBytes(uploadUrl, file, token) {
   const data = fs.readFileSync(file);
@@ -48,9 +65,10 @@ async function uploadBytes(uploadUrl, file, token) {
 
 /** Instagram Reel via resumable upload (no public video URL needed). */
 export async function publishInstagram({ file, caption }) {
-  requireMeta('pageToken', 'igUserId');
-  const { igUserId, graphVersion } = config.publish.meta;
+  requireMeta('pageToken');
+  const { graphVersion } = config.publish.meta;
   const token = await pageAccessToken();
+  const igUserId = await instagramUserId(token);
 
   const params = new URLSearchParams({
     media_type: 'REELS',

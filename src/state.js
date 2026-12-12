@@ -31,7 +31,8 @@ const isMythology = (id) => /^mythology/.test(id || '');
 function nextStyle(state) {
   const used = state.history.filter((h) => h.part === 1 && !h.standalone).map((h) => h.styleId);
   const wantMythology = !isMythology(used[used.length - 1]);
-  const group = series.styles.filter((s) => isMythology(s.id) === wantMythology);
+  // Styles marked manualOnly (for example romance-anime) are made only on request, never in the daily family series
+  const group = series.styles.filter((s) => !s.manualOnly && isMythology(s.id) === wantMythology);
   const lastInGroup = [...used].reverse().find((id) => isMythology(id) === wantMythology);
   const lastIndex = group.findIndex((s) => s.id === lastInGroup);
   return group[(lastIndex + 1) % group.length];

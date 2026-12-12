@@ -99,6 +99,18 @@
       "id": "kids-scifi",
       "genre": "Kids adventure with a friendly robot, space or future gadgets, set in India, ends with a lesson about kindness or curiosity",
       "visualStyle": "colorful anime-inspired animation still, clean cel shading, glowing gadgets, starry sky or futuristic Indian city, dynamic angle, vertical 9:16 composition, no text, no watermark"
+    },
+    {
+      "id": "romance-anime",
+      "manualOnly": true,
+      "genre": "Sweet, wholesome Indian romance in Japanese anime style: first love, college or small-town friends, monsoon rain, train stations, letters, misunderstandings that melt into a happy or bittersweet ending; emotional, poetic and clean",
+      "notes": "Keep the romance pure and family-friendly: shy glances, sharing an umbrella, holding hands at most. No kissing, no physical intimacy, no revealing clothes; both lovers are adults (college age or older) and fully, modestly dressed in Indian or casual clothes. No deities. Open with an emotional hook line, end with a heart-touching line about love, patience or respect. Describe both characters with fixed looks and reuse them in every image_prompt.",
+      "visualStyle": "beautiful Japanese anime film still, Makoto Shinkai style, soft pastel sky with glowing sunset or monsoon rain, cherry-pink and golden light, sparkling lens flares, detailed Indian background (railway platform, rooftop, college campus, chai stall), clean cel shading, expressive anime eyes, emotional romantic atmosphere, vertical 9:16 composition, no text, no watermark",
+      "voice": {
+        "name": "hi-IN-SwaraNeural",
+        "rate": "-6%",
+        "pitch": "+0Hz"
+      }
     }
   ],
   "singleStoryScenes": 7
