@@ -513,6 +513,26 @@
       "title": "अक्ल का घड़ा",
       "part": 1,
       "styleId": "folk-tale"
+    },
+    {
+      "date": "2026-12-12T03:26:31.968Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261212_0852_single",
+      "posted": {
+        "youtube": {
+          "id": "90ytlKrZ8E4",
+          "url": "https://youtube.com/shorts/90ytlKrZ8E4"
+        },
+        "facebook": {
+          "id": "2374236986748431"
+        },
+        "facebook_story": {
+          "id": "1732110448324421"
+        }
+      },
+      "title": "भोला मधु और श्री राम",
+      "part": 1,
+      "styleId": "mythology-3d-bhakt",
+      "standalone": true
     }
   ]
 }
