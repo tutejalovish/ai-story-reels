@@ -578,6 +578,26 @@
       "title": "अनमोल समय",
       "part": 1,
       "styleId": "emotional-family"
+    },
+    {
+      "date": "2026-12-13T05:30:45.961Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261213_1053_single",
+      "posted": {
+        "youtube": {
+          "id": "LVUJn4odxg0",
+          "url": "https://youtube.com/shorts/LVUJn4odxg0"
+        },
+        "facebook": {
+          "id": "1841312757075833"
+        },
+        "facebook_story": {
+          "id": "1722361419313408"
+        }
+      },
+      "title": "गरुड़ का घमंड और हनुमान जी",
+      "part": 1,
+      "styleId": "mythology-puranic",
+      "standalone": true
     }
   ]
 }
