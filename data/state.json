@@ -1,16 +1,15 @@
 {
   "arc": {
-    "title": "अनमोल समय",
+    "title": "भक्त धन्ना और ठाकुर जी",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Seven-year-old Kabir breaks his piggy bank to gather enough money to buy one hour of his workaholic father's busy schedule. The father breaks down in remorse when the boy asks him to spend that purchased hour drinking tea with his lonely grandfather."
+      "Part 1: An innocent village farmer named Dhanna refuses to eat until his stone idol of Thakurji eats the offering first. Moved by his stubborn yet pure devotion, Lord Krishna manifests in person and joyfully eats his humble meal."
     ],
-    "styleId": "emotional-family",
+    "styleId": "mythology-3d-bhakt",
     "characters": {
-      "Kabir": "A 7-year-old Indian boy with an innocent round face, wide expressive dark brown eyes, messy black hair, wearing a bright yellow cotton t-shirt and blue denim shorts.",
-      "Raghav": "A 36-year-old Indian man with tired focused eyes, short neatly combed black hair, slight stubble, wearing a crisp light-blue formal collared shirt and dark trousers.",
-      "Dadaji": "A 68-year-old gentle Indian grandfather with warm wrinkled skin, thin silver-grey hair, round wire-frame glasses, wearing an off-white cotton kurta."
+      "Dhanna": "A 22-year-old innocent rustic Indian farmer with a plump round face, warm wheatish skin, bright expressive eyes, wearing a simple cream cotton dhoti, an unstitched saffron cloth on shoulder, and a rustic red turban.",
+      "Shri Krishna": "Shri Krishna, a divine blue-skinned young god with large lotus-shaped eyes, wearing a radiant yellow silk pitambar dhoti, adorned with a shining golden crown with a fresh peacock feather, and a fragrant garland of white forest flowers."
     }
   },
   "history": [
@@ -598,6 +597,28 @@
       "part": 1,
       "styleId": "mythology-puranic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-14T03:56:10.814Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261214_0921_part1",
+      "posted": {
+        "youtube": {
+          "id": "ERVvdJ-f5cY",
+          "url": "https://youtube.com/shorts/ERVvdJ-f5cY"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1818106446140757"
+        },
+        "facebook_story": {
+          "id": "1195905646208035"
+        }
+      },
+      "title": "भक्त धन्ना और ठाकुर जी",
+      "part": 1,
+      "styleId": "mythology-3d-bhakt"
     }
   ]
 }
