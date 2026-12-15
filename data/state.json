@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "भक्त धन्ना और ठाकुर जी",
+    "title": "रोहन और जादुई रोबोट मित्र",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: An innocent village farmer named Dhanna refuses to eat until his stone idol of Thakurji eats the offering first. Moved by his stubborn yet pure devotion, Lord Krishna manifests in person and joyfully eats his humble meal."
+      "Part 1: Young Rohan discovers a small friendly robot named Mitra in Jaipur and recharges it with a solar device. Mitra uses its technology to heal an injured bird, teaching Rohan that kindness is the true purpose of science."
     ],
-    "styleId": "mythology-3d-bhakt",
+    "styleId": "kids-scifi",
     "characters": {
-      "Dhanna": "A 22-year-old innocent rustic Indian farmer with a plump round face, warm wheatish skin, bright expressive eyes, wearing a simple cream cotton dhoti, an unstitched saffron cloth on shoulder, and a rustic red turban.",
-      "Shri Krishna": "Shri Krishna, a divine blue-skinned young god with large lotus-shaped eyes, wearing a radiant yellow silk pitambar dhoti, adorned with a shining golden crown with a fresh peacock feather, and a fragrant garland of white forest flowers."
+      "Rohan": "A 10-year-old Indian boy with curious brown eyes, messy short black hair, medium brown skin, wearing a bright yellow t-shirt, blue denim shorts, and red sneakers.",
+      "Mitra": "A cute small friendly robot, spherical shape, shiny silver metallic body with glowing cyan LED eyes, tiny antennae on top, floating on small blue jet wheels."
     }
   },
   "history": [
@@ -639,6 +639,28 @@
       "part": 1,
       "styleId": "mythology-epic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-15T10:22:39.816Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261215_1548_part1",
+      "posted": {
+        "youtube": {
+          "id": "Rx96Nt81VYM",
+          "url": "https://youtube.com/shorts/Rx96Nt81VYM"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1209798551612367"
+        },
+        "facebook_story": {
+          "id": "1172353885579689"
+        }
+      },
+      "title": "रोहन और जादुई रोबोट मित्र",
+      "part": 1,
+      "styleId": "kids-scifi"
     }
   ]
 }
