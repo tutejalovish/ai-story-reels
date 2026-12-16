@@ -1,16 +1,15 @@
 {
   "arc": {
-    "title": "ऋषि उत्तंग और अमृत की परीक्षा",
+    "title": "जादुई बीज और सच्चा धर्म",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Sage Utanka prays to Shri Krishna for water in the burning desert. Krishna sends Indra disguised as a humble hunter offering divine nectar, but Utanka rejects him due to his ragged appearance, learning a profound lesson about seeing divinity in all beings."
+      "Part 1: Ramu finds a mysterious glowing seed during a severe drought in his village. By selflessly sharing his last drop of water and the magical fruits, he triggers a miraculous stream that saves the entire village."
     ],
-    "styleId": "mythology-puranic",
+    "styleId": "village-3d",
     "characters": {
-      "Rishi Utang": "an elderly ancient Indian sage with a long grey beard, matted light brown hair, wearing simple faded orange bark robes and wooden beads around his neck",
-      "Shri Krishna": "a divine blue-skinned youth with gentle smiling face, wearing bright yellow silk dhoti, golden crown adorned with a peacock feather, holding a lotus flower in hand",
-      "Hunter": "a rugged villager man with dark brown weathered skin, wild black hair, wearing simple frayed brown cloth rags, holding a traditional leather water container"
+      "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
+      "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
     }
   },
   "history": [
@@ -704,6 +703,28 @@
       "title": "ऋषि उत्तंग और अमृत की परीक्षा",
       "part": 1,
       "styleId": "mythology-puranic"
+    },
+    {
+      "date": "2026-12-16T22:53:32.224Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261217_0418_part1",
+      "posted": {
+        "youtube": {
+          "id": "O2hni9ZLyG4",
+          "url": "https://youtube.com/shorts/O2hni9ZLyG4"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1170591975613021"
+        },
+        "facebook_story": {
+          "id": "1220626077143507"
+        }
+      },
+      "title": "जादुई बीज और सच्चा धर्म",
+      "part": 1,
+      "styleId": "village-3d"
     }
   ]
 }
