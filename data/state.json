@@ -1,15 +1,16 @@
 {
   "arc": {
-    "title": "रोहन और जादुई रोबोट मित्र",
+    "title": "ऋषि उत्तंग और अमृत की परीक्षा",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Young Rohan discovers a small friendly robot named Mitra in Jaipur and recharges it with a solar device. Mitra uses its technology to heal an injured bird, teaching Rohan that kindness is the true purpose of science."
+      "Part 1: Sage Utanka prays to Shri Krishna for water in the burning desert. Krishna sends Indra disguised as a humble hunter offering divine nectar, but Utanka rejects him due to his ragged appearance, learning a profound lesson about seeing divinity in all beings."
     ],
-    "styleId": "kids-scifi",
+    "styleId": "mythology-puranic",
     "characters": {
-      "Rohan": "A 10-year-old Indian boy with curious brown eyes, messy short black hair, medium brown skin, wearing a bright yellow t-shirt, blue denim shorts, and red sneakers.",
-      "Mitra": "A cute small friendly robot, spherical shape, shiny silver metallic body with glowing cyan LED eyes, tiny antennae on top, floating on small blue jet wheels."
+      "Rishi Utang": "an elderly ancient Indian sage with a long grey beard, matted light brown hair, wearing simple faded orange bark robes and wooden beads around his neck",
+      "Shri Krishna": "a divine blue-skinned youth with gentle smiling face, wearing bright yellow silk dhoti, golden crown adorned with a peacock feather, holding a lotus flower in hand",
+      "Hunter": "a rugged villager man with dark brown weathered skin, wild black hair, wearing simple frayed brown cloth rags, holding a traditional leather water container"
     }
   },
   "history": [
@@ -681,6 +682,28 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-16T06:09:27.651Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261216_1134_part1",
+      "posted": {
+        "youtube": {
+          "id": "3gWFpDl-Zq4",
+          "url": "https://youtube.com/shorts/3gWFpDl-Zq4"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1542907001226180"
+        },
+        "facebook_story": {
+          "id": "1172123968844315"
+        }
+      },
+      "title": "ऋषि उत्तंग और अमृत की परीक्षा",
+      "part": 1,
+      "styleId": "mythology-puranic"
     }
   ]
 }
