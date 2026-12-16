@@ -661,6 +661,26 @@
       "title": "रोहन और जादुई रोबोट मित्र",
       "part": 1,
       "styleId": "kids-scifi"
+    },
+    {
+      "date": "2026-12-16T03:02:16.200Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261216_0826_single",
+      "posted": {
+        "youtube": {
+          "id": "08A9aKh9OZ0",
+          "url": "https://youtube.com/shorts/08A9aKh9OZ0"
+        },
+        "facebook": {
+          "id": "1898636148156545"
+        },
+        "facebook_story": {
+          "id": "1872725730722728"
+        }
+      },
+      "title": "हनुमान जी और मोतियों का रहस्य",
+      "part": 1,
+      "styleId": "mythology-cartoon",
+      "standalone": true
     }
   ]
 }
