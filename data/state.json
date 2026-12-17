@@ -1,15 +1,16 @@
 {
   "arc": {
-    "title": "जादुई बीज और सच्चा धर्म",
+    "title": "राजा शिबि और कबूतर की परीक्षा",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Ramu finds a mysterious glowing seed during a severe drought in his village. By selflessly sharing his last drop of water and the magical fruits, he triggers a miraculous stream that saves the entire village."
+      "Part 1: King Shibi protects a helpless dove from a hungry falcon by offering his own flesh on a balance scale. Seeing the king's supreme devotion to dharma, the gods reveal that it was a divine test and bless him eternally."
     ],
-    "styleId": "village-3d",
+    "styleId": "mythology-epic",
     "characters": {
-      "Ramu": "a 10 year old Indian village boy, big expressive brown eyes, messy black hair, warm brown skin, wearing a faded orange kurta and brown shorts, barefoot",
-      "Dadi": "Ramu's kind old grandmother, white hair in a bun, round glasses, wearing a simple white cotton saree with a thin blue border"
+      "Raja Shibi": "A noble ancient Indian king in his thirties with a radiant, compassionate face, gentle dark eyes, neat black beard, wearing an ornate golden crown, golden necklaces, and a royal saffron and cream silk dhoti.",
+      "Kapot": "A small delicate pure white dove with soft snowy feathers, round glistening black eyes, and tiny pink feet.",
+      "Baaz": "A large majestic hunting falcon with sharp fierce golden eyes, mottled amber and brown feathers, and a sharp curved beak."
     }
   },
   "history": [
@@ -745,6 +746,28 @@
       "part": 1,
       "styleId": "mythology-3d-bhakt",
       "standalone": true
+    },
+    {
+      "date": "2026-12-17T18:04:38.599Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261217_2328_part1",
+      "posted": {
+        "youtube": {
+          "id": "fqNZig2QLpk",
+          "url": "https://youtube.com/shorts/fqNZig2QLpk"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1918188805839229"
+        },
+        "facebook_story": {
+          "id": "1511661231118833"
+        }
+      },
+      "title": "राजा शिबि और कबूतर की परीक्षा",
+      "part": 1,
+      "styleId": "mythology-epic"
     }
   ]
 }
