@@ -1,16 +1,15 @@
 {
   "arc": {
-    "title": "राजा शिबि और कबूतर की परीक्षा",
+    "title": "नन्हा खरगोश और अहंकारी गजराज",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: King Shibi protects a helpless dove from a hungry falcon by offering his own flesh on a balance scale. Seeing the king's supreme devotion to dharma, the gods reveal that it was a divine test and bless him eternally."
+      "Part 1: When a mighty elephant threatens to take over the forest lake, a clever little hare named Cheeku confronts him with wit instead of force. By tricking the elephant into believing the moon's reflection is an angry god, Cheeku peacefully saves his animal companions."
     ],
-    "styleId": "mythology-epic",
+    "styleId": "animal-fable",
     "characters": {
-      "Raja Shibi": "A noble ancient Indian king in his thirties with a radiant, compassionate face, gentle dark eyes, neat black beard, wearing an ornate golden crown, golden necklaces, and a royal saffron and cream silk dhoti.",
-      "Kapot": "A small delicate pure white dove with soft snowy feathers, round glistening black eyes, and tiny pink feet.",
-      "Baaz": "A large majestic hunting falcon with sharp fierce golden eyes, mottled amber and brown feathers, and a sharp curved beak."
+      "चीकू": "A tiny Indian desert hare with soft light-brown fur, long upright ears with pink inner lining, big shiny black expressive eyes, and a small necklace made of dried jungle berries.",
+      "गजराज": "A massive Indian bull elephant with wrinkled slate-grey skin, magnificent long white tusks tipped with polished bronze rings, broad flapping ears, and deep wise amber eyes."
     }
   },
   "history": [
@@ -788,6 +787,28 @@
       "part": 1,
       "styleId": "mythology-puranic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-18T12:21:44.535Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261218_1747_part1",
+      "posted": {
+        "youtube": {
+          "id": "fwHbqRSt2wY",
+          "url": "https://youtube.com/shorts/fwHbqRSt2wY"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1111824061907035"
+        },
+        "facebook_story": {
+          "id": "2081389295908008"
+        }
+      },
+      "title": "नन्हा खरगोश और अहंकारी गजराज",
+      "part": 1,
+      "styleId": "animal-fable"
     }
   ]
 }
