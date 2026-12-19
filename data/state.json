@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "नन्हा खरगोश और अहंकारी गजराज",
+    "title": "श्री कृष्ण और मोरपंख का रहस्य",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: When a mighty elephant threatens to take over the forest lake, a clever little hare named Cheeku confronts him with wit instead of force. By tricking the elephant into believing the moon's reflection is an angry god, Cheeku peacefully saves his animal companions."
+      "Part 1: Shri Krishna plays his flute in the forest of Vrindavan, inspiring the king of peacocks to dance in divine joy. Overcome with humble devotion, the peacock offers his finest feather, which Krishna lovingly places on his head to honor pure love over all worldly riches."
     ],
-    "styleId": "animal-fable",
+    "styleId": "mythology-cartoon",
     "characters": {
-      "चीकू": "A tiny Indian desert hare with soft light-brown fur, long upright ears with pink inner lining, big shiny black expressive eyes, and a small necklace made of dried jungle berries.",
-      "गजराज": "A massive Indian bull elephant with wrinkled slate-grey skin, magnificent long white tusks tipped with polished bronze rings, broad flapping ears, and deep wise amber eyes."
+      "Shri Krishna": "a young divine boy with dark blue skin, gentle smiling lotus eyes, wearing a modest bright yellow silk dhoti with a golden sash, adorned with a delicate white forest flower garland and golden armlets, holding a simple golden flute.",
+      "Mayurraj": "a large magnificent peacock with an iridescent deep royal-blue chest, a delicate feathery crown crest atop its head, and a long majestic tail of shimmering emerald and sapphire feathers with glowing eye patterns."
     }
   },
   "history": [
@@ -829,6 +829,28 @@
       "part": 1,
       "styleId": "mythology-epic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-19T12:18:26.998Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261219_1743_part1",
+      "posted": {
+        "youtube": {
+          "id": "XFbojFYZNGk",
+          "url": "https://youtube.com/shorts/XFbojFYZNGk"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "2965606403809924"
+        },
+        "facebook_story": {
+          "id": "2939363906444643"
+        }
+      },
+      "title": "श्री कृष्ण और मोरपंख का रहस्य",
+      "part": 1,
+      "styleId": "mythology-cartoon"
     }
   ]
 }
