@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "श्री कृष्ण और मोरपंख का रहस्य",
+    "title": "पुरानी हवेली और सूखे कुएं का रहस्य",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Shri Krishna plays his flute in the forest of Vrindavan, inspiring the king of peacocks to dance in divine joy. Overcome with humble devotion, the peacock offers his finest feather, which Krishna lovingly places on his head to honor pure love over all worldly riches."
+      "Part 1: Aarav and his grandmother investigate a mysterious blue glow inside an abandoned village stepwell and discover an ancient carved chest. Instead of jewels, it contains sacred seeds and a map to an underground water spring, bringing life back to their drought-stricken village."
     ],
-    "styleId": "mythology-cartoon",
+    "styleId": "mystery",
     "characters": {
-      "Shri Krishna": "a young divine boy with dark blue skin, gentle smiling lotus eyes, wearing a modest bright yellow silk dhoti with a golden sash, adorned with a delicate white forest flower garland and golden armlets, holding a simple golden flute.",
-      "Mayurraj": "a large magnificent peacock with an iridescent deep royal-blue chest, a delicate feathery crown crest atop its head, and a long majestic tail of shimmering emerald and sapphire feathers with glowing eye patterns."
+      "Aarav": "A 10-year-old Indian boy with curious wide brown eyes, messy short black hair, warm wheatish skin, wearing a bright yellow cotton kurta and blue denim jeans.",
+      "Nani": "A 65-year-old Indian grandmother with a gentle wrinkled face, kind eyes, silver-grey hair tied in a neat low bun, wearing a soft teal-green cotton saree with a thin white border."
     }
   },
   "history": [
@@ -871,6 +871,28 @@
       "part": 1,
       "styleId": "mythology-cartoon",
       "standalone": true
+    },
+    {
+      "date": "2026-12-20T12:19:56.501Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261220_1745_part1",
+      "posted": {
+        "youtube": {
+          "id": "IVzmcbOHGW0",
+          "url": "https://youtube.com/shorts/IVzmcbOHGW0"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "1569648621671525"
+        },
+        "facebook_story": {
+          "id": "2315142029117564"
+        }
+      },
+      "title": "पुरानी हवेली और सूखे कुएं का रहस्य",
+      "part": 1,
+      "styleId": "mystery"
     }
   ]
 }
