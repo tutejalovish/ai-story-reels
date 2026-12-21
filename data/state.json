@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "पुरानी हवेली और सूखे कुएं का रहस्य",
+    "title": "सुदामा के चावल और सोने का महल",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Aarav and his grandmother investigate a mysterious blue glow inside an abandoned village stepwell and discover an ancient carved chest. Instead of jewels, it contains sacred seeds and a map to an underground water spring, bringing life back to their drought-stricken village."
+      "Part 1: Sudama visits Lord Krishna with a humble bundle of rice, and in return for his pure devotion and love, Krishna transforms his life by replacing his poor hut with a golden palace."
     ],
-    "styleId": "mystery",
+    "styleId": "mythology-3d-bhakt",
     "characters": {
-      "Aarav": "A 10-year-old Indian boy with curious wide brown eyes, messy short black hair, warm wheatish skin, wearing a bright yellow cotton kurta and blue denim jeans.",
-      "Nani": "A 65-year-old Indian grandmother with a gentle wrinkled face, kind eyes, silver-grey hair tied in a neat low bun, wearing a soft teal-green cotton saree with a thin white border."
+      "सुदामा": "An impoverished, elderly male Brahmin with a thin face, sunken compassionate eyes, sparse grey hair tied in a tiny tuft, fair weathered skin, wearing a tattered white cotton dhoti patched neatly and a faded grey uttariya, holding a small dusty cloth bundle.",
+      "श्री कृष्ण": "A noble dark-blue-skinned god with serene lotus eyes, long flowing black hair adorned with a golden crown featuring a peacock feather, wearing a brilliant yellow silk dhoti, sacred thread across his chest, and shining golden ornaments."
     }
   },
   "history": [
@@ -913,6 +913,28 @@
       "part": 1,
       "styleId": "mythology-3d-bhakt",
       "standalone": true
+    },
+    {
+      "date": "2026-12-21T12:24:32.696Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261221_1749_part1",
+      "posted": {
+        "youtube": {
+          "id": "r8Y0Q9AmzFU",
+          "url": "https://youtube.com/shorts/r8Y0Q9AmzFU"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "4835837123413512"
+        },
+        "facebook_story": {
+          "id": "2194326427824913"
+        }
+      },
+      "title": "सुदामा के चावल और सोने का महल",
+      "part": 1,
+      "styleId": "mythology-3d-bhakt"
     }
   ]
 }
