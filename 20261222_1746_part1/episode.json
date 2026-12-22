@@ -1,0 +1,62 @@
+{
+  "title": "टिंकू का जादुई टिफिन बॉक्स",
+  "characters": {
+    "Tinku": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, carrying a blue cartoon school bag.",
+    "Dada ji": "A 70-year-old Indian grandfather with white hair, a neat gray mustache, warm smiling eyes, wheatish skin tone, wearing a comfortable light green cotton kurta and white pajamas."
+  },
+  "part": 1,
+  "hook_text": "टिफिन में जादू?",
+  "scenes": [
+    {
+      "narration": "अरे! टिंकू के स्कूल बैग से ये चमकता हुआ टिफिन बॉक्स अचानक बाहर कैसे आ गया?",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, staring wide-eyed in astonishment at a glowing metallic steel lunchbox on a wooden study table, medium shot, bright indoor lighting.",
+      "motion_prompt": "The lunchbox glows rhythmically and pulses with a soft blue light.",
+      "camera": "zoom_in"
+    },
+    {
+      "narration": "रोज़ मां इसमें सादा पराठा रखती थी, पर आज इसमें से तो चॉकलेट केक की खुशबू आ रही है!",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, sniffing the air with a joyful and greedy expression near a glowing steel lunchbox on a wooden table, close-up shot, warm lighting.",
+      "motion_prompt": "The boy excitedly sniffs the air while leaning closer to the box.",
+      "camera": "pan_left"
+    },
+    {
+      "narration": "टिंकू ने जैसे ही ढक्कन खोला, उसमें से ढेर सारे रंगीन गुब्बारे और टॉफियां हवा में उड़ने लगीं!",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, laughing happily as colorful cartoon balloons pop out of an open steel lunchbox, wide shot, vibrant lighting.",
+      "motion_prompt": "Bright colorful balloons float upward out of the open box into the air.",
+      "camera": "zoom_out"
+    },
+    {
+      "narration": "स्कूल पहुँचकर टिंकू ने शेखी बघारते हुए कहा, मेरा टिफिन जादूई है, ये तुम्हारी हर मनचाही चीज़ दे सकता है!",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, standing in a school courtyard and pointing proudly at his lunchbox with a proud grin, medium shot, sunny outdoor lighting.",
+      "motion_prompt": "The boy proudly gestures with his hands toward his lunchbox.",
+      "camera": "pan_right"
+    },
+    {
+      "narration": "सारे दोस्त हैरान रह गए! तभी घंटी बजी और टिंकू ने मजे से खाने के लिए ढक्कन खोला।",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, eagerly opening his lunchbox with excited anticipation, close-up shot, bright school classroom background softly blurred.",
+      "motion_prompt": "The boy lifts the lid of the lunchbox with both hands.",
+      "camera": "zoom_in"
+    },
+    {
+      "narration": "लेकिन अरे! जादू गायब! अंदर तो सिर्फ मां के हाथ की सूखी लौकी की सब्ज़ी और सूखी रोटी रखी थी।",
+      "image_prompt": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, looking deeply disappointed and sad while staring inside an open steel lunchbox showing plain flatbread, close-up shot, indoor lighting.",
+      "motion_prompt": "The boy's shoulders drop in disappointment as he looks inside.",
+      "camera": "zoom_out"
+    },
+    {
+      "narration": "घर आकर दादाजी हंसे और बोले बेटा, लालच से जादू नहीं, मेहनत से स्वाद बनता है।",
+      "image_prompt": "A 70-year-old Indian grandfather with white hair, a neat gray mustache, warm smiling eyes, wheatish skin tone, wearing a comfortable light green cotton kurta and white pajamas, sitting on a wooden chair and smiling gently while patting a boy's head, medium shot, warm indoor lighting.",
+      "motion_prompt": "The grandfather gently pats the boy's head with a warm smile.",
+      "camera": "pan_left"
+    }
+  ],
+  "end_text": "फल की इच्छा छोड़ो, कर्म पर ध्यान दो।",
+  "cta_text": "नई कहानी के लिए फॉलो करें",
+  "caption": "क्या आपके साथ भी कभी ऐसा मज़ाक हुआ है? कमेंट में बताओ! 😄",
+  "youtube_title": "टिंकू का जादुई टिफिन बॉक्स - मज़ेदार कहानी | Kahani Kaarkhana",
+  "summary": "Tinku finds a magically glowing lunchbox that turns into ordinary food later, teaching him that greed is short-lived and mother's simple food cooked with love is the best real magic.",
+  "totalParts": 1,
+  "standalone": false,
+  "styleId": "comedy-2d",
+  "visualStyle": "bright flat 2D cartoon illustration, bold clean outlines, simple shapes, cheerful saturated colors, funny exaggerated expressions, kids TV cartoon style, vertical 9:16 composition, no text, no watermark"
+}

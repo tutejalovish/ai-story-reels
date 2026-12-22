@@ -1,0 +1,15 @@
+{
+  "youtube": {
+    "id": "eV2ITEm1lfU",
+    "url": "https://youtube.com/shorts/eV2ITEm1lfU"
+  },
+  "instagram": {
+    "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+  },
+  "facebook": {
+    "id": "3351083998413066"
+  },
+  "facebook_story": {
+    "id": "1830752671551141"
+  }
+}
