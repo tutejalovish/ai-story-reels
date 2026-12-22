@@ -1,15 +1,15 @@
 {
   "arc": {
-    "title": "सुदामा के चावल और सोने का महल",
+    "title": "टिंकू का जादुई टिफिन बॉक्स",
     "partsDone": 1,
     "totalParts": 1,
     "summaries": [
-      "Part 1: Sudama visits Lord Krishna with a humble bundle of rice, and in return for his pure devotion and love, Krishna transforms his life by replacing his poor hut with a golden palace."
+      "Part 1: Tinku finds a magically glowing lunchbox that turns into ordinary food later, teaching him that greed is short-lived and mother's simple food cooked with love is the best real magic."
     ],
-    "styleId": "mythology-3d-bhakt",
+    "styleId": "comedy-2d",
     "characters": {
-      "सुदामा": "An impoverished, elderly male Brahmin with a thin face, sunken compassionate eyes, sparse grey hair tied in a tiny tuft, fair weathered skin, wearing a tattered white cotton dhoti patched neatly and a faded grey uttariya, holding a small dusty cloth bundle.",
-      "श्री कृष्ण": "A noble dark-blue-skinned god with serene lotus eyes, long flowing black hair adorned with a golden crown featuring a peacock feather, wearing a brilliant yellow silk dhoti, sacred thread across his chest, and shining golden ornaments."
+      "Tinku": "A 9-year-old Indian boy with round chubby cheeks, messy short black hair, wheatish skin tone, wearing a bright red school uniform shirt and navy blue shorts, carrying a blue cartoon school bag.",
+      "Dada ji": "A 70-year-old Indian grandfather with white hair, a neat gray mustache, warm smiling eyes, wheatish skin tone, wearing a comfortable light green cotton kurta and white pajamas."
     }
   },
   "history": [
@@ -955,6 +955,28 @@
       "part": 1,
       "styleId": "mythology-puranic",
       "standalone": true
+    },
+    {
+      "date": "2026-12-22T12:20:05.606Z",
+      "dir": "/home/runner/work/ai-story-reels/ai-story-reels/output/20261222_1746_part1",
+      "posted": {
+        "youtube": {
+          "id": "eV2ITEm1lfU",
+          "url": "https://youtube.com/shorts/eV2ITEm1lfU"
+        },
+        "instagram": {
+          "error": "No Instagram professional account is linked to the Facebook Page (or the token lacks instagram_basic). Link it in Meta Business settings or set INSTAGRAM_USER_ID."
+        },
+        "facebook": {
+          "id": "3351083998413066"
+        },
+        "facebook_story": {
+          "id": "1830752671551141"
+        }
+      },
+      "title": "टिंकू का जादुई टिफिन बॉक्स",
+      "part": 1,
+      "styleId": "comedy-2d"
     }
   ]
 }
