@@ -1,13 +1,8 @@
 name: Daily story reel
 
 on:
-  schedule:
-    # 12:30 UTC = 6:00 PM IST. GitHub may start scheduled runs a few minutes late.
-    # GitHub often starts scheduled runs late or drops them, so there are three tries; a run
-    # that finds today's series reel already posted exits without doing anything.
-    - cron: '17 12 * * *'
-    - cron: '47 13 * * *'
-    - cron: '23 15 * * *'
+  # No schedule: reels are made in Claude scheduled tasks (see studio3d/README.md) and posted by post-ready.yml,
+  # which keeps this private repo inside the free GitHub Actions minutes. This workflow stays for manual runs.
   workflow_dispatch:
     inputs:
       mode:

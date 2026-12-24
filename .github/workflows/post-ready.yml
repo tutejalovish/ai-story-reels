@@ -1,0 +1,51 @@
+name: Post ready reel
+
+# Posts a finished reel (reel.mp4 + episode.json on the 'upload' branch) to YouTube, Facebook and the
+# Facebook Page story. The reel is made elsewhere, so this uses only 1-2 Actions minutes per post.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-ready
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      TZ: Asia/Kolkata
+      YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+      GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --silent
+      - name: Get the reel
+        run: |
+          git fetch -q --depth 1 origin upload
+          git show FETCH_HEAD:reel.mp4 > /tmp/reel.mp4
+          git show FETCH_HEAD:episode.json > /tmp/episode.json
+      - name: Post
+        run: node scripts/post-file.js /tmp/reel.mp4 /tmp/episode.json
+      - name: Save progress
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "story-reel-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/state.json
+            git commit -m "Update series progress [skip ci]"
+            for i in 1 2 3; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
+          fi

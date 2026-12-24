@@ -3,3 +3,4 @@ output/
 models/
 .env
 *.part.mp4
+__pycache__/

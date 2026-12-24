@@ -19,6 +19,7 @@
     "@huggingface/inference": "^4.14.2",
     "dotenv": "^16.4.5",
     "googleapis": "^144.0.0",
-    "node-cron": "^3.0.3"
+    "node-cron": "^3.0.3",
+    "three": "^0.188.0"
   }
 }

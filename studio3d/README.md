@@ -1,0 +1,24 @@
+# studio3d: code-made 3D story reels
+
+A reel is one story module plus one episode file. Everything is free and runs on a CPU.
+
+    npm ci && pip install --break-system-packages kokoro-onnx soundfile numpy playwright
+    python3 studio3d/tts.py studio3d/stories/NAME.json WORK          # Hindi voice, one wav per scene + end card
+    python3 studio3d/film.py NAME WORK --stills                      # two test frames per shot: look at them first
+    python3 studio3d/film.py NAME WORK                               # full film, resumes at the first missing shot
+    python3 studio3d/finish.py WORK studio3d/stories/NAME.json OUT/reel.mp4
+
+- `engine.js`: `makeChar` (IK hands and feet, faces, crowns, four arms), sets (`palace`, `tree`, `ground`, `grass`,
+  `clouds`, `lotus`), `sky`, `stars`, `trails`, `rain`, `motes`, `diya`, props (`conch`, `chakra`, `gada`, `veena`).
+- `stories/dhruv.js` is the reference story: a list of shots `{ seg, from, to, make() -> { sc, tick(t,u), cam(u) } }`.
+  `seg` is the narration line; the last seg is the end card. `t` is seconds in the shot, `u` runs 0 to 1.
+- Episode JSON: see `stories/dhruv.json` (hook_text, scenes, end_text, cta_text, sfx, caption, youtube_title, summary).
+
+## Quality rules
+- 45 to 58 seconds. The first shot shows the most striking picture and asks one real question; no intro.
+- New sets, props, palettes and camera moves for each story. Do not reuse a story's shots with other names.
+- A new shot every 2 to 5 seconds, characters always doing something, one emotional close-up, one big reveal.
+- Deities: calm, correctly shown, modest dress, never comic. No English text on screen.
+
+## Posting
+Force-push `reel.mp4` and `episode.json` alone to the `upload` branch, then dispatch `post-ready.yml`.
