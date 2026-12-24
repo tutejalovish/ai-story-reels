@@ -977,6 +977,22 @@
       "title": "टिंकू का जादुई टिफिन बॉक्स",
       "part": 1,
       "styleId": "comedy-2d"
+    },
+    {
+      "date": "2026-12-24T18:25:34.653Z",
+      "posted": {
+        "youtube": {
+          "id": "4nta3IaHb8w",
+          "url": "https://youtube.com/shorts/4nta3IaHb8w"
+        },
+        "facebook": {
+          "id": "3770136269819760"
+        }
+      },
+      "title": "ध्रुव तारा: जो कभी नहीं हिलता",
+      "part": 1,
+      "styleId": "studio-3d",
+      "standalone": true
     }
   ]
 }
