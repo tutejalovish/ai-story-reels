@@ -4,6 +4,11 @@ name: Post ready reel
 # Facebook Page story. The reel is made elsewhere, so this uses only 1-2 Actions minutes per post.
 on:
   workflow_dispatch:
+    inputs:
+      story_only:
+        description: 'Only add the ready reel to the Facebook Page story'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,13 +36,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Install FFmpeg (the Page story needs it)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: npm ci --silent
       - name: Get the reel
         run: |
           git fetch -q --depth 1 origin upload
           git show FETCH_HEAD:reel.mp4 > /tmp/reel.mp4
           git show FETCH_HEAD:episode.json > /tmp/episode.json
+      - name: Post the story only
+        if: inputs.story_only
+        run: |
+          node --input-type=module -e "import { publishFacebookStory } from './src/publish/meta.js'; console.log('Posted to facebook_story', await publishFacebookStory({ file: '/tmp/reel.mp4' }));"
       - name: Post
+        if: ${{ !inputs.story_only }}
         run: node scripts/post-file.js /tmp/reel.mp4 /tmp/episode.json
       - name: Save progress
         if: always()
