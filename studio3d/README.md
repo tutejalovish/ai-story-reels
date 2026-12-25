@@ -12,6 +12,8 @@ A reel is one story module plus one episode file. Everything is free and runs on
   `clouds`, `lotus`), `sky`, `stars`, `trails`, `rain`, `motes`, `diya`, props (`conch`, `chakra`, `gada`, `veena`).
 - Added for `stories/vaman.js`: `dhoti` legs with `kneel`/`cross`/`three`/`fist`, `bigFoot`, `mandap`, `fire`, `river`, `globe`,
   `nebula`, `umbrella`, `waterPot`, `marigolds`, `crystals`, `crownMesh`.
+- Added for `stories/amma.js`: `ghat`, `boat` (rides `waves`), `oar`, `lamps` (hundreds of lit diyas), `moon`, `bolt`, `sheet` (wind cloth),
+  `brightFlame`, and character options `old`, `veilEdge`, `pallu`, `turban`, `braids`.
 - `stories/dhruv.js` is the reference story: a list of shots `{ seg, from, to, make() -> { sc, tick(t,u), cam(u) } }`.
   `seg` is the narration line; the last seg is the end card. `t` is seconds in the shot, `u` runs 0 to 1.
 - Episode JSON: see `stories/dhruv.json` (hook_text, scenes, end_text, cta_text, sfx, caption, youtube_title, summary).

@@ -86,10 +86,14 @@ export function makeChar(o = {}) {
     const pts = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2; pts.push(V(Math.cos(a) * w * (1.04 - 0.17 * Math.cos(a) ** 2), tor * 0.52 + Math.cos(a) * tor * 0.4, Math.sin(a) * w * 0.82)); }
     const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 60, C.sashR || 0.028, 8, true); mesh(tg, C.bare ? cloth2 : cloth, 0, 0, 0, torso);
   }
-  const belt = mesh(new THREE.TorusGeometry(w * 0.83, 0.022, 10, 40), G, 0, 0, 0, torso); belt.rotation.x = Math.PI / 2; belt.scale.y = 0.78;
+  const belt = mesh(new THREE.TorusGeometry(w * 0.83, 0.022, 10, 40), G, 0, 0, 0, torso); belt.rotation.x = Math.PI / 2; belt.scale.y = 0.78; belt.visible = C.belt !== false;
   if (C.jewel !== false) for (const [r, y, th] of [[0.62, 0.9, 0.014], [0.78, 0.8, 0.012]]) {
     const n = mesh(new THREE.TorusGeometry(w * r, th, 8, 40), G, 0, tor * y, w * 0.12, torso); n.rotation.x = Math.PI / 2 - 0.55; n.scale.y = 0.95;
   }
+  if (C.pallu) { // sari end lying flat across the chest, over the left shoulder
+    const pg = new THREE.PlaneGeometry(1, 1, 30, 14), q = pg.attributes.position, pr = curve.map((a) => a); const rad = (y) => { let b = pr[0]; for (const a of pr) if (a[1] <= y) b = a; return b[0]; };
+    for (let i = 0; i < q.count; i++) { const u = q.getX(i) + 0.5, v = q.getY(i), y = lerp(-0.03, tor * 0.9, Math.min(1, u / 0.85)) + v * tor * lerp(0.5, 0.2, u) * (1 - Math.abs(u - 0.5) * 0.5), yy = Math.min(y, tor * (0.86 + v * 0.05)), r = rad(clamp(yy, -0.02, tor * 0.93)) + 0.013 + Math.sin(v * 34) * 0.003, a = lerp(-1.75, 2.1, u) - v * 0.25; q.setXYZ(i, Math.sin(a) * r, yy, Math.cos(a) * r * 0.74 + 0.004); }
+    pg.computeVertexNormals(); mesh(pg, cloth, 0, 0, 0, torso); }
   if (C.garland) { const f = mat(0xffffff), f2 = mat(0xe2552b); for (let i = 0; i <= 34; i++) { const a = (i / 34) * Math.PI - Math.PI, x = Math.cos(a) * w * 0.72, y = tor * 0.95 + Math.sin(a) * tor * 1.25; mesh(sph(0.026, 8, 6), i % 4 ? f : f2, x, y, w * 0.78 + 0.03 - Math.max(0, (y - tor * 0.7)) * 0.35, torso); } }
   // Lower cloth with pleats
   const len = C.robe ?? (C.dhoti ? leg * 0.24 : C.female ? leg * 0.97 : C.child ? leg * 0.62 : leg * 0.86);
@@ -117,13 +121,14 @@ export function makeChar(o = {}) {
     cap(1.012, 0.62, iris); cap(1.022, 0.36, pup);
     const h = mesh(sph(er * 0.13, 8, 6), hi, er * 0.24, er * 0.32, er * 0.93, g); h.castShadow = false;
     const lid = new THREE.Group(); g.add(lid); mesh(new THREE.SphereGeometry(er * 1.06, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), skin, 0, 0, 0, lid).castShadow = false;
-    const l = mesh(new THREE.TorusGeometry(er * 1.06, er * 0.07, 6, 30, Math.PI), dark, 0, 0, 0, lid); l.rotation.x = Math.PI / 2; l.castShadow = false;
-    const br = mesh(new THREE.CapsuleGeometry(R * 0.035, R * 0.3, 4, 10), C.beard ? mat(C.hair) : dark, s * ex * 1.03, R * 0.42, R * 0.88, H); br.rotation.z = Math.PI / 2;
-    return { s, ball, lid, br };
+    const l = mesh(new THREE.TorusGeometry(er * 1.06, er * (C.old ? 0.1 : 0.07), 8, 30, Math.PI), dark, 0, 0, 0, lid); l.rotation.x = Math.PI / 2; l.castShadow = false;
+    const br = mesh(new THREE.CapsuleGeometry(R * 0.035, R * 0.3, 4, 10), C.beard || C.old ? mat(C.hair) : dark, s * ex * 1.03, R * 0.42, R * 0.88, H); br.rotation.z = Math.PI / 2;
+    if (C.old) { g.scale.set(1.04, 0.86, 0.82); br.scale.set(1.1, 0.85, 0.7); }
+    return { s, ball, lid, br, h };
   });
   const nose = mesh(sph(R * 0.115, 16, 12), skin, 0, -R * 0.2, R * 0.97, H); nose.scale.set(0.95, 0.9, 0.85);
   const lipM = mat(C.female ? 0xa8322c : new THREE.Color(C.skin).multiplyScalar(0.5).getHex(), { rim: 0 });
-  const smile = mesh(new THREE.TorusGeometry(R * 0.24, R * 0.028, 8, 24, Math.PI * 0.72), lipM, 0, -R * 0.27, R * 0.87, H); smile.rotation.z = Math.PI + Math.PI * 0.14; smile.rotation.x = 0.25;
+  const smile = mesh(new THREE.TorusGeometry(R * 0.24, R * 0.028, 8, 24, Math.PI * 0.72), lipM, 0, -R * 0.27, R * (C.old ? 0.91 : 0.87), H); smile.rotation.z = Math.PI + Math.PI * 0.14; smile.rotation.x = 0.25;
   const sad = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.028, 8, 24, Math.PI * 0.66), lipM, 0, -R * 0.66, R * 0.78, H); sad.rotation.z = Math.PI * 0.17; sad.rotation.x = 0.35;
   const mouth = mesh(sph(R * 0.13, 16, 12), mat(0x5a1512, { rim: 0 }), 0, -R * 0.5, R * 0.83, H);
   for (const m of [smile, sad, mouth, nose]) m.castShadow = false;
@@ -138,6 +143,9 @@ export function makeChar(o = {}) {
   if (C.beard) { const b = mesh(sph(R * 0.62, 24, 18), hair, 0, -R * 0.95, R * 0.42, H); b.scale.set(0.95, 1.05, 0.6); for (const s of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(R * 0.06, R * 0.22, 4, 8), hair, s * R * 0.15, -R * 0.37, R * 0.95, H); m.rotation.z = s * 1.15; } }
   if (C.moustache) for (const s of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(R * 0.055, R * 0.24, 4, 8), hair, s * R * 0.17, -R * 0.36, R * 0.93, H); m.rotation.z = s * 1.3; }
   if (C.veil) { const v = mesh(new THREE.SphereGeometry(R * 1.2, 40, 24, 0, Math.PI * 2, 0, 1.75), cloth, 0, 0, -R * 0.1, H); v.rotation.x = -0.85; const d = mesh(new THREE.CapsuleGeometry(R * 0.9, tor * 0.75, 8, 24), cloth, 0, -R * 1.7, -R * 0.62, H); d.scale.z = 0.42; }
+  if (C.veilEdge) { const v = mesh(new THREE.TorusGeometry(R * 1.195, R * 0.045, 8, 60), mat(C.veilEdge), 0, 0, 0, H); const q = new THREE.Group(); H.add(q); q.position.z = -R * 0.1; q.rotation.x = -0.85; q.add(v); v.position.y = R * 1.2 * Math.cos(1.75); v.rotation.x = Math.PI / 2; }
+  if (C.turban) { const tm2 = mat(C.turban, { roughness: 0.85 }), q = new THREE.Group(); H.add(q); q.position.set(0, R * 0.52, -R * 0.08); q.rotation.x = -0.2; for (let i = 0; i < 4; i++) { const m = mesh(new THREE.TorusGeometry(R * (0.86 - i * 0.12), R * 0.2, 12, 40), tm2, 0, R * i * 0.17, 0, q); m.rotation.set(Math.PI / 2 + (i % 2 ? 0.13 : -0.13), (i % 2 ? 0.1 : -0.1), 0); } mesh(sph(R * 0.66), tm2, 0, R * 0.4, 0, q).scale.y = 0.7; const tl = mesh(new THREE.CapsuleGeometry(R * 0.16, R * 0.8, 6, 12), tm2, R * 0.55, -R * 0.45, -R * 0.75, q); tl.rotation.z = 0.2; tl.scale.z = 0.5; }
+  if (C.braids) for (const e of [-1, 1]) { for (let i = 0; i < 5; i++) mesh(sph(R * (0.2 - i * 0.018), 12, 10), hair, e * R * (0.98 + i * 0.03), -R * (0.3 + i * 0.27), R * 0.12, H); const rb = mat(C.braids); for (const f of [-1, 1]) { const b = mesh(sph(R * 0.14, 12, 8), rb, e * R * 1.1 + f * R * 0.13, -R * 1.5, R * 0.16, H); b.scale.set(1.1, 0.7, 0.4); b.rotation.z = f * 0.5; } }
   let crown; if (C.crown) {
     crown = crownMesh(R, C.crown === 2); crown.position.set(0, R * 0.62, -R * 0.08); crown.rotation.x = -0.12; H.add(crown);
   }
@@ -149,7 +157,7 @@ export function makeChar(o = {}) {
   for (let i = 0; i < nA; i++) {
     const s = i % 2 ? 1 : -1, back = i > 1, L = limb(ar, skin, torso), hnd = new THREE.Group(); torso.add(hnd);
     const pm = mesh(sph(ar * 1.12, 16, 12), skin, 0, ar * 0.5, 0, hnd); pm.scale.set(0.85, 1.25, 0.6);
-    const fing = []; for (let f = -1.5; f <= 1.5; f++) fing.push(mesh(new THREE.CapsuleGeometry(ar * 0.25, ar * 0.95, 3, 8), skin, f * ar * 0.44, ar * 1.9 - Math.abs(f) * ar * 0.12, 0, hnd));
+    const fing = []; for (let f = -1.5; f <= 1.5; f++) fing.push(mesh(new THREE.CapsuleGeometry(ar * 0.25, ar * 0.95, 5, 14), skin, f * ar * 0.44, ar * 1.9 - Math.abs(f) * ar * 0.12, 0, hnd));
     const th = mesh(new THREE.CapsuleGeometry(ar * 0.27, ar * 0.7, 3, 8), skin, -s * ar * 1.0, ar * 0.75, ar * 0.1, hnd); th.rotation.z = s * 0.6;
     const bang = C.jewel !== false ? mesh(new THREE.TorusGeometry(ar * 0.98, ar * 0.2, 8, 20), G, 0, 0, 0, torso) : null;
     if (!C.bare && !back) { L.sl = mesh(cyl.clone(), cloth2, 0, 0, 0, torso); L.sl.scale.set(ar * 1.3, 1, ar * 1.3); }
@@ -186,9 +194,9 @@ export function makeChar(o = {}) {
     cross() { const d = leg - lr * 1.7; body.position.y = leg - d; for (const i of [0, 1]) { const s = i ? 1 : -1; api.foot(i, -s * w * 0.35, d + lr * 0.1 + i * lr * 0.5, leg * (0.4 + i * 0.12), [0, -s * 1.2, 0], [s * 1.6, 0.25, 0.5]); } if (panel) panel.visible = false; return api; },
     /** Kneel, sitting back on the heels by k (0 upright, 1 low). */
     kneel(k = 0.5) { const hy = leg * lerp(0.53, 0.36, k); body.position.y = hy; for (const i of [0, 1]) api.foot(i, (i ? 1 : -1) * w * 0.55, leg - hy + lr * 0.35, -leg * lerp(0.42, 0.3, k), [1.2, 0, 0], [(i ? 1 : -1) * 0.12, -0.55, 1]); if (panel) panel.visible = false; return api; },
-    face({ smile: sm = 0.6, brow = 0, blink = 0, open = 0, lx = 0, ly = 0 } = {}) {
-      smile.visible = sm >= 0 && open < 0.15; sad.visible = sm < 0 && open < 0.15; mouth.visible = open >= 0.15; smile.scale.set(0.85 + Math.abs(sm) * 0.5, 0.4 + Math.abs(sm) * 0.8, 1); mouth.scale.set(1, 0.35 + open * 0.8, 0.5);
-      for (const e of eyes) { e.ball.rotation.set(-ly * 0.5, lx * 0.5, 0); e.lid.rotation.x = lerp(-0.72, 0.95, blink); e.br.rotation.z = Math.PI / 2 + e.s * brow * -0.42; e.br.position.y = R * (0.42 + Math.max(0, brow) * 0.05); } return api;
+    face({ wide = 1, smile: sm = 0.6, brow = 0, blink = 0, open = 0, lx = 0, ly = 0 } = {}) {
+      smile.visible = sm >= 0 && open < 0.15; sad.visible = sm < 0 && open < 0.15; mouth.visible = open >= 0.15; smile.scale.set(0.85 + Math.abs(sm) * 0.5, 0.4 + Math.abs(sm) * 0.8, 1); mouth.scale.set(wide, 0.35 + open * 0.8, 0.5);
+      for (const e of eyes) { e.ball.rotation.set(-ly * 0.5, lx * 0.5, 0); e.lid.rotation.x = lerp(-0.72, 0.95, blink); e.h.visible = blink < 0.6; e.br.rotation.z = Math.PI / 2 + e.s * brow * -0.42; e.br.position.y = R * ((C.old ? 0.31 : 0.42) + Math.max(0, brow) * 0.05); } return api;
     },
     stand() { api.foot(0, -w * 0.46, 0, 0).foot(1, w * 0.46, 0, 0); api.hand(0, -w * 1.25, tor * 0.82 - aL * 1.85, 0.05); api.hand(1, w * 1.25, tor * 0.82 - aL * 1.85, 0.05); if (nA > 2) { api.hand(2, -w * 2.1, tor * 1.1, 0.02); api.hand(3, w * 2.1, tor * 1.1, 0.02); } api.face(); return api; },
     namaste(y = 0.62) { const z = w * 0.72 + 0.1; api.hand(0, -ar * 0.62, tor * y, z, [-0.25, 1.45, 0]); api.hand(1, ar * 0.62, tor * y, z, [-0.25, -1.45, 0]); return api; },
@@ -253,6 +261,8 @@ export function diya(light = true) {
   const g = new THREE.Group(); mesh(lathe([[0.001, 0], [0.05, 0], [0.11, 0.05], [0.12, 0.075], [0.1, 0.065], [0.001, 0.05]]), mat(0xa8522a), 0, 0, 0, g); const f = mesh(sph(0.03, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffd36a }), 0, 0.125, 0, g); f.scale.set(0.8, 2, 0.8); f.castShadow = false; const s = glow(0xff9a30, 0.9, 0.85); s.position.y = 0.14; g.add(s); let l; if (light) { l = new THREE.PointLight(0xff9a40, 3, 7, 1.6); l.position.y = 0.35; g.add(l); }
   g.tick = (t) => { const k = 1 + Math.sin(t * 13) * 0.08 + Math.sin(t * 23.7) * 0.06; f.scale.y = 2 * k; s.scale.setScalar(0.9 * k); if (l) l.intensity = 3 * k; }; return g;
 }
+/** Teardrop flame hot enough to stay bright in close-ups, with a softer halo. */
+export function brightFlame(d, halo = 0.45) { const f = d.children[1]; const tear = (k) => lathe(new THREE.SplineCurve([[0.001, -0.03], [0.02, -0.023], [0.029, -0.006], [0.022, 0.013], [0.009, 0.033], [0.001, 0.05]].map((p) => new THREE.Vector2(p[0] * k, p[1] * k))).getPoints(24).map((p) => [Math.max(0.0005, p.x), p.y]), 28); f.geometry = tear(0.72); f.material = new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 4, 1.6) }); const sh = new THREE.Mesh(tear(1.12), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.75, 0.08), transparent: true, opacity: 0.75, depthWrite: false })); sh.position.y = 0.004; f.add(sh); d.children[2].material.opacity = halo; return d; }
 export function lotus(size = 1, color = 0xf28ab2) {
   const g = new THREE.Group(), m = mat(color, { side: THREE.DoubleSide, rim: 0.7, rimColor: 0xffe0f0, emissive: color, emissiveIntensity: 0.12 }); const pg = sph(0.3, 16, 12); pg.scale(0.42, 0.12, 1); pg.translate(0, 0, 0.3);
   for (let r = 0; r < 3; r++) for (let i = 0; i < 12; i++) { const h = new THREE.Group(); h.rotation.y = (i + r * 0.5) / 12 * 6.283; const p = mesh(pg, m, 0, 0, 0.28 - r * 0.06, h); p.rotation.x = -0.12 - r * 0.42; g.add(h); }
@@ -344,6 +354,65 @@ export function river(color = 0x2f9aa8, w = 60, d = 26) {
 /** Cluster of glowing crystals. */
 export function crystals(color = 0x30d8c8, n = 7, size = 1, seed = 4) {
   const g = new THREE.Group(), R = rng(seed), m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.55, roughness: 0.1, metalness: 0.1, flatShading: true }); for (let i = 0; i < n; i++) { const h = (0.4 + R() * 0.8) * size, r = (0.09 + R() * 0.08) * size, a = R() * 6.283, q = i ? (0.12 + R() * 0.22) * size : 0, c = mesh(new THREE.CylinderGeometry(r, r * 0.8, h, 6), m, Math.cos(a) * q, h / 2, Math.sin(a) * q, g); mesh(new THREE.ConeGeometry(r, r * 2, 6), m, 0, h / 2 + r, 0, c); c.rotation.set(Math.sin(a) * 0.35 * (i ? 1 : 0), 0, -Math.cos(a) * 0.35 * (i ? 1 : 0)); } const s = glow(color, 2.6 * size, 0.4); s.position.y = 0.5 * size; g.add(s); return g;
+}
+
+// ---------- River ghat, boat and storm pieces added for the Amma story ----------
+/** Open water with real wave height: h(x, z, t) lets boats ride it; tick(t). */
+export function waves(color = 0x123a68, amp = 0.05, o = {}) {
+  const { w = 60, d = 60, rough = 0.2, rim = 0xa8c8ff, chop = 1 } = o, ge = new THREE.PlaneGeometry(w, d, 130, 130); ge.rotateX(-Math.PI / 2); const m = mesh(ge, mat(color, { roughness: rough, metalness: 0.2, rim: 0.55, rimColor: rim, emissive: color, emissiveIntensity: 0.14 })), p = ge.attributes.position; m.castShadow = false;
+  m.h = (x, z, t) => amp * (Math.sin(x * 0.8 + t * 1.3 + z * 0.45) * 0.9 + Math.sin(z * 1.2 - t * 1.6 + x * 0.35) * 0.7 + Math.sin(x * 2.3 - z * 1.7 + t * 2.3) * 0.3 * chop + Math.sin(x * 3.9 + z * 3.1 - t * 3) * 0.12 * chop);
+  m.tick = (t) => { for (let i = 0; i < p.count; i++) p.setY(i, m.h(p.getX(i) + m.position.x, p.getZ(i) + m.position.z, t)); p.needsUpdate = true; ge.computeVertexNormals(); }; m.tick(0); return m;
+}
+/** Wooden river boat, bow towards +z, floor at y = 0.1; float(waves, t) makes it ride the water. */
+export function boat(len = 3, wd = 0.52, paint = [0x1f8a8a, 0xf2b02e]) {
+  const g = new THREE.Group(), N = 48, M = 20, pos = [], col = [], idx = [], c = new THREE.Color(), wood = new THREE.Color(0x7a4826), hw = (u) => wd * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.6)), 0.7) + 0.015, sh = (u) => 0.34 + 0.34 * Math.pow(Math.abs(u), 2.8), ke = (u) => -0.12 + 0.36 * Math.pow(Math.abs(u), 3.2), R = rng(4);
+  for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1; for (let j = 0; j <= M; j++) { const v = j / M * 2 - 1, k = Math.abs(v), y = lerp(ke(u), sh(u), Math.pow(k, 2.1)); pos.push(Math.sign(v) * hw(u) * Math.pow(k, 0.62), y, u * len / 2); if (k > 0.86) c.set(paint[0]); else if (k > 0.76) c.set(paint[1]); else c.copy(wood).offsetHSL(0, 0, (j % 2 ? 0.02 : -0.02) + (R() - 0.5) * 0.02); col.push(c.r, c.g, c.b); } }
+  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const ge = new THREE.BufferGeometry(); ge.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); ge.setIndex(idx); ge.computeVertexNormals(); mesh(ge, mat(0xffffff, { vertexColors: true, side: THREE.DoubleSide, roughness: 0.75 }), 0, 0, 0, g);
+  const rim = mat(0x5a3218), wm = mat(0x8a5630, { roughness: 0.85 }); for (const s of [-1, 1]) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 15 - 1; pts.push(V(s * hw(u), sh(u), u * len / 2)); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.026, 8), rim, 0, 0, 0, g); }
+  const fs = new THREE.Shape(); for (let i = 0; i <= 24; i++) { const u = (i / 12 - 1) * 0.66; fs[i ? 'lineTo' : 'moveTo'](hw(u) * 0.64, -u * len / 2); } for (let i = 24; i >= 0; i--) { const u = (i / 12 - 1) * 0.66; fs.lineTo(-hw(u) * 0.64, -u * len / 2); } const fl = mesh(new THREE.ShapeGeometry(fs), mat(0x6a4024, { side: THREE.DoubleSide, roughness: 0.9 }), 0, 0.1, 0, g); fl.rotation.x = -Math.PI / 2;
+  for (const e of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(0.036, 1, 6, 12), rim, 0, 0, 0, g); m.scale.set(1, 1, 1); const a = V(0, ke(1) - 0.03, e * len * 0.497), c2 = V(0, sh(1) + 0.05, e * len * 0.505); m.geometry = new THREE.CapsuleGeometry(0.036, a.distanceTo(c2), 6, 12); m.position.copy(a).lerp(c2, 0.5); }
+  for (const u of [-0.62, 0.05, 0.62]) mesh(new THREE.BoxGeometry(hw(u) * 1.45, 0.035, 0.2), wm, 0, 0.27, u * len / 2, g);
+  g.float = (w, t, k = 1) => { const { x, z } = g.position, e = 0.6; g.position.y = w.h(x, z, t) * k; const q = g.rotation.y, fx = Math.sin(q), fz = Math.cos(q); g.rotation.order = 'YXZ'; g.rotation.x = -Math.atan((w.h(x + fx * e, z + fz * e, t) - w.h(x - fx * e, z - fz * e, t)) / (2 * e)) * k; g.rotation.z = Math.atan((w.h(x + fz * e, z - fx * e, t) - w.h(x - fz * e, z + fx * e, t)) / (2 * e)) * k; }; return g;
+}
+/** Long oar; set(a, b) lays it through two points given in its parent's space, blade past b. */
+export function oar(len = 1.9) {
+  const g = new THREE.Group(), m = mat(0xa06a38); mesh(new THREE.CylinderGeometry(0.018, 0.022, len, 10), m, 0, len / 2, 0, g); const b = mesh(sph(0.1, 16, 12), m, 0, len, 0, g); b.scale.set(0.9, 2.4, 0.16); g.set = (a, c, back = 0.25) => { const d = c.clone().sub(a).normalize(); g.position.copy(a).addScaledVector(d, -back); g.quaternion.setFromUnitVectors(UP, d); }; return g;
+}
+/** Stone river steps going up towards -z: landing top y = 0.36 (z -0.85..0.75), terrace y = 1.96 behind z = -3.73, water at z > 1.5. */
+export function ghat({ stone = 0xb08a72, warm = 0xffb050, win = 1 } = {}) {
+  const g = new THREE.Group(), R = rng(21), rows = [[-0.09, 1.35, 0.4], [0.19, 0.95, 0.4], [0.36, 0.35, 0.8], [0.36, -0.45, 0.8]]; for (let i = 1; i <= 8; i++) rows.push([0.36 + 0.2 * i, -0.85 - 0.36 * (i - 0.5), 0.36]); for (let i = 0; i < 5; i++) rows.push([1.96, -3.73 - 0.5 - i, 1]);
+  const bl = []; for (const [y, z, d] of rows) { let x = -9 + R() * 0.5; while (x < 9) { const w = 0.6 + R() * 0.7; bl.push([x + w / 2, y, z, w, d]); x += w; } }
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat(0xffffff, { roughness: 0.92, rim: 0.12 }), bl.length), o = new THREE.Object3D(), c = new THREE.Color(), b = new THREE.Color(stone); bl.forEach(([x, y, z, w, d], i) => { o.position.set(x, y - 0.3 + (R() - 0.5) * 0.008, z); o.scale.set(w - 0.014, 0.6, d - 0.01); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.copy(b).offsetHSL((R() - 0.5) * 0.025, 0, (R() - 0.5) * 0.07)); }); im.castShadow = im.receiveShadow = true; g.add(im);
+  const st = mat(new THREE.Color(stone).multiplyScalar(0.92).getHex(), { roughness: 0.9 }), G = gold();
+  for (const s of [-1, 1]) { mesh(new THREE.CylinderGeometry(0.95, 1.05, 1.6, 28), st, s * 3.1, -0.1, 0.75, g); const r = mesh(new THREE.TorusGeometry(0.95, 0.06, 8, 40), st, s * 3.1, 0.7, 0.75, g); r.rotation.x = Math.PI / 2; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; mesh(new THREE.CylinderGeometry(0.06, 0.075, 1.5, 12), st, s * 3.1 + Math.cos(a) * 0.72, 1.45, 0.75 + Math.sin(a) * 0.72, g); } mesh(lathe([[1.0, 0], [1.02, 0.08], [0.86, 0.12], [0.84, 0.35], [0.66, 0.68], [0.35, 0.9], [0.08, 1.0], [0.05, 1.1], [0.001, 1.2]], 32), st, s * 3.1, 2.2, 0.75, g); mesh(sph(0.07), G, s * 3.1, 3.4, 0.75, g); }
+  // Lamp tower beside the steps
+  const tw = new THREE.Group(); tw.position.set(1.55, 0.36, -0.5); g.add(tw); mesh(lathe([[0.001, 0], [0.3, 0], [0.3, 0.14], [0.2, 0.2], [0.15, 0.5], [0.09, 2.5], [0.13, 2.56], [0.07, 2.66], [0.001, 2.8]], 24), st, 0, 0, 0, tw); g.userData.shelves = []; for (let i = 0; i < 5; i++) { const y = 0.62 + i * 0.4, r = 0.3 - i * 0.035; mesh(new THREE.CylinderGeometry(r, r * 0.8, 0.04, 20), st, 0, y, 0, tw); for (let j = 0; j < 6; j++) { const a = j / 6 * 6.283 + i * 0.5; g.userData.shelves.push([1.55 + Math.cos(a) * r * 0.82, 0.36 + y + 0.02, -0.5 + Math.sin(a) * r * 0.82, 0.55]); } }
+  // Small temple, hut with a lit door, and a tree on the terrace
+  const tp = new THREE.Group(); tp.position.set(1.9, 1.96, -6.2); g.add(tp); const wh = mat(0xe8d2b8, { roughness: 0.8 }); mesh(new THREE.BoxGeometry(1.9, 1.5, 1.6), wh, 0, 0.75, 0, tp); mesh(new THREE.BoxGeometry(2.15, 0.12, 1.85), mat(0xc0502c), 0, 1.54, 0, tp); const sk = lathe([[0.82, 0], [0.86, 0.3], [0.76, 0.95], [0.52, 1.6], [0.26, 2.05], [0.3, 2.12], [0.2, 2.24], [0.001, 2.3]], 12); mesh(sk, wh, 0, 1.6, 0, tp); mesh(sph(0.11), G, 0, 4.0, 0, tp); mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.8, 6), G, 0, 4.4, 0, tp); const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.lineTo(0.62, -0.14); fs.lineTo(0, -0.34); const fg = mesh(new THREE.ShapeGeometry(fs), mat(0xf06a18, { side: THREE.DoubleSide, emissive: 0x702000 }), 0, 4.8, 0, tp); const dm = new THREE.MeshBasicMaterial({ color: new THREE.Color(warm).multiplyScalar(win) }); mesh(new THREE.PlaneGeometry(0.6, 1.0), dm, 0, 0.52, 0.81, tp).castShadow = false;
+  const ht = new THREE.Group(); ht.position.set(-1.9, 1.96, -5.6); g.add(ht); mesh(new THREE.CylinderGeometry(0.95, 1.0, 1.25, 28), mat(0xa8683e, { roughness: 1 }), 0, 0.62, 0, ht); mesh(lathe([[1.45, -0.12], [1.4, 0], [0.75, 0.62], [0.12, 1.12], [0.001, 1.16]], 40), mat(0xc09848, { roughness: 1, side: THREE.DoubleSide }), 0, 1.22, 0, ht); mesh(new THREE.PlaneGeometry(0.42, 0.82), dm, 0.1, 0.44, 1.01, ht).castShadow = false;
+  const tr = tree(6, 5.2, 0x3c7a3c, 1500); tr.position.set(-4.4, 1.9, -7.2); g.add(tr); const t2 = tree(3, 4.6, 0x468a3a, 1200); t2.position.set(4.6, 1.9, -6.8); g.add(t2);
+  g.tick = (t) => { fg.rotation.y = Math.sin(t * 2.2) * 0.35 + 0.2; fg.scale.x = 1 + Math.sin(t * 5) * 0.06; }; return g;
+}
+/** Many small clay lamps at [x, y, z, size]; on water they add light streaks. on(k) lights the first share k; tick(t). */
+export function lamps(P, { streak = false, glowSize = 0.75, sway } = {}) {
+  const g = new THREE.Group(), n = P.length, o = new THREE.Object3D(), cl = new THREE.InstancedMesh(lathe([[0.001, 0], [0.05, 0], [0.11, 0.05], [0.12, 0.075], [0.1, 0.065], [0.001, 0.05]], 14), mat(0xb85a2c, { emissive: 0x5a2008, emissiveIntensity: 0.8 }), n), fl = new THREE.InstancedMesh(sph(0.03, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.8, 0.8) }), n), map = glow(0xffffff, 1).material.map;
+  const ha = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map, color: 0xff9630, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), n); const sr = streak ? new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map, color: 0xff8a28, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), n) : null;
+  for (const m of [cl, fl, ha, sr]) if (m) { m.frustumCulled = false; g.add(m); } let share = 1; g.on = (k) => { share = k; };
+  g.tick = (t, cam) => { P.forEach(([x, y, z, s = 1], i) => { const lit = clamp(share * n - i, 0, 1), f = lit * (1 + Math.sin(t * 9 + i * 2.1) * 0.08 + Math.sin(t * 17 + i) * 0.05), q = sway ? sway(x, z, t, i) : [x, y, z]; o.rotation.set(0, 0, 0); o.position.set(...q); o.scale.setScalar(s); o.updateMatrix(); cl.setMatrixAt(i, o.matrix); o.position.y += 0.125 * s; o.scale.set(s * 0.8 * f + 1e-4, s * 2 * f + 1e-4, s * 0.8 * f + 1e-4); o.updateMatrix(); fl.setMatrixAt(i, o.matrix); o.scale.setScalar(glowSize * s * f + 1e-4); if (cam) o.lookAt(cam); o.updateMatrix(); ha.setMatrixAt(i, o.matrix); if (sr) { o.rotation.set(0, 0, 0); if (cam) o.rotation.y = Math.atan2(cam.x - q[0], cam.z - q[2]); o.position.set(q[0], q[1] + 0.03, q[2]); o.translateZ(0.45 * s); o.scale.set(0.34 * s * f + 1e-4, 1, 1.7 * s * f + 1e-4); o.updateMatrix(); sr.setMatrixAt(i, o.matrix); } }); for (const m of [cl, fl, ha, sr]) if (m) m.instanceMatrix.needsUpdate = true; }; g.tick(0); return g;
+}
+/** Full moon with halo and a shimmering path on the water below it (viewer near the origin). */
+export function moon(x, y, z, r = 5) {
+  const g = new THREE.Group(), cv = document.createElement('canvas'); cv.width = cv.height = 256; const c = cv.getContext('2d'), R = rng(8); c.fillStyle = '#fff6dc'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 26; i++) { const a = 10 + R() * 36, px = R() * 256, py = R() * 256, q = c.createRadialGradient(px, py, 0, px, py, a); q.addColorStop(0, 'rgba(170,160,150,.5)'); q.addColorStop(1, 'rgba(170,160,150,0)'); c.fillStyle = q; c.fillRect(0, 0, 256, 256); } const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+  const d = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshBasicMaterial({ map: tx, fog: false })); d.position.set(x, y, z); d.lookAt(0, 1.5, 0); g.add(d); const h = glow(0x9ab8ff, r * 7, 0.55); h.position.set(x * 1.02, y * 1.02, z * 1.02); g.add(h); return g;
+}
+/** Forked lightning bolt drawn with thin tubes. */
+export function bolt(x, z, top = 22, seed = 3) {
+  const g = new THREE.Group(), R = rng(seed), m = new THREE.MeshBasicMaterial({ color: 0xeaf4ff, fog: false, transparent: true }), run = (px, py, end, w) => { const pts = [V(px, py, z)]; while (py > end) { py -= 0.9 + R() * 1.3; px += (R() - 0.5) * 2.4; pts.push(V(px, py, z)); if (w > 0.07 && R() < 0.3) run(px, py, py - 5, w * 0.5); } for (let i = 1; i < pts.length; i++) { const s = new THREE.Mesh(new THREE.CylinderGeometry(w, w, 1, 5), m); place(s, pts[i - 1], pts[i]); g.add(s); } }; run(x, top, 0, 0.1); const s = glow(0xa8c8ff, 34, 0.7); s.position.set(x, top * 0.6, z - 1); g.add(s); g.userData.m = [m, s.material]; g.set = (k) => { g.visible = k > 0.04; m.opacity = clamp(k * 1.6); s.material.opacity = k * 0.8; }; g.set(0); return g;
+}
+/** Cloth sheet shaped every frame by f(u, v, t) -> [x, y, z]. */
+export function sheet(color, f, nu = 22, nv = 12) {
+  const ge = new THREE.PlaneGeometry(1, 1, nu, nv), p = ge.attributes.position, m = mesh(ge, mat(color, { side: THREE.DoubleSide, roughness: 0.75 })); m.frustumCulled = false; m.tick = (t) => { for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) p.setXYZ(j * (nu + 1) + i, ...f(i / nu, j / nv, t)); p.needsUpdate = true; ge.computeVertexNormals(); }; m.tick(0); return m;
 }
 
 /** Scene shell with key, fill and rim lights. */

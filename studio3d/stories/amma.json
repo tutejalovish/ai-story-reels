@@ -1,0 +1,21 @@
+{
+  "title": "अम्मा का दीया",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "ये दीया किसके लिए?",
+  "scenes": [
+    { "narration": "अम्मा देख नहीं सकती थीं। फिर भी हर रात, नदी किनारे दीया जलाती थीं। आखिर किसके लिए?" },
+    { "narration": "नाविक हीरा हँसता था। अम्मा, जब दिखता ही नहीं, तो दीया क्यों? अम्मा बस मुस्कुरा देतीं।" },
+    { "narration": "एक रात भयानक तूफ़ान आया। हीरा अपनी नन्ही बेटी के साथ, बीच नदी में फँस गया।" },
+    { "narration": "चारों ओर अँधेरा था। बेटी रो पड़ी। बाबा, हमारा घर किधर है?" },
+    { "narration": "तभी दूर एक नन्ही सी लौ चमकी! तूफ़ान में अम्मा, आँचल से दीया बचाए खड़ी थीं।" },
+    { "narration": "उसी लौ के सहारे नाव किनारे लगी। हीरा रोते हुए अम्मा के पैरों में गिर पड़ा।" },
+    { "narration": "अम्मा बोलीं, मेरा बेटा भी ऐसी ही रात में खो गया था। तब किनारे पर कोई दीया नहीं था।" },
+    { "narration": "अब उस घाट पर हर रात सौ दीये जलते हैं। एक दीया, किसी और के लिए भी जलाइए।" }
+  ],
+  "end_text": "एक दीया, किसी के लिए",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [ {"kind":"shimmer","seg":0,"at":0.2}, {"kind":"bell","seg":0,"at":3.2,"gain":0.7}, {"kind":"whoosh","seg":1,"at":-0.4}, {"kind":"boom","seg":2,"at":0.3,"gain":1.2}, {"kind":"rain","seg":2}, {"kind":"boom","seg":2,"at":3.6}, {"kind":"rain","seg":3}, {"kind":"boom","seg":3,"at":0.4,"gain":0.8}, {"kind":"rain","seg":4,"gain":0.8}, {"kind":"shimmer","seg":4,"at":0.8,"gain":1.2}, {"kind":"bell","seg":4,"at":0.8}, {"kind":"boom","seg":4,"at":4.2,"gain":0.7}, {"kind":"rain","seg":5,"gain":0.4}, {"kind":"bell","seg":6,"gain":0.6}, {"kind":"whoosh","seg":7,"at":-0.3}, {"kind":"shimmer","seg":7,"at":0.4}, {"kind":"bell","seg":7,"at":3.4,"gain":1.1}, {"kind":"bell","seg":8} ],
+  "caption": "अम्मा देख नहीं सकती थीं, फिर भी हर रात नदी किनारे एक दीया जलाती थीं। 🪔\nएक तूफ़ानी रात ने पूरे गाँव को बता दिया कि वो दीया किसके लिए था। आपकी ज़िंदगी में ऐसा दीया किसने जलाया? कमेंट में उनका नाम लिखिए।",
+  "youtube_title": "अंधी अम्मा हर रात दीया क्यों जलाती थीं? | दिल छू लेने वाली कहानी",
+  "summary": "Blind old Amma lights a lamp on the river ghat every night and the boatman Heera laughs at her, until a storm traps him and his little daughter on the dark river and her lamp guides them home; she lost her own son on a night when no lamp was burning, and now the whole ghat glows with a hundred lamps."
+}
