@@ -1,0 +1,20 @@
+{
+  "title": "वामन अवतार: तीन पग भूमि",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "बस तीन क़दम ज़मीन?",
+  "scenes": [
+    { "narration": "एक नन्हे बालक ने सिर्फ़ तीन क़दम ज़मीन माँगी। फिर पूरी सृष्टि छोटी क्यों पड़ गई?" },
+    { "narration": "राजा बलि ने तीनों लोक जीत लिए थे। वो इतने बड़े दानी थे, कि किसी को खाली हाथ नहीं लौटाते थे।" },
+    { "narration": "एक दिन उनके यज्ञ में छाता लिए नन्हे वामन आए। बोले, मुझे बस तीन पग भूमि चाहिए।" },
+    { "narration": "गुरु शुक्राचार्य ने रोका, ये तो स्वयं विष्णु हैं! पर बलि बोले, मैं अपना वचन नहीं तोड़ूँगा।" },
+    { "narration": "संकल्प का जल गिरते ही, वामन बढ़ने लगे। एक पग में धरती, दूसरे में पूरा आकाश नाप लिया!" },
+    { "narration": "अब तीसरा पग कहाँ रखूँ? बलि ने मुकुट उतारा और कहा, प्रभु, मेरे सिर पर।" },
+    { "narration": "भगवान ने उन्हें सुतल लोक दिया, और खुद उनके द्वारपाल बन गए। जो वचन निभाता है, भगवान उसका द्वार नहीं छोड़ते।" }
+  ],
+  "end_text": "जय वामन देव",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [ {"kind":"boom","seg":0,"at":0.5}, {"kind":"shimmer","seg":0,"at":3.6}, {"kind":"whoosh","seg":1,"at":-0.4}, {"kind":"bell","seg":2}, {"kind":"whoosh","seg":3,"at":-0.3}, {"kind":"shimmer","seg":4,"gain":0.8}, {"kind":"boom","seg":4,"at":1.3}, {"kind":"boom","seg":4,"at":3.2,"gain":1.2}, {"kind":"bell","seg":4,"at":3.3,"gain":1.2}, {"kind":"boom","seg":5,"at":0.2,"gain":0.6}, {"kind":"bell","seg":5,"at":4.6,"gain":1.2}, {"kind":"shimmer","seg":6}, {"kind":"bell","seg":7} ],
+  "caption": "एक नन्हे ब्राह्मण ने राजा बलि से बस तीन पग भूमि माँगी, और दो पग में ही धरती-आकाश नाप लिए। 🙏\nराजा बलि ने तीसरे पग के लिए अपना सिर झुका दिया। आप होते तो क्या वचन निभाते? कमेंट में बताइए।",
+  "youtube_title": "तीन पग में नाप ली पूरी सृष्टि! | वामन अवतार और राजा बलि की कथा",
+  "summary": "Vamana, the dwarf form of Vishnu, asks King Bali for three paces of land, covers earth and sky in two, and Bali offers his own head for the third; Vishnu gives him Sutala and guards his gate."
+}

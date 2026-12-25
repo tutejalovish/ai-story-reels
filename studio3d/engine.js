@@ -52,9 +52,19 @@ export function glow(color, size, opacity = 1) {
   s.scale.setScalar(size); return s;
 }
 
+export function crownMesh(R = 0.215, tall = false) {
+    const k = tall ? 1.75 : 1, c = new THREE.Group(); const G = gold();
+    mesh(lathe([[R * 0.86, 0], [R * 0.93, R * 0.1], [R * 0.86, R * 0.2], [R * 0.8, R * 0.42 * k], [R * 0.55, R * 0.75 * k], [R * 0.3, R * 0.95 * k], [R * 0.12, R * 1.08 * k], [0.001, R * 1.2 * k]]), G, 0, 0, 0, c);
+    const gem = [0xd81e3c, 0x18a878, 0x2a62e0]; for (let i = -3; i <= 3; i++) { const a = i * 0.36; mesh(sph(R * 0.075, 12, 8), new THREE.MeshStandardMaterial({ color: gem[(i + 3) % 3], roughness: 0.1, emissive: gem[(i + 3) % 3], emissiveIntensity: 0.4 }), Math.sin(a) * R * 0.93, R * 0.1, Math.cos(a) * R * 0.93, c); }
+    const pl = mesh(new THREE.ConeGeometry(R * 0.3, R * 0.75 * k, 4), G, 0, R * 0.42 * k, R * 0.75, c); pl.scale.z = 0.25; pl.rotation.x = -0.25;
+    mesh(sph(R * 0.1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xd81e3c, emissive: 0xd81e3c, emissiveIntensity: 0.6, roughness: 0.1 }), 0, R * 0.36 * k, R * 0.86, c);
+    return c;
+}
+
 /**
  * Character. o: { child, skin, hair, cloth, cloth2, bare, female, veil, crown(0|1|2), beard, topknot, bun, arms4, tilak, height }
- * Methods: hand(i, x, y, z) in torso space, foot(i, x, y, z), face({smile, brow, blink, open, lx, ly}), head/torso groups for rotation.
+ * dhoti: wrapped legs instead of a skirt, so knees can bend and a leg can lift. sashR: sash thickness (0.01 = sacred thread).
+ * Methods: hand(i, x, y, z) in torso space, fist(i, k), three(i), cross(), kneel(), foot(i, x, y, z, rot, kneeHint), face({smile, brow, blink, open, lx, ly}), head/torso groups for rotation.
  */
 export function makeChar(o = {}) {
   const C = { child: false, skin: 0xc98a5b, hair: 0x1c1210, cloth: 0xe8a020, cloth2: 0xb0281c, bare: true, female: false, ...o };
@@ -73,8 +83,8 @@ export function makeChar(o = {}) {
   mesh(new THREE.CylinderGeometry(R * 0.3, R * 0.36, 0.14, 20), skin, 0, tor + 0.03, 0, torso);
   // Sash, belt, necklace
   if (C.sash !== false) {
-    const pts = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2; pts.push(V(Math.cos(a) * w * 1.04, tor * 0.52 + Math.cos(a) * tor * 0.4, Math.sin(a) * w * 0.82)); }
-    const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 60, 0.028, 8, true); mesh(tg, C.bare ? cloth2 : cloth, 0, 0, 0, torso);
+    const pts = []; for (let i = 0; i <= 40; i++) { const a = (i / 40) * Math.PI * 2; pts.push(V(Math.cos(a) * w * (1.04 - 0.17 * Math.cos(a) ** 2), tor * 0.52 + Math.cos(a) * tor * 0.4, Math.sin(a) * w * 0.82)); }
+    const tg = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 60, C.sashR || 0.028, 8, true); mesh(tg, C.bare ? cloth2 : cloth, 0, 0, 0, torso);
   }
   const belt = mesh(new THREE.TorusGeometry(w * 0.83, 0.022, 10, 40), G, 0, 0, 0, torso); belt.rotation.x = Math.PI / 2; belt.scale.y = 0.78;
   if (C.jewel !== false) for (const [r, y, th] of [[0.62, 0.9, 0.014], [0.78, 0.8, 0.012]]) {
@@ -82,11 +92,12 @@ export function makeChar(o = {}) {
   }
   if (C.garland) { const f = mat(0xffffff), f2 = mat(0xe2552b); for (let i = 0; i <= 34; i++) { const a = (i / 34) * Math.PI - Math.PI, x = Math.cos(a) * w * 0.72, y = tor * 0.95 + Math.sin(a) * tor * 1.25; mesh(sph(0.026, 8, 6), i % 4 ? f : f2, x, y, w * 0.78 + 0.03 - Math.max(0, (y - tor * 0.7)) * 0.35, torso); } }
   // Lower cloth with pleats
-  const len = C.robe ?? (C.female ? leg * 0.97 : C.child ? leg * 0.62 : leg * 0.86);
-  const sk = lathe([[w * 0.8, 0.03], [w * 0.98, -len * 0.15], [w * 1.12, -len * 0.5], [w * (C.female ? 1.55 : 1.22), -len]], 72);
+  const len = C.robe ?? (C.dhoti ? leg * 0.24 : C.female ? leg * 0.97 : C.child ? leg * 0.62 : leg * 0.86);
+  const sk = lathe([[w * 0.8, 0.03], [w * (C.dhoti ? 1.06 : 0.98), -len * 0.15], [w * (C.dhoti ? 1.2 : 1.12), -len * 0.5], [w * (C.female ? 1.55 : 1.22), -len]], 72);
   const sp = sk.attributes.position; for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), z = sp.getZ(i), y = sp.getY(i), a = Math.atan2(z, x), k = 1 + Math.sin(a * 16) * 0.035 * clamp(-y / len); sp.setX(i, x * k); sp.setZ(i, z * k * 1.0); }
   sk.computeVertexNormals(); const skirt = mesh(sk, cloth, 0, 0, 0, body);
-  const hem = mesh(new THREE.TorusGeometry(w * (C.female ? 1.55 : 1.22), 0.014, 8, 60), G, 0, -len, 0, body); hem.rotation.x = Math.PI / 2; hem.scale.y = 1.0;
+  const hem = mesh(new THREE.TorusGeometry(w * (C.female ? 1.55 : C.dhoti ? 1.12 : 1.22), 0.014, 8, 60), G, 0, -len, 0, body); hem.rotation.x = Math.PI / 2; hem.scale.y = 1.0; if (C.dhoti) hem.visible = false;
+  let panel; if (C.dhoti) { const pw = w * 0.62, pl = leg * 0.62, pg = new THREE.PlaneGeometry(pw, pl, 40, 6), q = pg.attributes.position; for (let i = 0; i < q.count; i++) { const f = 0.5 - q.getY(i) / pl; q.setZ(i, Math.sin(q.getX(i) / pw * 38) * 0.01 + Math.min(1, f * 6) * w * 0.24 - Math.abs(q.getX(i)) * 0.25); q.setX(i, q.getX(i) * (0.75 + f * 0.4)); } pg.computeVertexNormals(); panel = new THREE.Group(); panel.position.set(0, -0.012, w * 1.0); mesh(pg, cloth2, 0, -pl / 2, 0, panel); mesh(new THREE.BoxGeometry(pw * 1.12, 0.018, 0.012), G, 0, -pl, 0.02, panel); body.add(panel); }
   // Head
   torso.add(head); head.position.y = tor + (C.child ? 0.075 : 0.05); const H = new THREE.Group(); H.position.y = R * 0.86; head.add(H);
   const hg = sph(R, 48, 36); const hp = hg.attributes.position;
@@ -127,12 +138,8 @@ export function makeChar(o = {}) {
   if (C.beard) { const b = mesh(sph(R * 0.62, 24, 18), hair, 0, -R * 0.95, R * 0.42, H); b.scale.set(0.95, 1.05, 0.6); for (const s of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(R * 0.06, R * 0.22, 4, 8), hair, s * R * 0.15, -R * 0.37, R * 0.95, H); m.rotation.z = s * 1.15; } }
   if (C.moustache) for (const s of [-1, 1]) { const m = mesh(new THREE.CapsuleGeometry(R * 0.055, R * 0.24, 4, 8), hair, s * R * 0.17, -R * 0.36, R * 0.93, H); m.rotation.z = s * 1.3; }
   if (C.veil) { const v = mesh(new THREE.SphereGeometry(R * 1.2, 40, 24, 0, Math.PI * 2, 0, 1.75), cloth, 0, 0, -R * 0.1, H); v.rotation.x = -0.85; const d = mesh(new THREE.CapsuleGeometry(R * 0.9, tor * 0.75, 8, 24), cloth, 0, -R * 1.7, -R * 0.62, H); d.scale.z = 0.42; }
-  if (C.crown) {
-    const k = C.crown === 2 ? 1.75 : 1, c = new THREE.Group(); c.position.set(0, R * 0.62, -R * 0.08); c.rotation.x = -0.12; H.add(c);
-    mesh(lathe([[R * 0.86, 0], [R * 0.93, R * 0.1], [R * 0.86, R * 0.2], [R * 0.8, R * 0.42 * k], [R * 0.55, R * 0.75 * k], [R * 0.3, R * 0.95 * k], [R * 0.12, R * 1.08 * k], [0.001, R * 1.2 * k]]), G, 0, 0, 0, c);
-    const gem = [0xd81e3c, 0x18a878, 0x2a62e0]; for (let i = -3; i <= 3; i++) { const a = i * 0.36; mesh(sph(R * 0.075, 12, 8), new THREE.MeshStandardMaterial({ color: gem[(i + 3) % 3], roughness: 0.1, emissive: gem[(i + 3) % 3], emissiveIntensity: 0.4 }), Math.sin(a) * R * 0.93, R * 0.1, Math.cos(a) * R * 0.93, c); }
-    const pl = mesh(new THREE.ConeGeometry(R * 0.3, R * 0.75 * k, 4), G, 0, R * 0.42 * k, R * 0.75, c); pl.scale.z = 0.25; pl.rotation.x = -0.25;
-    mesh(sph(R * 0.1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xd81e3c, emissive: 0xd81e3c, emissiveIntensity: 0.6, roughness: 0.1 }), 0, R * 0.36 * k, R * 0.86, c);
+  let crown; if (C.crown) {
+    crown = crownMesh(R, C.crown === 2); crown.position.set(0, R * 0.62, -R * 0.08); crown.rotation.x = -0.12; H.add(crown);
   }
   if (C.feather) { const f = mesh(sph(R * 0.2, 16, 12), mat(0x0d8f6a), R * 0.5, R * 1.5, 0, H); f.scale.set(0.8, 1.4, 0.15); const g2 = mesh(sph(R * 0.1, 12, 8), mat(0x1b3fd0, { emissive: 0x1b3fd0 }), R * 0.5, R * 1.58, R * 0.03, H); g2.scale.z = 0.3; }
   // Limbs
@@ -142,15 +149,26 @@ export function makeChar(o = {}) {
   for (let i = 0; i < nA; i++) {
     const s = i % 2 ? 1 : -1, back = i > 1, L = limb(ar, skin, torso), hnd = new THREE.Group(); torso.add(hnd);
     const pm = mesh(sph(ar * 1.12, 16, 12), skin, 0, ar * 0.5, 0, hnd); pm.scale.set(0.85, 1.25, 0.6);
-    for (let f = -1.5; f <= 1.5; f++) mesh(new THREE.CapsuleGeometry(ar * 0.25, ar * 0.95, 3, 8), skin, f * ar * 0.44, ar * 1.9 - Math.abs(f) * ar * 0.12, 0, hnd);
+    const fing = []; for (let f = -1.5; f <= 1.5; f++) fing.push(mesh(new THREE.CapsuleGeometry(ar * 0.25, ar * 0.95, 3, 8), skin, f * ar * 0.44, ar * 1.9 - Math.abs(f) * ar * 0.12, 0, hnd));
     const th = mesh(new THREE.CapsuleGeometry(ar * 0.27, ar * 0.7, 3, 8), skin, -s * ar * 1.0, ar * 0.75, ar * 0.1, hnd); th.rotation.z = s * 0.6;
     const bang = C.jewel !== false ? mesh(new THREE.TorusGeometry(ar * 0.98, ar * 0.2, 8, 20), G, 0, 0, 0, torso) : null;
     if (!C.bare && !back) { L.sl = mesh(cyl.clone(), cloth2, 0, 0, 0, torso); L.sl.scale.set(ar * 1.3, 1, ar * 1.3); }
-    arms.push({ s, back, ...L, hnd, bang, sh: V(s * w * (back ? 0.86 : 1.0), tor * (back ? 0.88 : 0.82), back ? -0.05 : 0) });
+    arms.push({ s, back, ...L, hnd, fing, th, bang, sh: V(s * w * (back ? 0.86 : 1.0), tor * (back ? 0.88 : 0.82), back ? -0.05 : 0) });
   }
-  const legs = [-1, 1].map((s) => { const L = limb(lr, skin, body); L.a.material = L.j0.material = L.j1.material = cloth; const f = mesh(sph(lr * 1.1, 18, 12), skin, 0, 0, 0, body); f.scale.set(0.85, 0.6, 1.6); return { s, ...L, f, hip: V(s * w * 0.46, -0.03, 0) }; });
+  const legs = [-1, 1].map((s) => {
+    const L = limb(C.dhoti ? lr * 1.5 : lr, skin, body); L.a.material = L.j0.material = L.j1.material = cloth; const f = new THREE.Group(); body.add(f);
+    const fm = mesh(sph(lr * 1.1, 18, 12), skin, 0, 0, 0, f); fm.scale.set(0.85, 0.6, 1.6);
+    if (C.dhoti) {
+      L.b.scale.set(lr * 0.78, 1, lr * 0.78); L.c = mesh(new THREE.CylinderGeometry(lr * 1.42, lr * 1.12, 1, 18), cloth, 0, 0, 0, body); L.cuff = mesh(new THREE.TorusGeometry(lr * 1.12, lr * 0.13, 8, 24), G, 0, 0, 0, body);
+      for (let i = 0; i < 5; i++) mesh(sph(lr * (i ? 0.24 : 0.32), 10, 8), skin, -s * lr * (0.62 - i * 0.33), -lr * 0.22, lr * (1.62 - i * i * 0.05), f);
+    }
+    if (C.female) for (const m of [L.a, L.b, L.j0, L.j1]) m.visible = false; // the long skirt covers the legs
+    return { s, ...L, f, hip: V(s * w * 0.46, -0.03, 0) };
+  });
+  const bone = C.dhoti ? (leg - 0.03 - lr * 0.7) * 0.507 : leg * 0.475;
+  const curl = (f, j, k) => { const o = j - 1.5; f.rotation.set(k * 2.1, 0, 0); f.position.set(o * ar * 0.44, lerp(ar * 1.9 - Math.abs(o) * ar * 0.12, ar * 1.25, k), k * ar * 0.55); f.scale.set(1, 1, 1); };
   const api = {
-    root, body, torso, head, H, R, w, leg, tor, skirt, hem, C,
+    root, body, torso, head, H, R, w, leg, tor, skirt, hem, C, crown, panel, arms, legs,
     hand(i, x, y, z, rot) {
       const A = arms[i], p = V(x, y, z), e = joint(A.sh, p, aL, aL, V(A.s * 0.9, -0.75, A.back ? -0.2 : -0.35));
       place(A.a, A.sh, e); place(A.b, e, p); A.j0.position.copy(A.sh); A.j1.position.copy(e); A.hnd.position.copy(p);
@@ -158,7 +176,16 @@ export function makeChar(o = {}) {
       if (A.bang) { A.bang.position.copy(p).lerp(e, 0.12); A.bang.quaternion.setFromUnitVectors(V(0, 0, 1), p.clone().sub(e).normalize()); }
       if (A.sl) { place(A.sl, A.sh, A.sh.clone().lerp(e, 0.7)); } return api;
     },
-    foot(i, x, y, z) { const L = legs[i], p = V(x, y - leg + lr * 0.7, z), k = joint(L.hip, p, leg * 0.475, leg * 0.475, V(L.s * 0.1, 0, 1)); place(L.a, L.hip, k); place(L.b, k, p); L.j0.position.copy(L.hip); L.j1.position.copy(k); L.f.position.copy(p).add(V(0, -lr * 0.15, lr * 0.75)); return api; },
+    foot(i, x, y, z, rot, hint) {
+      const L = legs[i], p = V(x, y - leg + lr * 0.7, z), k = joint(L.hip, p, bone, bone, hint ? V(...hint) : V(L.s * 0.1, 0, 1)); place(L.a, L.hip, k); place(L.b, k, p); L.j0.position.copy(L.hip); L.j1.position.copy(k); L.f.position.copy(p); L.f.rotation.set(...(rot || [0, 0, 0])); L.f.translateY(-lr * 0.15); L.f.translateZ(lr * 0.75);
+      if (L.c) { const e = k.clone().lerp(p, 0.78); place(L.c, e, k); L.cuff.position.copy(e); L.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), p.clone().sub(k).normalize()); } return api;
+    },
+    fist(i, k = 1) { arms[i].fing.forEach((f, j) => { curl(f, j, k); }); return api; },
+    three(i) { arms[i].fing.forEach((f, j) => { const out = arms[i].s > 0 ? 3 : 0; curl(f, j, j === out ? 1 : 0); if (j !== out) { f.scale.set(1, 1.25, 1); f.rotation.z = -(j - 1.5) * 0.14; f.position.x = (j - 1.5) * ar * 0.56; } }); arms[i].th.rotation.z = -arms[i].s * 0.75; arms[i].th.position.set(-arms[i].s * ar * 0.35, ar * 0.8, ar * 0.65); return api; },
+    /** Sit cross-legged on the ground. */
+    cross() { const d = leg - lr * 1.7; body.position.y = leg - d; for (const i of [0, 1]) { const s = i ? 1 : -1; api.foot(i, -s * w * 0.35, d + lr * 0.1 + i * lr * 0.5, leg * (0.4 + i * 0.12), [0, -s * 1.2, 0], [s * 1.6, 0.25, 0.5]); } if (panel) panel.visible = false; return api; },
+    /** Kneel, sitting back on the heels by k (0 upright, 1 low). */
+    kneel(k = 0.5) { const hy = leg * lerp(0.53, 0.36, k); body.position.y = hy; for (const i of [0, 1]) api.foot(i, (i ? 1 : -1) * w * 0.55, leg - hy + lr * 0.35, -leg * lerp(0.42, 0.3, k), [1.2, 0, 0], [(i ? 1 : -1) * 0.12, -0.55, 1]); if (panel) panel.visible = false; return api; },
     face({ smile: sm = 0.6, brow = 0, blink = 0, open = 0, lx = 0, ly = 0 } = {}) {
       smile.visible = sm >= 0 && open < 0.15; sad.visible = sm < 0 && open < 0.15; mouth.visible = open >= 0.15; smile.scale.set(0.85 + Math.abs(sm) * 0.5, 0.4 + Math.abs(sm) * 0.8, 1); mouth.scale.set(1, 0.35 + open * 0.8, 0.5);
       for (const e of eyes) { e.ball.rotation.set(-ly * 0.5, lx * 0.5, 0); e.lid.rotation.x = lerp(-0.72, 0.95, blink); e.br.rotation.z = Math.PI / 2 + e.s * brow * -0.42; e.br.position.y = R * (0.42 + Math.max(0, brow) * 0.05); } return api;
@@ -250,6 +277,74 @@ export function conch() { const g = new THREE.Group(), m = mat(0xfff1dc, { rim: 
 export function chakra() { const g = new THREE.Group(), G = gold(); G.emissiveIntensity = 1.6; mesh(new THREE.TorusGeometry(0.13, 0.018, 8, 40), G, 0, 0, 0, g); for (let i = 0; i < 12; i++) { const h = new THREE.Group(); h.rotation.z = i / 12 * 6.283; const s = mesh(new THREE.ConeGeometry(0.024, 0.07, 4), G, 0, 0.175, 0, h); s.scale.z = 0.4; if (i % 2) mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.13, 6), G, 0, 0.065, 0, h); g.add(h); } mesh(sph(0.03), G, 0, 0, 0, g); g.add(glow(0xffc040, 0.75, 0.7)); return g; }
 export function gada() { const g = new THREE.Group(), G = gold(); mesh(new THREE.CylinderGeometry(0.02, 0.026, 0.62, 12), G, 0, 0, 0, g); mesh(lathe([[0.001, 0], [0.07, 0.03], [0.12, 0.12], [0.1, 0.21], [0.04, 0.27], [0.001, 0.33]], 24), G, 0, 0.28, 0, g); return g; }
 export function veena() { const g = new THREE.Group(), w = mat(0x9a5524, { roughness: 0.35 }), G = gold(); mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.05, 14), w, 0, 0, 0, g); mesh(sph(0.15), w, 0, -0.45, -0.05, g); mesh(sph(0.12), w, 0, 0.4, -0.07, g); mesh(sph(0.045), G, 0, 0.55, 0, g); for (let i = 0; i < 3; i++) mesh(new THREE.CylinderGeometry(0.003, 0.003, 1, 4), G, (i - 1) * 0.014, 0, 0.034, g); return g; }
+
+// ---------- Props and sets added for the Vamana story ----------
+/** Large detailed foot, sole at y = 0, ankle near the origin, toes towards +z, shin and dhoti hem going up. s = 1 right foot. */
+export function bigFoot(skinColor = 0x4f86cf, clothColor = 0xffc21a, s = 1) {
+  const g = new THREE.Group(), sk = mat(skinColor, { roughness: 0.5, rim: 0.7, rimColor: 0xcfe6ff }), G = gold(), nail = mat(new THREE.Color(skinColor).lerp(new THREE.Color(0xffe8f0), 0.65).getHex(), { roughness: 0.2 });
+  const st = new THREE.CatmullRomCurve3([[-0.365, 0.01, 0.05], [-0.34, 0.09, 0.15], [-0.25, 0.135, 0.25], [-0.12, 0.14, 0.31], [0, 0.14, 0.3], [0.12, 0.15, 0.245], [0.28, 0.178, 0.17], [0.42, 0.2, 0.125], [0.52, 0.19, 0.095], [0.57, 0.14, 0.07], [0.585, 0.01, 0.04]].map((p) => V(...p))).getPoints(48), n = 28, pos = [], idx = [];
+  st.forEach((p) => { for (let j = 0; j <= n; j++) { const a = (j / n) * 6.283, c = Math.cos(a), q = Math.sin(a), x = Math.sign(c) * Math.pow(Math.abs(c), 0.8) * p.y; const arch = q < 0 ? 0.028 * Math.exp(-Math.pow((p.x - 0.08) / 0.14, 2)) : 0; pos.push(x + s * 0.02 * Math.sin(p.x * 3), q > 0 ? 0.045 + q * (p.z - 0.045) : 0.045 + q * 0.045 + arch, p.x); } });
+  for (let i = 0; i < st.length - 1; i++) for (let j = 0; j < n; j++) { const a = i * (n + 1) + j, b = a + n + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); sk.side = THREE.DoubleSide; mesh(geo, sk, 0, 0, 0, g);
+  [[-0.135, 0.6, 0.066], [-0.04, 0.625, 0.047], [0.04, 0.605, 0.044], [0.11, 0.57, 0.041], [0.17, 0.52, 0.038]].forEach(([x, z, r]) => { const t = mesh(new THREE.CapsuleGeometry(r, 0.1, 8, 16), sk, s * x, r * 0.95, z - 0.02, g); t.rotation.x = Math.PI / 2; const nl = mesh(sph(r * 0.62, 14, 10), nail, s * x, r * 1.6, z + r * 0.75 + 0.01, g); nl.scale.set(1, 0.35, 1); nl.rotation.x = 0.35; });
+  const sh = mesh(lathe([[0.135, 0], [0.13, 0.12], [0.125, 0.24], [0.14, 0.42], [0.185, 0.75], [0.21, 1.05], [0.2, 1.5], [0.2, 4]], 36), sk, 0, 0.14, -0.14, g); sh.scale.z = 1.05;
+  const an = new THREE.Group(); an.position.set(0, 0.37, -0.13); an.rotation.x = 0.12; g.add(an); for (const [y, r] of [[0, 0.03], [0.055, 0.016]]) { const t = mesh(new THREE.TorusGeometry(0.15, r, 12, 48), G, 0, y, 0, an); t.rotation.x = Math.PI / 2; } for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; mesh(sph(0.021, 10, 8), G, Math.cos(a) * 0.17, -0.04, Math.sin(a) * 0.17, an); }
+  const cl = mat(clothColor, { side: THREE.DoubleSide, roughness: 0.7 }), cg = lathe([[0.27, 0], [0.31, 0.5], [0.42, 3.4]], 90), cp = cg.attributes.position; for (let i = 0; i < cp.count; i++) { const a = Math.atan2(cp.getZ(i), cp.getX(i)), k = 1 + Math.sin(a * 14) * 0.06; cp.setX(i, cp.getX(i) * k); cp.setZ(i, cp.getZ(i) * k); } cg.computeVertexNormals(); mesh(cg, cl, 0, 1.3, -0.14, g); const hm = mesh(new THREE.TorusGeometry(0.275, 0.03, 8, 60), G, 0, 1.31, -0.14, g); hm.rotation.x = Math.PI / 2;
+  // Auspicious marks on the sole: wheel and lotus
+  const mk = new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xffa030, emissiveIntensity: 0.9, side: THREE.DoubleSide }), w = new THREE.Group(); w.position.set(0, -0.004, 0.38); w.rotation.x = Math.PI / 2; g.add(w); mesh(new THREE.TorusGeometry(0.095, 0.009, 6, 40), mk, 0, 0, 0, w); mesh(new THREE.TorusGeometry(0.03, 0.007, 6, 24), mk, 0, 0, 0, w); for (let i = 0; i < 8; i++) { const h = new THREE.Group(); h.rotation.z = i / 8 * 6.283; mesh(new THREE.BoxGeometry(0.007, 0.065, 0.008), mk, 0, 0.062, 0, h); w.add(h); }
+  const lt = new THREE.Group(); lt.position.set(0, -0.002, -0.2); lt.rotation.x = Math.PI / 2; g.add(lt); for (let i = 0; i < 8; i++) { const h = new THREE.Group(); h.rotation.z = i / 8 * 6.283; const p = mesh(sph(0.03, 10, 8), mk, 0, 0.05, 0, h); p.scale.set(0.55, 1.2, 0.2); lt.add(h); } return g;
+}
+/** Layered flame with sparks; tick(t). */
+export function fire(size = 1, light = 9) {
+  const g = new THREE.Group(), R = rng(12), a = []; for (let i = 0; i < 26; i++) { const s = glow(0xffa030, 0.5); g.add(s); a.push({ s, p: R(), v: 0.8 + R() * 0.7, x: (R() - 0.5) * 0.36, z: (R() - 0.5) * 0.3, k: i > 21 }); }
+  const cone = [0xff7a18, 0xffb32a, 0xffe890].map((c, i) => { const m = mesh(lathe([[0.001, 0], [0.14, 0.06], [0.17, 0.16], [0.12, 0.34], [0.05, 0.52], [0.001, 0.68]], 20), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }), 0, 0, 0, g); m.scale.setScalar(1.25 - i * 0.34); m.castShadow = false; return m; });
+  const l = new THREE.PointLight(0xff9030, light, 9, 1.5); l.position.y = 0.6; if (light) g.add(l); const c0 = new THREE.Color(0xffd860), c1 = new THREE.Color(0xe03808);
+  g.tick = (t) => { a.forEach((q) => { const u = (q.p + t * q.v) % 1; q.s.position.set(q.x * (1 - u * 0.7) + Math.sin(t * 6 + q.p * 30) * 0.05 * u, u * (q.k ? 1.7 : 0.85), q.z * (1 - u)); q.s.scale.setScalar(q.k ? 0.09 : 0.5 * (1 - u) + 0.08); q.s.material.color.copy(c0).lerp(c1, u); q.s.material.opacity = 0.75 * (1 - u); }); cone.forEach((m, i) => { const k = 1.25 - i * 0.34; m.scale.set(k * (1 + Math.sin(t * 11 + i) * 0.08), k * (1 + Math.sin(t * 15 + i * 2) * 0.16), k); m.rotation.z = Math.sin(t * 7 + i * 1.7) * 0.1; }); l.intensity = light * (1 + Math.sin(t * 17) * 0.1 + Math.sin(t * 29) * 0.08); }; g.scale.setScalar(size); g.tick(0); return g;
+}
+/** Hanging marigold string between two points. */
+export function marigolds(a, b, sag = 0.3, n = 26, colors = [0xff8a10, 0xffc21a]) {
+  const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.052, 1), mat(0xffffff, { roughness: 0.9, rim: 0.3 }), n), d = new THREE.Object3D(), c = new THREE.Color(); for (let i = 0; i < n; i++) { const u = i / (n - 1); d.position.copy(a).lerp(b, u); d.position.y -= sag * 4 * u * (1 - u); d.rotation.set(i, i * 2, 0); d.scale.setScalar(0.9 + (i % 3) * 0.12); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, c.set(colors[Math.floor(i / 3) % colors.length])); } im.castShadow = true; return im;
+}
+/** Yajna pavilion with striped canopy, garlands, stepped brick altar and fire; tick(t). */
+export function mandap(w = 2.1, d = 1.6, h = 2.7) {
+  const g = new THREE.Group(), post = mat(0xd9a04a, { roughness: 0.6 }), red = mat(0xc0341c), G = gold(), P = [[-w, d], [w, d], [w, -d], [-w, -d]];
+  for (const [x, z] of P) { mesh(new THREE.CylinderGeometry(0.075, 0.095, h, 16), post, x, h / 2, z, g); for (let i = 0; i < 5; i++) { const t = mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 20), i % 2 ? G : red, x, 0.3 + i * h * 0.2, z, g); t.rotation.x = Math.PI / 2; } mesh(sph(0.13), mat(0xb8672c), x, 0.12, z + 0.2, g); }
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 8; const x = cv.getContext('2d'); for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#fff0d0' : '#f07a18'; x.fillRect(i * 32, 0, 32, 8); } const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const cm = new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.85, emissive: 0x502408, emissiveIntensity: 0.5 });
+  const o = 0.22, top = [0, h + 1.0, 0]; P.forEach((p, i) => { const q = P[(i + 1) % 4], a = [p[0] + Math.sign(p[0]) * o, h, p[1] + Math.sign(p[1]) * o], b = [q[0] + Math.sign(q[0]) * o, h, q[1] + Math.sign(q[1]) * o], ge = new THREE.BufferGeometry(), v = [], uv = [], ix = [], N = 32, M = 6; for (let r = 0; r <= M; r++) for (let c = 0; c <= N; c++) { const u = c / N, k = r / M, e = [0, 1, 2].map((j) => lerp(lerp(a[j], b[j], u), top[j], k)); e[1] -= Math.sin(k * Math.PI) * 0.16; v.push(...e); uv.push(u, 0.5); } for (let r = 0; r < M; r++) for (let c = 0; c < N; c++) { const s = r * (N + 1) + c; ix.push(s, s + 1, s + N + 1, s + 1, s + N + 2, s + N + 1); }
+    for (let c = 0; c < N; c++) { const s = v.length / 3; for (const e of [0, 0.5, 1]) { const u = (c + e) / N; v.push(lerp(a[0], b[0], u), h + 0.01, lerp(a[2], b[2], u), lerp(a[0], b[0], u), h - (e === 0.5 ? 0.24 : 0.12), lerp(a[2], b[2], u)); uv.push((c + 0.5) / N, 0.5, (c + 0.5) / N, 0.5); } ix.push(s, s + 1, s + 2, s + 2, s + 1, s + 3, s + 2, s + 3, s + 4, s + 4, s + 3, s + 5); }
+    ge.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); ge.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(ix); ge.computeVertexNormals(); mesh(ge, cm, 0, 0, 0, g); g.add(marigolds(V(p[0], h - 0.12, p[1]), V((p[0] + q[0]) / 2, h - 0.12, (p[1] + q[1]) / 2), 0.32, 20), marigolds(V((p[0] + q[0]) / 2, h - 0.12, (p[1] + q[1]) / 2), V(q[0], h - 0.12, q[1]), 0.32, 20)); });
+  mesh(lathe([[0.001, 0], [0.12, 0.02], [0.14, 0.1], [0.06, 0.2], [0.09, 0.28], [0.03, 0.38], [0.001, 0.55]], 24), G, 0, h + 0.92, 0, g);
+  const br = [0xa8482a, 0xc8643a, 0xe0a060]; br.forEach((c, i) => mesh(new THREE.BoxGeometry(1.5 - i * 0.3, 0.14, 1.3 - i * 0.26), mat(c, { roughness: 0.9 }), 0, 0.07 + i * 0.14, 0, g)); mesh(new THREE.BoxGeometry(0.66, 0.02, 0.54), mat(0x1c0c06, { rim: 0 }), 0, 0.425, 0, g); for (let i = 0; i < 5; i++) { const l = mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.6, 10), mat(0x4a2814), 0, 0.47 + (i % 2) * 0.05, (i - 2) * 0.09, g); l.rotation.set(0, i * 0.7, Math.PI / 2 - 0.12); }
+  const f = fire(1.25); f.position.y = 0.46; g.add(f); g.tick = (t) => f.tick(t); return g;
+}
+export function umbrella() {
+  const g = new THREE.Group(), st = mat(0xb07a38), c = mat(0xf2dca0, { side: THREE.DoubleSide, roughness: 0.85, emissive: 0x60481c, emissiveIntensity: 0.45 }); mesh(new THREE.CylinderGeometry(0.014, 0.016, 1.15, 12), st, 0, 0.42, 0, g); const cg = lathe([[0.001, 0.2], [0.14, 0.175], [0.3, 0.1], [0.42, 0], [0.45, -0.045]], 96), p = cg.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), r = Math.hypot(p.getX(i), p.getZ(i)); p.setY(i, p.getY(i) + Math.abs(Math.sin(a * 8)) * 0.045 * r / 0.45); } cg.computeVertexNormals(); mesh(cg, c, 0, 0.82, 0, g);
+  const rg = mesh(new THREE.TorusGeometry(0.27, 0.012, 6, 48), mat(0xc0341c), 0, 0.945, 0, g); rg.rotation.x = Math.PI / 2; mesh(sph(0.03), st, 0, 1.03, 0, g); for (let i = 0; i < 8; i++) { const h = new THREE.Group(); h.position.y = 0.82; h.rotation.y = i / 8 * 6.283; const r = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.44, 6), st, 0.2, 0.05, 0, h); r.rotation.z = Math.PI / 2 - 0.42; g.add(h); } return g;
+}
+/** Copper water pot with spout towards +x. */
+export function waterPot() {
+  const g = new THREE.Group(), m = mat(0xc8682c, { metalness: 0.6, roughness: 0.28, emissive: 0x401804, rim: 0.6 }); mesh(lathe([[0.001, 0], [0.07, 0.005], [0.13, 0.07], [0.14, 0.13], [0.1, 0.2], [0.055, 0.225], [0.05, 0.26], [0.08, 0.29], [0.075, 0.29], [0.04, 0.25]], 36), m, 0, 0, 0, g); mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.11, 0.12, 0), V(0.2, 0.15, 0), V(0.23, 0.24, 0), V(0.29, 0.27, 0)]), 20, 0.018, 10), m, 0, 0, 0, g); const h = mesh(new THREE.TorusGeometry(0.1, 0.012, 8, 30, Math.PI), m, 0, 0.27, 0, g); h.scale.y = 1.2; return g;
+}
+/** Painted globe with oceans, land and a cloud layer. */
+export function globe(r = 1, seed = 5) {
+  const W = 1024, Hh = 512, mk = (f) => { const c = document.createElement('canvas'); c.width = W; c.height = Hh; const x = c.getContext('2d'), d = x.createImageData(W, Hh); for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) { const a = i / W * 6.283, b = (j / Hh - 0.5) * Math.PI, X = Math.cos(b) * Math.cos(a), Y = Math.sin(b), Z = Math.cos(b) * Math.sin(a); d.data.set(f(X, Y, Z), (j * W + i) * 4); } x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const h = (x, y, z) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7 + seed) * 43758.5453; return v - Math.floor(v); }, ns = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = ease(x - i), v = ease(y - j), w = ease(z - k); const q = (a, b) => lerp(h(i, j + a, k + b), h(i + 1, j + a, k + b), u); return lerp(lerp(q(0, 0), q(1, 0), v), lerp(q(0, 1), q(1, 1), v), w); }, fb = (x, y, z, s) => { let v = 0, a = 0.5; for (let o = 0; o < 5; o++) { v += a * ns(x * s + 9, y * s + 9, z * s + 9); s *= 2.1; a *= 0.5; } return v; };
+  const g = new THREE.Group(), land = mk((x, y, z) => { const e = fb(x, y, z, 1.9), n = fb(x, y, z, 7); if (e < 0.5) { const k = clamp((0.5 - e) * 7); return [lerp(60, 10, k), lerp(170, 62, k), lerp(200, 140, k), 255]; } const k = clamp((e - 0.5) * 6 + (n - 0.5) * 0.9); return [lerp(70, 205, k), lerp(150, 160, k), lerp(62, 92, k), 255]; });
+  g.userData.ball = mesh(sph(r, 96, 64), new THREE.MeshStandardMaterial({ map: land, roughness: 0.65, emissive: 0x0a2038, emissiveIntensity: 0.6 }), 0, 0, 0, g); const cl = mk((x, y, z) => { const k = clamp((fb(x, y * 1.7, z, 3.1) - 0.52) * 6); return [255, 255, 255, k * 225]; }); const cm = mesh(sph(r * 1.012, 96, 64), new THREE.MeshStandardMaterial({ map: cl, transparent: true, roughness: 1, depthWrite: false }), 0, 0, 0, g); cm.castShadow = false; g.userData.clouds = cm;
+  const at = new THREE.Mesh(sph(r * 1.07, 64, 48), new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'varying vec3 n;varying vec3 v;void main(){float k=pow(clamp(dot(n,v)*2.2,0.,1.),1.6);gl_FragColor=vec4(vec3(.35,.7,1.)*k*.9,k);}' })); g.add(at); return g;
+}
+/** Soft coloured band of far glows, like the Milky Way. */
+export function nebula(colors = [0x6a3ad0, 0x1c8ab0, 0xd05a90], seed = 11, n = 26, dist = 70) {
+  const g = new THREE.Group(), R = rng(seed); for (let i = 0; i < n; i++) { const u = i / n - 0.5, s = glow(colors[i % colors.length], 18 + R() * 24, 0.16 + R() * 0.16); s.position.set(u * 70 + (R() - 0.5) * 10, 22 + u * 62 + (R() - 0.5) * 16, -dist); g.add(s); } return g;
+}
+/** Flowing water sheet; tick(t). */
+export function river(color = 0x2f9aa8, w = 60, d = 26) {
+  const ge = new THREE.PlaneGeometry(w, d, 110, 60); ge.rotateX(-Math.PI / 2); const m = mesh(ge, mat(color, { roughness: 0.18, metalness: 0.15, rim: 0.5, rimColor: 0xffe6c0, emissive: color, emissiveIntensity: 0.12 })), p = ge.attributes.position; m.castShadow = false; m.tick = (t) => { for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, Math.sin(x * 1.7 + t * 1.6 + z * 0.6) * 0.05 + Math.sin(z * 2.6 - t * 1.9 + x * 0.4) * 0.05 + Math.sin(x * 4.1 - z * 2.2 + t * 2.4) * 0.02); } p.needsUpdate = true; ge.computeVertexNormals(); }; m.tick(0); return m;
+}
+/** Cluster of glowing crystals. */
+export function crystals(color = 0x30d8c8, n = 7, size = 1, seed = 4) {
+  const g = new THREE.Group(), R = rng(seed), m = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.55, roughness: 0.1, metalness: 0.1, flatShading: true }); for (let i = 0; i < n; i++) { const h = (0.4 + R() * 0.8) * size, r = (0.09 + R() * 0.08) * size, a = R() * 6.283, q = i ? (0.12 + R() * 0.22) * size : 0, c = mesh(new THREE.CylinderGeometry(r, r * 0.8, h, 6), m, Math.cos(a) * q, h / 2, Math.sin(a) * q, g); mesh(new THREE.ConeGeometry(r, r * 2, 6), m, 0, h / 2 + r, 0, c); c.rotation.set(Math.sin(a) * 0.35 * (i ? 1 : 0), 0, -Math.cos(a) * 0.35 * (i ? 1 : 0)); } const s = glow(color, 2.6 * size, 0.4); s.position.y = 0.5 * size; g.add(s); return g;
+}
 
 /** Scene shell with key, fill and rim lights. */
 export function stage({ key = 0xffe0b0, keyI = 3, keyPos = [3, 5, 4], hemi = [0xbfd4ff, 0x6b4a30, 1.1], back = [0x9ab8ff, 1.4, [-3, 3, -4]], fog, shadow = 5 } = {}) {
