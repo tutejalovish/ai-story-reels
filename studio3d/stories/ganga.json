@@ -1,0 +1,20 @@
+{
+  "title": "गंगा अवतरण: जटाओं में बँधी नदी",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "धरती टूटी क्यों नहीं?",
+  "scenes": [
+    { "narration": "स्वर्ग से एक पूरी नदी धरती पर गिरी। फिर भी, धरती टूटी क्यों नहीं?" },
+    { "narration": "राजा भगीरथ के साठ हज़ार पूर्वज, कपिल मुनि के तेज से राख हो चुके थे। उन्हें मुक्ति, सिर्फ़ गंगा जल दे सकता था।" },
+    { "narration": "भगीरथ ने राजपाट छोड़ा, और बरसों कठोर तप किया। आखिर गंगा मैया, धरती पर आने को मान गईं।" },
+    { "narration": "पर उनका वेग कौन सँभालता? भगीरथ ने महादेव को पुकारा। और शिव जी, मुस्कुराकर खड़े हो गए।" },
+    { "narration": "गंगा पूरे वेग से गिरीं! और महादेव ने उन्हें, अपनी जटाओं में बाँध लिया।" },
+    { "narration": "फिर एक कोमल धारा छोड़ी। आगे आगे भगीरथ का रथ, पीछे पीछे गंगा मैया।" },
+    { "narration": "जल ने राख को छुआ, और सब पूर्वज मुक्त हो गए। भगीरथ रो पड़े। सच्ची कोशिश, स्वर्ग को भी धरती पर ले आती है।" }
+  ],
+  "end_text": "हर हर गंगे",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [ {"kind":"whoosh","seg":0,"at":0.3,"gain":1.2}, {"kind":"boom","seg":0,"at":1.6}, {"kind":"boom","seg":0,"at":4.2,"gain":1.2}, {"kind":"boom","seg":1,"at":4.4,"gain":0.8}, {"kind":"bell","seg":2,"gain":0.8}, {"kind":"shimmer","seg":2,"at":4.9}, {"kind":"boom","seg":3,"at":0.2,"gain":0.6}, {"kind":"bell","seg":3,"at":3.7}, {"kind":"bell","seg":3,"at":5.2,"gain":1.2}, {"kind":"whoosh","seg":4,"at":0.2,"gain":1.4}, {"kind":"boom","seg":4,"at":2.2,"gain":1.4}, {"kind":"rain","seg":4,"gain":1.2}, {"kind":"bell","seg":4,"at":4.4}, {"kind":"shimmer","seg":5}, {"kind":"rain","seg":5,"gain":0.7}, {"kind":"shimmer","seg":6,"at":1.2}, {"kind":"bell","seg":6,"at":4.6}, {"kind":"bell","seg":7} ],
+  "caption": "स्वर्ग से उतरती गंगा का वेग धरती नहीं सह सकती थी, तब महादेव ने उन्हें अपनी जटाओं में थाम लिया। 🙏\nराजा भगीरथ ने बरसों हार नहीं मानी। आपके जीवन का भगीरथ प्रयास क्या है? कमेंट में बताइए।",
+  "youtube_title": "शिव जी की जटाओं में गंगा कैसे आईं? | भगीरथ और गंगा अवतरण की कथा",
+  "summary": "King Bhagirath does long penance so that the river Ganga may come down from heaven and free his sixty thousand ancestors; Shiva catches her fall in his matted hair and releases one gentle stream, which follows Bhagirath's chariot to the ashes."
+}
