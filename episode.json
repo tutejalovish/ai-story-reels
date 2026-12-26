@@ -1,0 +1,21 @@
+{
+  "title": "आधी रात की घंटी",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "घंटी किसने बजाई?",
+  "scenes": [
+    { "narration": "आधी रात को पुराने मंदिर की घंटी बजी। पर वहाँ तो कोई था ही नहीं! फिर बजाई किसने?" },
+    { "narration": "गाँव वाले काँप उठे। भूत है, भूत! सारे किवाड़ बंद हो गए।" },
+    { "narration": "पर नन्ही तारा ने ध्यान से सुना। घंटी डरा नहीं रही थी, बुला रही थी। वो लालटेन लेकर निकल पड़ी।" },
+    { "narration": "तभी धुंध में दो आँखें चमकीं! एक विशाल साया उसकी ओर बढ़ा।" },
+    { "narration": "वो भूत नहीं, एक हथिनी थी! सूँड में घंटी की रस्सी, और आँखों में आँसू।" },
+    { "narration": "वो तारा को एक गड्ढे तक ले गई। नीचे उसका नन्हा बच्चा फँसा था। एक माँ, मदद माँग रही थी।" },
+    { "narration": "तारा ने घंटी बजाई, और पूरा गाँव दौड़ा आया। सबने मिलकर रास्ता खोदा, और भोर में बच्चा माँ से लिपट गया।" },
+    { "narration": "जिसे हम भूत समझते हैं, कई बार वो किसी की पुकार होती है।" }
+  ],
+  "end_text": "डरिए मत, सुनिए",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [ {"kind":"bell","seg":0,"at":0.15,"gain":2.2}, {"kind":"bell","seg":0,"at":2.3,"gain":1.6}, {"kind":"bell","seg":0,"at":4.6,"gain":1.4}, {"kind":"boom","seg":0,"at":3.4,"gain":0.8}, {"kind":"boom","seg":1,"at":0.1}, {"kind":"whoosh","seg":1,"at":2.6}, {"kind":"boom","seg":1,"at":3.6,"gain":0.7}, {"kind":"bell","seg":2,"at":0.9,"gain":0.7}, {"kind":"bell","seg":2,"at":3.4,"gain":0.7}, {"kind":"whoosh","seg":3,"at":0.1,"gain":1.2}, {"kind":"boom","seg":3,"at":0.6,"gain":1.3}, {"kind":"boom","seg":3,"at":2.6,"gain":1.2}, {"kind":"boom","seg":3,"at":3.7}, {"kind":"shimmer","seg":4,"at":0.3,"gain":1.3}, {"kind":"bell","seg":4,"at":2.2,"gain":0.8}, {"kind":"boom","seg":5,"at":2.2,"gain":0.8}, {"kind":"bell","seg":6,"at":0.2,"gain":2}, {"kind":"bell","seg":6,"at":1.3,"gain":1.8}, {"kind":"whoosh","seg":6,"at":2.0}, {"kind":"shimmer","seg":6,"at":5.4,"gain":1.2}, {"kind":"bell","seg":7,"at":0.4}, {"kind":"shimmer","seg":7,"at":2.4}, {"kind":"bell","seg":8,"gain":1.4} ],
+  "caption": "आधी रात को पुराने मंदिर की घंटी अपने आप बजती थी, और पूरा गाँव उसे भूत समझ बैठा। 🔔🐘\nनन्ही तारा ने डरने के बजाय सुना, और सच ने सबकी आँखें नम कर दीं। क्या आप होते तो जंगल में जाते? कमेंट में बताइए।",
+  "youtube_title": "आधी रात को मंदिर की घंटी किसने बजाई? | रहस्य और माँ की ममता की कहानी",
+  "summary": "Every midnight the bell of an old jungle temple rings by itself and the village thinks it is a ghost; little Tara goes with a lantern and finds a mother elephant pulling the rope to call for help, because her calf is trapped in a deep pit, and the whole village digs a way out by dawn."
+}
