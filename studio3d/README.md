@@ -16,6 +16,8 @@ A reel is one story module plus one episode file. Everything is free and runs on
   `brightFlame`, and character options `old`, `veilEdge`, `pallu`, `turban`, `braids`.
 - Added for `stories/ganga.js`: `torrent` (river in the air), `stream` (river on the ground), `spray`, `snow`, `peaks`, `beams` (soft light rays),
   `shiva` (`open` spreads the locks), `trishul`, `horse`, `rath` (chariot), `ashHeaps`, `taper` (tube with changing radius), and character options `beard: 2`, `beardLen`, `hairline`.
+- Added for `stories/ghanti.js`: `elephant` (`baby`, posable `trunk`, `look`, `walk`, `tears`), `bell`, `ruin` (jungle gate, `shrine: false` opens the view), `pitLand` (`dig` cuts a ramp),
+  `hut` (`door`, `light`), `ferns`, `vines`, `mist`, `lantern`, `torch`, `hose` (tube that changes every frame).
 - `stories/dhruv.js` is the reference story: a list of shots `{ seg, from, to, make() -> { sc, tick(t,u), cam(u) } }`.
   `seg` is the narration line; the last seg is the end card. `t` is seconds in the shot, `u` runs 0 to 1.
 - Episode JSON: see `stories/dhruv.json` (hook_text, scenes, end_text, cta_text, sfx, caption, youtube_title, summary).
