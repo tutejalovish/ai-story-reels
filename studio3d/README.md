@@ -20,6 +20,8 @@ A reel is one story module plus one episode file. Everything is free and runs on
   `hut` (`door`, `light`), `ferns`, `vines`, `mist`, `lantern`, `torch`, `hose` (tube that changes every frame).
 - Added for `stories/govardhan.js`: `giri` (whole hill floating on a rock keel, `top` / `keel` heights), `storm` (rain ring with a dry middle, `hail`), `cloudBank`,
   `cow` (`calf`, `walk`, `look`, `tears`, `graze`), `airavata`, `vajra`, `morpankh`, `flute`, and character methods `pinky`, `reach` (longer arm).
+- Added for `stories/matsya.js`: `fish` (golden, `baby`, `horn`; `pose` swims, bends and arches it), `ocean` (rolling waves, foam, `shine` puts light under the water, `opacity` for clear water),
+  `ark` (`ride` floats it on an ocean, `bow` is the rope point), `vasuki` (serpent rope with hooded head), `banks` (river land), `seedPot`, `matsyaDev` (four-armed Matsya form), character option `kindMouth`.
 - `stories/dhruv.js` is the reference story: a list of shots `{ seg, from, to, make() -> { sc, tick(t,u), cam(u) } }`.
   `seg` is the narration line; the last seg is the end card. `t` is seconds in the shot, `u` runs 0 to 1.
 - Episode JSON: see `stories/dhruv.json` (hook_text, scenes, end_text, cta_text, sfx, caption, youtube_title, summary).

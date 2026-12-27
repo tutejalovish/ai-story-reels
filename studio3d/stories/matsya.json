@@ -1,0 +1,21 @@
+{
+  "title": "मत्स्य अवतार: नन्ही मछली का राज़",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "नाव कौन खींच रहा था?",
+  "scenes": [
+    { "narration": "पूरी धरती डूब चुकी थी। बची थी बस एक नाव। पर उसे खींच कौन रहा था?" },
+    { "narration": "राजा मनु की अंजुली में, एक नन्ही मछली आई। बोली, मुझे बचा लो!" },
+    { "narration": "मनु ने उसे कमंडल में रखा। वो छोटा पड़ गया। फिर तालाब छोटा पड़ा। फिर नदी भी!" },
+    { "narration": "सागर में वो, पर्वत जितनी बड़ी हो गई! मनु ने हाथ जोड़े। आप कौन हैं, प्रभु?" },
+    { "narration": "वो बोली, सात दिन में प्रलय आएगी। नाव बनाओ। बीज, पशु, और सप्तऋषियों को साथ लो।" },
+    { "narration": "फिर आसमान टूट पड़ा। पहाड़ तक डूब गए। मनु ने पुकारा, प्रभु, अब आप ही बचाइए!" },
+    { "narration": "तभी लहरें चीरकर, सोने के सींग वाली वही मछली आई! वासुकि नाग रस्सी बने, और नाव चल पड़ी।" },
+    { "narration": "वो स्वयं भगवान विष्णु थे। मनु ने एक नन्ही जान बचाई, और प्रभु ने पूरी सृष्टि!" }
+  ],
+  "end_text": "जय मत्स्य नारायण",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [{"kind": "rain", "seg": 0, "at": 0, "gain": 1.2}, {"kind": "boom", "seg": 0, "at": 0.35, "gain": 1.4}, {"kind": "whoosh", "seg": 0, "at": 1.2, "gain": 1.1}, {"kind": "boom", "seg": 0, "at": 2.2, "gain": 1.2}, {"kind": "shimmer", "seg": 0, "at": 3.4, "gain": 0.9}, {"kind": "boom", "seg": 0, "at": 4.2, "gain": 0.9}, {"kind": "bell", "seg": 1, "at": 0.1, "gain": 0.7}, {"kind": "shimmer", "seg": 1, "at": 0.9, "gain": 1}, {"kind": "whoosh", "seg": 1, "at": 1.2, "gain": 0.5}, {"kind": "shimmer", "seg": 1, "at": 3.2, "gain": 0.7}, {"kind": "whoosh", "seg": 2, "at": 0.75, "gain": 0.8}, {"kind": "bell", "seg": 2, "at": 0.9, "gain": 0.9}, {"kind": "whoosh", "seg": 2, "at": 3.25, "gain": 1.1}, {"kind": "bell", "seg": 2, "at": 3.45, "gain": 0.9}, {"kind": "whoosh", "seg": 2, "at": 5.2, "gain": 1.2}, {"kind": "boom", "seg": 2, "at": 5.3, "gain": 0.6}, {"kind": "whoosh", "seg": 3, "at": 0.2, "gain": 1.4}, {"kind": "shimmer", "seg": 3, "at": 0.7, "gain": 1.3}, {"kind": "boom", "seg": 3, "at": 2.6, "gain": 1.3}, {"kind": "bell", "seg": 3, "at": 3.6, "gain": 0.9}, {"kind": "shimmer", "seg": 4, "at": 0.4, "gain": 1}, {"kind": "boom", "seg": 4, "at": 1.55, "gain": 1.2}, {"kind": "boom", "seg": 4, "at": 3.0, "gain": 0.35}, {"kind": "boom", "seg": 4, "at": 3.5, "gain": 0.35}, {"kind": "bell", "seg": 4, "at": 4.4, "gain": 0.7}, {"kind": "rain", "seg": 5, "at": 0, "gain": 1.4}, {"kind": "boom", "seg": 5, "at": 0.15, "gain": 1.5}, {"kind": "boom", "seg": 5, "at": 0.95, "gain": 1.3}, {"kind": "whoosh", "seg": 5, "at": 1.6, "gain": 1.3}, {"kind": "boom", "seg": 5, "at": 2.8, "gain": 1.3}, {"kind": "whoosh", "seg": 5, "at": 3.2, "gain": 1}, {"kind": "boom", "seg": 5, "at": 4.9, "gain": 0.8}, {"kind": "rain", "seg": 6, "at": 0, "gain": 0.9}, {"kind": "boom", "seg": 6, "at": 0.3, "gain": 1.5}, {"kind": "whoosh", "seg": 6, "at": 0.35, "gain": 1.6}, {"kind": "shimmer", "seg": 6, "at": 0.7, "gain": 1.6}, {"kind": "bell", "seg": 6, "at": 1.0, "gain": 1.6}, {"kind": "whoosh", "seg": 6, "at": 3.8, "gain": 0.9}, {"kind": "whoosh", "seg": 6, "at": 5.4, "gain": 1.2}, {"kind": "boom", "seg": 6, "at": 6.6, "gain": 0.8}, {"kind": "bell", "seg": 7, "at": 0.1, "gain": 1.5}, {"kind": "shimmer", "seg": 7, "at": 0.4, "gain": 1.6}, {"kind": "shimmer", "seg": 7, "at": 3.2, "gain": 0.8}, {"kind": "bell", "seg": 7, "at": 4.8, "gain": 0.9}, {"kind": "shimmer", "seg": 7, "at": 5.2, "gain": 1}, {"kind": "bell", "seg": 8, "at": 0.1, "gain": 1.5}, {"kind": "shimmer", "seg": 8, "at": 0.5, "gain": 1.1}],
+  "caption": "राजा मनु ने एक नन्ही सी मछली को बचाया, और उसी मछली ने प्रलय में पूरी सृष्टि को बचा लिया। 🐟🙏\nक्या आपने कभी किसी नन्हे जीव की जान बचाई है? कमेंट में बताइए।",
+  "youtube_title": "प्रलय में नाव को किसने खींचा? | मत्स्य अवतार की कथा",
+  "summary": "King Manu saves a tiny fish that outgrows his water pot, a pond, a river and then fills the sea; it warns him of the great flood, and when the waves swallow the mountains it returns with a golden horn, tows his boat of seeds, animals and seven sages with the serpent Vasuki as rope, and is revealed as Lord Vishnu's first avatar."
+}
