@@ -24,6 +24,8 @@ A reel is one story module plus one episode file. Everything is free and runs on
   `ark` (`ride` floats it on an ocean, `bow` is the rope point), `vasuki` (serpent rope with hooded head), `banks` (river land), `seedPot`, `matsyaDev` (four-armed Matsya form), character option `kindMouth`.
 - Added for `stories/parikrama.js`: `ganesha` (four arms, broken right tusk; `iconic`, `fold`, `trunkTo`, `ears`, `tears`; `brow` 0.3 to 0.45 gives kind eyes, negative looks angry), `mushak` (`scurry`, `sit`),
   `mayura` (`train` fan, `fly`, `neck`, rider `seat`), `kartikeya` (`ride`, `grip`), `vel`, `parvati` (`seated`), `kailashCourt`, `lampTower`, `petals`, `planet`, `galaxy`, `modak`, `parashu`.
+- Added for `stories/bandar.js`: `monkey` (`sit`, `pose`, `hand`, `foot`, `tailUp`/`tailDown`, `look` with an open grin when `smile` > 0.3; call `solve()` last), `croc` (`swim`, `jaw`, `ride` on an ocean, `tears`, `seat` for a rider, `lady`),
+  `jamunTree` (level branch over the water, `perch(x)`), `jamun`, `heart` (`tick` beats it), `reeds`.
 - `stories/dhruv.js` is the reference story: a list of shots `{ seg, from, to, make() -> { sc, tick(t,u), cam(u) } }`.
   `seg` is the narration line; the last seg is the end card. `t` is seconds in the shot, `u` runs 0 to 1.
 - Episode JSON: see `stories/dhruv.json` (hook_text, scenes, end_text, cta_text, sfx, caption, youtube_title, summary).

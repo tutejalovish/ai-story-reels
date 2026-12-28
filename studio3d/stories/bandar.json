@@ -1,0 +1,22 @@
+{
+  "title": "बंदर का दिल: पेड़ पर टँगा राज़",
+  "part": 1, "totalParts": 1, "standalone": true, "styleId": "studio-3d",
+  "hook_text": "अब बंदर कैसे बचेगा?",
+  "scenes": [
+    { "narration": "बीच नदी में मगर बोला, दोस्त, मुझे तेरा दिल चाहिए! अब बंदर कैसे बचेगा?" },
+    { "narration": "कल तक दोनों पक्के दोस्त थे। बंदर रोज़ मीठे जामुन गिराता, मगर मज़े से खाता।" },
+    { "narration": "पर मगर की पत्नी बोली, मीठे जामुन खाने वाले का दिल कितना मीठा होगा! मुझे चाहिए।" },
+    { "narration": "मगर की आँखें भर आईं। फिर भी उसने कहा, चलो दोस्त, मेरे घर दावत है।" },
+    { "narration": "बीच नदी में सच सुनकर, बंदर काँप गया। फिर अचानक, वो मुस्कुराया।" },
+    { "narration": "अरे, पहले बताते! दिल तो मैं पेड़ पर ही टाँग आया हूँ। चलो, ले आते हैं!" },
+    { "narration": "मगर झट से लौटा। किनारा आते ही बंदर उछला, और सीधा पेड़ पर!" },
+    { "narration": "पगले, दिल भी कोई पेड़ पर टाँगता है? तूने दिल नहीं, एक सच्चा दोस्त खो दिया।" },
+    { "narration": "डर नहीं, ठंडा दिमाग काम आता है।" }
+  ],
+  "end_text": "अक्ल सबसे बड़ी ताकत",
+  "cta_text": "रोज़ नई कहानी, फॉलो करें",
+  "sfx": [ {"kind":"boom","seg":0,"at":0,"gain":1.2}, {"kind":"whoosh","seg":0,"at":0.1,"gain":1}, {"kind":"boom","seg":0,"at":3.9,"gain":1}, {"kind":"shimmer","seg":1,"at":0.05,"gain":1}, {"kind":"whoosh","seg":1,"at":0.6,"gain":0.6}, {"kind":"bell","seg":1,"at":2.6,"gain":0.6}, {"kind":"bell","seg":1,"at":4.8,"gain":0.5}, {"kind":"boom","seg":2,"at":0.1,"gain":0.7}, {"kind":"shimmer","seg":2,"at":3.1,"gain":1.4}, {"kind":"boom","seg":2,"at":3.3,"gain":0.7}, {"kind":"bell","seg":3,"at":0.4,"gain":0.6}, {"kind":"whoosh","seg":3,"at":4.0,"gain":1.1}, {"kind":"boom","seg":3,"at":4.65,"gain":0.5}, {"kind":"boom","seg":4,"at":0.05,"gain":1}, {"kind":"whoosh","seg":4,"at":0.6,"gain":0.7}, {"kind":"shimmer","seg":4,"at":3.7,"gain":1.2}, {"kind":"whoosh","seg":5,"at":1.0,"gain":0.6}, {"kind":"shimmer","seg":5,"at":2.4,"gain":1.4}, {"kind":"bell","seg":5,"at":2.5,"gain":0.8}, {"kind":"whoosh","seg":6,"at":0.05,"gain":1.1}, {"kind":"whoosh","seg":6,"at":2.3,"gain":1.6}, {"kind":"boom","seg":6,"at":3.7,"gain":0.6}, {"kind":"shimmer","seg":6,"at":4.0,"gain":1.4}, {"kind":"bell","seg":7,"at":0.2,"gain":0.5}, {"kind":"boom","seg":7,"at":3.4,"gain":0.6}, {"kind":"bell","seg":8,"at":0.3,"gain":0.8}, {"kind":"shimmer","seg":9,"at":0.1,"gain":1.4}, {"kind":"bell","seg":9,"at":0.1,"gain":1} ],
+  "caption": "बीच नदी में मगर ने दोस्त बंदर से उसका दिल माँग लिया! 🐒🐊\nबंदर ने एक ही पल में ऐसी बात कही कि मगर खुद उसे वापस छोड़ आया। आप होते तो क्या कहते? कमेंट में बताइए।",
+  "youtube_title": "मगर ने माँगा बंदर का दिल! फिर बंदर ने क्या किया? | पंचतंत्र की कहानी",
+  "summary": "The Panchatantra tale of the monkey and the crocodile: a monkey shares sweet jamun fruit with his crocodile friend every day, but the crocodile's wife wants the monkey's heart; in the middle of the river the frightened monkey smiles and says he left his heart hanging on the tree, so the crocodile swims him back, and the monkey leaps to safety and ends the friendship."
+}
