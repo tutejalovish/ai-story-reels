@@ -34,6 +34,7 @@ A reel is one story module plus one episode file. Everything is free and runs on
 - 45 to 58 seconds. The first shot shows the most striking picture and asks one real question; no intro.
 - New sets, props, palettes and camera moves for each story. Do not reuse a story's shots with other names.
 - A new shot every 2 to 5 seconds, characters always doing something, one emotional close-up, one big reveal.
+- Captions sit at y = 1130 to 1270 of 1920 (above the YouTube buttons): keep faces and key action above y = 1100.
 - Deities: calm, correctly shown, modest dress, never comic. No English text on screen.
 
 ## Posting

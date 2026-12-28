@@ -41,9 +41,10 @@ fade = np.minimum(1, (N - np.arange(N)) / SR / 1.5); L = voice + (mus * 0.9 * du
 a = np.stack([L, R], 1); a = np.tanh(a / np.max(np.abs(a)) * 1.3)
 with wave.open(f'{work}/mix.wav', 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 30000).astype(np.int16).tobytes())
 def ts(x): c = int(round(x * 100)); return f'{c // 360000}:{c // 6000 % 60:02d}:{c // 100 % 60:02d}.{c % 100:02d}'
-F = 'Noto Sans Devanagari ExtraBold'; st = lambda n, sz, col, al, mv, o=7, bd=1, oc='&H00101020': f'Style: {n},{F},{sz},{col},&H0,{oc},&H78000000,0,0,0,0,100,100,0,0,{bd},{o},3,{al},70,70,{mv},1'
+# Captions end at y = 1270 of 1920: below that YouTube and Facebook put the channel name, title and buttons.
+F = 'Noto Sans Devanagari ExtraBold'; st = lambda n, sz, col, al, mv, o=7, bd=1, oc='&H00101020', mh=70: f'Style: {n},{F},{sz},{col},&H0,{oc},&H78000000,0,0,0,0,100,100,0,0,{bd},{o},3,{al},{mh},{mh},{mv},1'
 L = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 0', 'ScaledBorderAndShadow: yes', '[V4+ Styles]', 'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-     st('Cap', 132, '&H00FFFFFF', 2, 430), st('Hot', 132, '&H0040DCFF', 2, 430), st('Hook', 140, '&H0040DCFF', 8, 230, 9), st('End', 160, '&H0040DCFF', 5, 0, 9), st('Cta', 84, '&H00FFFFFF', 5, 0, 20, 3, '&H003030D0'), '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
+     st('Cap', 132, '&H00FFFFFF', 2, 650, mh=170), st('Hot', 132, '&H0040DCFF', 2, 650, mh=170), st('Hook', 140, '&H0040DCFF', 8, 230, 9), st('End', 160, '&H0040DCFF', 5, 0, 9), st('Cta', 84, '&H00FFFFFF', 5, 0, 20, 3, '&H003030D0'), '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
 ev = lambda a, b, s, x: L.append(f'Dialogue: 0,{ts(a)},{ts(b)},{s},,0,0,0,,{x}'); pop = r'{\fscx114\fscy114\t(0,130,\fscx100\fscy100)}'
 if ep.get('hook_text'): ev(0, 2.6, 'Hook', r'{\fad(0,200)}' + ep['hook_text'])
 for i, s in enumerate(ep['scenes']):
